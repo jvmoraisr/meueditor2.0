@@ -1,0 +1,641 @@
+{
+  "text": "Se você ainda responde clientes na mão, está perdendo metade das vendas pra demora. Com um agente de IA, isso acaba hoje. Primeiro: o cliente chama no WhatsApp, e a IA responde em três segundos, tira dúvidas e envia o link de pagamento. Sexta à noite, cinquenta clientes chamando ao mesmo tempo. A IA atende todo mundo sem fila, e ninguém espera. Segundo: quem não fechou na hora recebe um lembrete automático no dia seguinte. Ele só confirma, e a venda cai sozinha. Empresa sem IA trabalha no limite. Empresa com IA escala enquanto você dorme. Comenta agente que eu te mando o passo a passo.",
+  "words": [
+    {
+      "text": "Se",
+      "start": 0.095,
+      "duration": 0.193,
+      "end": 0.289
+    },
+    {
+      "text": "você",
+      "start": 0.3,
+      "duration": 0.273,
+      "end": 0.573
+    },
+    {
+      "text": "ainda",
+      "start": 0.584,
+      "duration": 0.273,
+      "end": 0.857
+    },
+    {
+      "text": "responde",
+      "start": 0.868,
+      "duration": 0.466,
+      "end": 1.334
+    },
+    {
+      "text": "clientes",
+      "start": 1.345,
+      "duration": 0.477,
+      "end": 1.823
+    },
+    {
+      "text": "na",
+      "start": 1.834,
+      "duration": 0.08,
+      "end": 1.914
+    },
+    {
+      "text": "mão",
+      "start": 1.925,
+      "duration": 0.239,
+      "end": 2.164
+    },
+    {
+      "text": "está",
+      "start": 2.448,
+      "duration": 0.17,
+      "end": 2.618
+    },
+    {
+      "text": "perdendo",
+      "start": 2.63,
+      "duration": 0.398,
+      "end": 3.027
+    },
+    {
+      "text": "metade",
+      "start": 3.039,
+      "duration": 0.42,
+      "end": 3.459
+    },
+    {
+      "text": "das",
+      "start": 3.47,
+      "duration": 0.182,
+      "end": 3.652
+    },
+    {
+      "text": "vendas",
+      "start": 3.664,
+      "duration": 0.364,
+      "end": 4.027
+    },
+    {
+      "text": "pra",
+      "start": 4.039,
+      "duration": 0.125,
+      "end": 4.164
+    },
+    {
+      "text": "demora",
+      "start": 4.175,
+      "duration": 0.409,
+      "end": 4.584
+    },
+    {
+      "text": "Com",
+      "start": 5.364,
+      "duration": 0.148,
+      "end": 5.511
+    },
+    {
+      "text": "um",
+      "start": 5.523,
+      "duration": 0.102,
+      "end": 5.625
+    },
+    {
+      "text": "agente",
+      "start": 5.636,
+      "duration": 0.364,
+      "end": 6
+    },
+    {
+      "text": "de",
+      "start": 6.011,
+      "duration": 0.057,
+      "end": 6.068
+    },
+    {
+      "text": "IA",
+      "start": 6.08,
+      "duration": 1.114,
+      "end": 7.193
+    },
+    {
+      "text": "isso",
+      "start": 7.386,
+      "duration": 0.205,
+      "end": 7.591
+    },
+    {
+      "text": "acaba",
+      "start": 7.602,
+      "duration": 0.341,
+      "end": 7.943
+    },
+    {
+      "text": "hoje",
+      "start": 7.955,
+      "duration": 0.33,
+      "end": 8.284
+    },
+    {
+      "text": "Primeiro",
+      "start": 9.068,
+      "duration": 0.432,
+      "end": 9.5
+    },
+    {
+      "text": "o",
+      "start": 9.807,
+      "duration": 0.068,
+      "end": 9.875
+    },
+    {
+      "text": "cliente",
+      "start": 9.886,
+      "duration": 0.42,
+      "end": 10.307
+    },
+    {
+      "text": "chama",
+      "start": 10.318,
+      "duration": 0.295,
+      "end": 10.614
+    },
+    {
+      "text": "no",
+      "start": 10.625,
+      "duration": 0.068,
+      "end": 10.693
+    },
+    {
+      "text": "WhatsApp",
+      "start": 10.705,
+      "duration": 0.636,
+      "end": 11.341
+    },
+    {
+      "text": "e",
+      "start": 11.636,
+      "duration": 0.08,
+      "end": 11.716
+    },
+    {
+      "text": "a",
+      "start": 11.727,
+      "duration": 0.045,
+      "end": 11.773
+    },
+    {
+      "text": "IA",
+      "start": 11.784,
+      "duration": 1.114,
+      "end": 12.898
+    },
+    {
+      "text": "responde",
+      "start": 12.909,
+      "duration": 0.42,
+      "end": 13.33
+    },
+    {
+      "text": "em",
+      "start": 13.341,
+      "duration": 0.068,
+      "end": 13.409
+    },
+    {
+      "text": "três",
+      "start": 13.42,
+      "duration": 0.205,
+      "end": 13.625
+    },
+    {
+      "text": "segundos",
+      "start": 13.636,
+      "duration": 0.466,
+      "end": 14.102
+    },
+    {
+      "text": "tira",
+      "start": 14.375,
+      "duration": 0.216,
+      "end": 14.591
+    },
+    {
+      "text": "dúvidas",
+      "start": 14.602,
+      "duration": 0.364,
+      "end": 14.966
+    },
+    {
+      "text": "e",
+      "start": 14.977,
+      "duration": 0.102,
+      "end": 15.08
+    },
+    {
+      "text": "envia",
+      "start": 15.091,
+      "duration": 0.307,
+      "end": 15.398
+    },
+    {
+      "text": "o",
+      "start": 15.409,
+      "duration": 0.034,
+      "end": 15.443
+    },
+    {
+      "text": "link",
+      "start": 15.455,
+      "duration": 0.307,
+      "end": 15.761
+    },
+    {
+      "text": "de",
+      "start": 15.773,
+      "duration": 0.091,
+      "end": 15.864
+    },
+    {
+      "text": "pagamento",
+      "start": 15.875,
+      "duration": 0.568,
+      "end": 16.443
+    },
+    {
+      "text": "Sexta",
+      "start": 17.227,
+      "duration": 0.398,
+      "end": 17.625
+    },
+    {
+      "text": "à",
+      "start": 17.636,
+      "duration": 0.034,
+      "end": 17.67
+    },
+    {
+      "text": "noite",
+      "start": 17.682,
+      "duration": 0.33,
+      "end": 18.011
+    },
+    {
+      "text": "cinquenta",
+      "start": 18.273,
+      "duration": 0.477,
+      "end": 18.75
+    },
+    {
+      "text": "clientes",
+      "start": 18.761,
+      "duration": 0.477,
+      "end": 19.239
+    },
+    {
+      "text": "chamando",
+      "start": 19.25,
+      "duration": 0.341,
+      "end": 19.591
+    },
+    {
+      "text": "ao",
+      "start": 19.602,
+      "duration": 0.08,
+      "end": 19.682
+    },
+    {
+      "text": "mesmo",
+      "start": 19.693,
+      "duration": 0.352,
+      "end": 20.045
+    },
+    {
+      "text": "tempo",
+      "start": 20.057,
+      "duration": 0.318,
+      "end": 20.375
+    },
+    {
+      "text": "A",
+      "start": 21.159,
+      "duration": 0.091,
+      "end": 21.25
+    },
+    {
+      "text": "IA",
+      "start": 21.261,
+      "duration": 1.159,
+      "end": 22.42
+    },
+    {
+      "text": "atende",
+      "start": 22.432,
+      "duration": 0.341,
+      "end": 22.773
+    },
+    {
+      "text": "todo",
+      "start": 22.784,
+      "duration": 0.261,
+      "end": 23.045
+    },
+    {
+      "text": "mundo",
+      "start": 23.057,
+      "duration": 0.284,
+      "end": 23.341
+    },
+    {
+      "text": "sem",
+      "start": 23.352,
+      "duration": 0.205,
+      "end": 23.557
+    },
+    {
+      "text": "fila",
+      "start": 23.568,
+      "duration": 0.33,
+      "end": 23.898
+    },
+    {
+      "text": "e",
+      "start": 24.136,
+      "duration": 0.08,
+      "end": 24.216
+    },
+    {
+      "text": "ninguém",
+      "start": 24.227,
+      "duration": 0.364,
+      "end": 24.591
+    },
+    {
+      "text": "espera",
+      "start": 24.602,
+      "duration": 0.443,
+      "end": 25.045
+    },
+    {
+      "text": "Segundo",
+      "start": 25.83,
+      "duration": 0.568,
+      "end": 26.398
+    },
+    {
+      "text": "quem",
+      "start": 26.625,
+      "duration": 0.159,
+      "end": 26.784
+    },
+    {
+      "text": "não",
+      "start": 26.795,
+      "duration": 0.125,
+      "end": 26.92
+    },
+    {
+      "text": "fechou",
+      "start": 26.932,
+      "duration": 0.318,
+      "end": 27.25
+    },
+    {
+      "text": "na",
+      "start": 27.261,
+      "duration": 0.102,
+      "end": 27.364
+    },
+    {
+      "text": "hora",
+      "start": 27.375,
+      "duration": 0.193,
+      "end": 27.568
+    },
+    {
+      "text": "recebe",
+      "start": 27.58,
+      "duration": 0.341,
+      "end": 27.92
+    },
+    {
+      "text": "um",
+      "start": 27.932,
+      "duration": 0.068,
+      "end": 28
+    },
+    {
+      "text": "lembrete",
+      "start": 28.011,
+      "duration": 0.364,
+      "end": 28.375
+    },
+    {
+      "text": "automático",
+      "start": 28.386,
+      "duration": 0.545,
+      "end": 28.932
+    },
+    {
+      "text": "no",
+      "start": 28.943,
+      "duration": 0.102,
+      "end": 29.045
+    },
+    {
+      "text": "dia",
+      "start": 29.057,
+      "duration": 0.182,
+      "end": 29.239
+    },
+    {
+      "text": "seguinte",
+      "start": 29.25,
+      "duration": 0.511,
+      "end": 29.761
+    },
+    {
+      "text": "Ele",
+      "start": 30.545,
+      "duration": 0.193,
+      "end": 30.739
+    },
+    {
+      "text": "só",
+      "start": 30.75,
+      "duration": 0.17,
+      "end": 30.92
+    },
+    {
+      "text": "confirma",
+      "start": 30.932,
+      "duration": 0.523,
+      "end": 31.455
+    },
+    {
+      "text": "e",
+      "start": 31.693,
+      "duration": 0.091,
+      "end": 31.784
+    },
+    {
+      "text": "a",
+      "start": 31.795,
+      "duration": 0.102,
+      "end": 31.898
+    },
+    {
+      "text": "venda",
+      "start": 31.909,
+      "duration": 0.318,
+      "end": 32.227
+    },
+    {
+      "text": "cai",
+      "start": 32.239,
+      "duration": 0.216,
+      "end": 32.455
+    },
+    {
+      "text": "sozinha",
+      "start": 32.466,
+      "duration": 0.557,
+      "end": 33.023
+    },
+    {
+      "text": "Empresa",
+      "start": 33.807,
+      "duration": 0.534,
+      "end": 34.341
+    },
+    {
+      "text": "sem",
+      "start": 34.352,
+      "duration": 0.193,
+      "end": 34.545
+    },
+    {
+      "text": "IA",
+      "start": 34.557,
+      "duration": 1.114,
+      "end": 35.67
+    },
+    {
+      "text": "trabalha",
+      "start": 35.682,
+      "duration": 0.375,
+      "end": 36.057
+    },
+    {
+      "text": "no",
+      "start": 36.068,
+      "duration": 0.08,
+      "end": 36.148
+    },
+    {
+      "text": "limite",
+      "start": 36.159,
+      "duration": 0.443,
+      "end": 36.602
+    },
+    {
+      "text": "Empresa",
+      "start": 37.386,
+      "duration": 0.477,
+      "end": 37.864
+    },
+    {
+      "text": "com",
+      "start": 37.875,
+      "duration": 0.102,
+      "end": 37.977
+    },
+    {
+      "text": "IA",
+      "start": 37.989,
+      "duration": 1.102,
+      "end": 39.091
+    },
+    {
+      "text": "escala",
+      "start": 39.102,
+      "duration": 0.33,
+      "end": 39.432
+    },
+    {
+      "text": "enquanto",
+      "start": 39.443,
+      "duration": 0.33,
+      "end": 39.773
+    },
+    {
+      "text": "você",
+      "start": 39.784,
+      "duration": 0.261,
+      "end": 40.045
+    },
+    {
+      "text": "dorme",
+      "start": 40.057,
+      "duration": 0.352,
+      "end": 40.409
+    },
+    {
+      "text": "Comenta",
+      "start": 41.193,
+      "duration": 0.432,
+      "end": 41.625
+    },
+    {
+      "text": "agente",
+      "start": 41.636,
+      "duration": 0.398,
+      "end": 42.034
+    },
+    {
+      "text": "que",
+      "start": 42.045,
+      "duration": 0.057,
+      "end": 42.102
+    },
+    {
+      "text": "eu",
+      "start": 42.114,
+      "duration": 0.091,
+      "end": 42.205
+    },
+    {
+      "text": "te",
+      "start": 42.216,
+      "duration": 0.102,
+      "end": 42.318
+    },
+    {
+      "text": "mando",
+      "start": 42.33,
+      "duration": 0.25,
+      "end": 42.58
+    },
+    {
+      "text": "o",
+      "start": 42.591,
+      "duration": 0.034,
+      "end": 42.625
+    },
+    {
+      "text": "passo",
+      "start": 42.636,
+      "duration": 0.273,
+      "end": 42.909
+    },
+    {
+      "text": "a",
+      "start": 42.92,
+      "duration": 0.034,
+      "end": 42.955
+    },
+    {
+      "text": "passo",
+      "start": 42.966,
+      "duration": 0.409,
+      "end": 43.375
+    }
+  ]
+}

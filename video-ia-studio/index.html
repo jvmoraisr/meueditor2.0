@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=720, initial-scale=1.0" />
+<title>Vertical Motion Studio — Agentes de IA 24h</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+  :root {
+    --stage-void: #010412;
+    --stage-arch: #0D143E;
+    --stage-panel: #2B3151;
+    --stage-border: #3C436F;
+    --grid-slate: #1D2F4F;
+    --brand-electric: #3C62FB;
+    --prop-indigo: #605EE0;
+    --prop-periwinkle: #807EEF;
+    --prop-soft: #B0B0EF;
+    --wa-bubble: #005B4A;
+    --profit-green: #1D9B53;
+    --strike-red: #E32929;
+    --text-cool: #E6E9EF;
+    --text-muted: #7D839C;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 720px;
+    height: 1280px;
+    overflow: hidden;
+    background: var(--stage-void);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-cool);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    position: relative;
+    width: 720px;
+    height: 1280px;
+    overflow: hidden;
+    background: radial-gradient(ellipse 85% 60% at 50% 42%, #0B133B 0%, #03071D 58%, #010412 100%);
+  }
+
+  /* Subtle corner isometric grid (Anti-Dead-Black Law) */
+  .bg-iso-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(30deg, rgba(29, 47, 79, 0.22) 1px, transparent 1px),
+      linear-gradient(150deg, rgba(29, 47, 79, 0.22) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(29, 47, 79, 0.14) 1px, transparent 1px);
+    background-size: 56px 96px;
+    mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.08) 20%, rgba(0,0,0,0.65) 90%);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.08) 20%, rgba(0,0,0,0.65) 90%);
+  }
+
+  .bg-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 45;
+    pointer-events: none;
+    background: radial-gradient(ellipse 75% 75% at 50% 50%, transparent 55%, rgba(1, 4, 18, 0.62) 100%);
+  }
+
+  /* =========================================================
+     TOP SAFE-ZONE DYNAMIC PT-BR CAPTIONS (top: 5.5% - 15.5%)
+     ========================================================= */
+  #caption-zone {
+    position: absolute;
+    top: 72px;
+    left: 52px;
+    right: 52px;
+    height: 145px;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .cap-cluster {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    align-items: baseline;
+    gap: 6px 12px;
+    font-family: "Montserrat", "Inter", sans-serif;
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1.03;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .cap-w {
+    display: inline-block;
+    opacity: 0;
+    will-change: transform, opacity, filter;
+  }
+  .cap-sm {
+    font-size: 24px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  .cap-lg {
+    font-size: 46px;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-shadow: 0 4px 18px rgba(1, 4, 18, 0.85);
+  }
+  .cap-accent {
+    font-size: 46px;
+    font-weight: 900;
+    color: #4A74FF;
+    text-shadow:
+      0 0 14px rgba(60, 98, 251, 0.9),
+      0 0 32px rgba(60, 98, 251, 0.55);
+  }
+
+  /* =========================================================
+     SCENES BASE
+     ========================================================= */
+  .scene {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    will-change: transform, opacity, filter;
+  }
+
+  /* =========================================================
+     SHARED 3D CHECKERED REFLECTIVE FLOOR
+     ========================================================= */
+  .floor-wrap {
+    position: absolute;
+    left: -120px;
+    right: -120px;
+    bottom: 0;
+    height: 360px;
+    perspective: 520px;
+    overflow: hidden;
+    z-index: 4;
+  }
+  .floor-plane {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 0%;
+    transform: rotateX(58deg) translateY(-10px);
+    background-color: #080E2B;
+    background-image:
+      linear-gradient(45deg, rgba(43, 49, 81, 0.42) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(43, 49, 81, 0.42) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(43, 49, 81, 0.42) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(43, 49, 81, 0.42) 75%);
+    background-size: 96px 96px;
+    background-position: 0 0, 0 48px, 48px -48px, -48px 0;
+    box-shadow: inset 0 50px 80px rgba(1, 4, 18, 0.85);
+  }
+  .floor-sheen {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 65% 60% at 50% 10%, rgba(60, 98, 251, 0.24) 0%, rgba(13, 20, 62, 0.08) 55%, rgba(1, 4, 18, 0.92) 100%);
+    pointer-events: none;
+  }
+
+  /* =========================================================
+     SCENE 1 & 5A — PALCO 3D ARQUITETÔNICO (ARCO NEON + PEDESTAL)
+     ========================================================= */
+  #stage-cam {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 56%;
+  }
+
+  .arch-frame {
+    position: absolute;
+    top: 280px;
+    left: 108px;
+    width: 504px;
+    height: 670px;
+    border-radius: 252px 252px 0 0;
+    border: 5px solid #E6E9EF;
+    border-bottom: none;
+    background:
+      linear-gradient(rgba(60, 98, 251, 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(60, 98, 251, 0.09) 1px, transparent 1px),
+      radial-gradient(ellipse 80% 70% at 50% 40%, #111D5C 0%, #091036 65%, #050922 100%);
+    background-size: 38px 38px, 38px 38px, 100% 100%;
+    box-shadow:
+      0 0 28px rgba(128, 126, 239, 0.55),
+      0 0 68px rgba(60, 98, 251, 0.28),
+      inset 0 0 46px rgba(60, 98, 251, 0.25);
+    z-index: 6;
+    overflow: hidden;
+  }
+
+  .arch-inner-glow {
+    position: absolute;
+    inset: 16px 16px 0 16px;
+    border-radius: 236px 236px 0 0;
+    border: 1.5px solid rgba(176, 176, 239, 0.26);
+    border-bottom: none;
+    pointer-events: none;
+  }
+
+  /* Growth curve inside arch (for Act 5 climax) */
+  #arch-growth-svg {
+    position: absolute;
+    left: 16px;
+    bottom: 60px;
+    width: 470px;
+    height: 360px;
+    opacity: 0;
+    z-index: 7;
+  }
+
+  /* Wall clock on right */
+  .wall-clock {
+    position: absolute;
+    top: 470px;
+    right: 18px;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #CFD6EA 100%);
+    border: 4px solid #3C436F;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 16px rgba(128, 126, 239, 0.22);
+    z-index: 7;
+  }
+  .clock-hand-h, .clock-hand-m {
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    transform-origin: 50% 100%;
+    background: #0D143E;
+    border-radius: 3px;
+  }
+  .clock-hand-h { width: 4px; height: 21px; margin-left: -2px; }
+  .clock-hand-m { width: 3px; height: 30px; margin-left: -1.5px; background: #3C62FB; }
+  .clock-pin {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 8px; height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 50%;
+    background: #0D143E;
+  }
+
+  /* Left desk console prop */
+  .left-console {
+    position: absolute;
+    top: 740px;
+    left: -14px;
+    width: 96px;
+    height: 210px;
+    background: linear-gradient(180deg, #4B527A 0%, #262C4A 100%);
+    border-radius: 12px 12px 0 0;
+    border: 2px solid rgba(176, 176, 239, 0.28);
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.55);
+    z-index: 8;
+  }
+  .console-dome {
+    position: absolute;
+    top: -38px;
+    left: 12px;
+    width: 72px;
+    height: 38px;
+    border-radius: 72px 72px 0 0;
+    background: radial-gradient(circle at 38% 35%, #807EEF 0%, #3C62FB 58%, #1C2B8A 100%);
+    box-shadow: 0 -6px 24px rgba(60, 98, 251, 0.65);
+  }
+
+  /* Central Pedestal + 3D AI Neural Core */
+  .pedestal-group {
+    position: absolute;
+    left: 50%;
+    top: 525px;
+    width: 300px;
+    height: 455px;
+    margin-left: -150px;
+    z-index: 12;
+  }
+
+  .pedestal-stem {
+    position: absolute;
+    left: 50%;
+    bottom: 34px;
+    width: 24px;
+    height: 170px;
+    margin-left: -12px;
+    background: linear-gradient(90deg, #6E7699 0%, #E6E9EF 38%, #8F96B8 72%, #3D4466 100%);
+    border-radius: 6px;
+  }
+  .pedestal-base {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    width: 196px;
+    height: 44px;
+    margin-left: -98px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 35%, #E6E9EF 0%, #8C94B5 52%, #3A4266 100%);
+    border: 2px solid rgba(255,255,255,0.4);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.72), 0 0 26px rgba(60, 98, 251, 0.35);
+  }
+
+  .neural-orb-wrap {
+    position: absolute;
+    left: 50%;
+    top: 12px;
+    width: 256px;
+    height: 256px;
+    margin-left: -128px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .neural-disc {
+    position: relative;
+    width: 224px;
+    height: 224px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #EEF2FF 0%, #B8C2FF 28%, #605EE0 68%, #2732A8 100%);
+    border: 8px solid #E6E9EF;
+    box-shadow:
+      0 0 38px rgba(60, 98, 251, 0.75),
+      0 0 84px rgba(128, 126, 239, 0.42),
+      inset 0 -16px 32px rgba(13, 20, 62, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Reflection of pedestal on floor */
+  .pedestal-reflection {
+    position: absolute;
+    left: 50%;
+    top: 966px;
+    width: 260px;
+    height: 250px;
+    margin-left: -130px;
+    z-index: 6;
+    transform: scaleY(-1);
+    opacity: 0.32;
+    filter: blur(2.5px);
+    mask-image: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 78%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 78%);
+    pointer-events: none;
+  }
+
+  /* Suspended Pendulum Price Tags */
+  .pendulum-tag {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform-origin: 50% 0%;
+    z-index: 24;
+    will-change: transform, opacity;
+  }
+  .tag-cord {
+    width: 2px;
+    background: linear-gradient(180deg, rgba(230,233,239,0.25) 0%, rgba(230,233,239,0.88) 100%);
+    margin: 0 auto;
+  }
+  .tag-card {
+    position: relative;
+    width: 176px;
+    background: linear-gradient(165deg, #F8FAFF 0%, #DFE5F5 100%);
+    border-radius: 14px;
+    padding: 18px 14px 16px;
+    text-align: center;
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.68), 0 0 22px rgba(60, 98, 251, 0.25);
+    clip-path: polygon(22% 0%, 78% 0%, 100% 13%, 100% 100%, 0% 100%, 0% 13%);
+  }
+  .tag-hole {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #0D143E;
+    margin: -4px auto 10px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+  }
+  .tag-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #515A82;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .tag-value {
+    font-family: "Montserrat", sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: #3C62FB;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin: 6px 0 12px;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .tag-barcode {
+    height: 22px;
+    width: 112px;
+    margin: 0 auto;
+    background: repeating-linear-gradient(
+      90deg,
+      #1A2142 0px, #1A2142 3px,
+      transparent 3px, transparent 5px,
+      #1A2142 5px, #1A2142 6px,
+      transparent 6px, transparent 9px,
+      #1A2142 9px, #1A2142 13px,
+      transparent 13px, transparent 15px
+    );
+    opacity: 0.72;
+  }
+  .tag-slash {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 84px;
+    height: 11px;
+    background: var(--strike-red);
+    border-radius: 6px;
+    transform: rotate(-18deg) scaleX(0);
+    transform-origin: left center;
+    box-shadow: 0 0 18px rgba(227, 41, 41, 0.85);
+  }
+
+  /* Act 5 Floating Liquid Glass KPI Chips */
+  .stage-kpi-chip {
+    position: absolute;
+    z-index: 25;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: rgba(13, 20, 62, 0.78);
+    border: 1.5px solid rgba(128, 126, 239, 0.7);
+    box-shadow: 0 0 28px rgba(60, 98, 251, 0.55), inset 0 1px 0 rgba(255,255,255,0.3);
+    font-family: "Montserrat", sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: #FFFFFF;
+    letter-spacing: 0.02em;
+    opacity: 0;
+  }
+
+  /* =========================================================
+     SCENES 2 & 4 — DUAL-PANEL SPLIT-SCREEN UI (top >= 235px)
+     ========================================================= */
+  .split-wrap {
+    position: absolute;
+    top: 238px;
+    left: 34px;
+    right: 34px;
+    bottom: 62px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 15;
+  }
+
+  .ui-panel {
+    position: relative;
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(14, 21, 56, 0.88) 0%, rgba(7, 11, 32, 0.94) 100%);
+    border: 1.5px solid rgba(76, 87, 145, 0.65);
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(176, 176, 239, 0.22),
+      0 0 32px rgba(60, 98, 251, 0.14);
+    padding: 16px 20px 20px;
+    overflow: visible;
+  }
+  .ui-panel-top { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .ui-panel-bottom { height: 292px; flex: 0 0 292px; display: flex; flex-direction: column; }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .panel-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--prop-periwinkle);
+    box-shadow: 0 0 8px var(--brand-electric);
+  }
+
+  /* Phone Frame inside Top Panel */
+  .phone-mockup {
+    position: relative;
+    width: 446px;
+    flex: 1;
+    margin: 0 auto;
+    border-radius: 34px;
+    background: #0B141A;
+    border: 2.5px solid rgba(128, 126, 239, 0.45);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 36px rgba(60, 98, 251, 0.22);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .wa-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px 13px;
+    background: #142029;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .wa-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3C62FB 0%, #807EEF 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+    color: #FFFFFF;
+    box-shadow: 0 0 14px rgba(60, 98, 251, 0.7);
+  }
+  .wa-name { font-size: 16px; font-weight: 700; color: #FFFFFF; }
+  .wa-status { font-size: 12.5px; font-weight: 600; color: #25D366; margin-top: 1px; }
+
+  .wa-body {
+    position: relative;
+    flex: 1;
+    padding: 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(60, 98, 251, 0.08) 0%, transparent 55%),
+      #0B141A;
+  }
+
+  .wa-msg {
+    max-width: 84%;
+    padding: 11px 14px;
+    border-radius: 15px;
+    font-size: 15.5px;
+    line-height: 1.32;
+    font-weight: 500;
+    color: #F1F5F9;
+    opacity: 0;
+    transform-origin: bottom center;
+  }
+  .wa-in {
+    align-self: flex-start;
+    background: #1E2C37;
+    border-bottom-left-radius: 4px;
+  }
+  .wa-out {
+    align-self: flex-end;
+    background: var(--wa-bubble);
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 6px 18px rgba(0, 91, 74, 0.35);
+  }
+  .wa-link-pill {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(29, 155, 83, 0.28);
+    border: 1px solid #1D9B53;
+    color: #8BF2B4;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .wa-typing {
+    position: absolute;
+    right: 16px;
+    top: 86px;
+    display: flex;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: #163C34;
+    opacity: 0;
+  }
+  .wa-typing span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #9FE7C0;
+  }
+
+  .wa-input-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px 14px;
+    background: #111B21;
+  }
+  .wa-input-fake {
+    flex: 1;
+    height: 36px;
+    border-radius: 18px;
+    background: #1E2B34;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    font-size: 13.5px;
+    color: #7D8C96;
+    margin-right: 10px;
+  }
+  .wa-send-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #1D9B53;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 900;
+  }
+
+  /* Floating Neon IA Badge popping outside phone */
+  .ia-float-badge {
+    position: absolute;
+    right: 16px;
+    top: 230px;
+    z-index: 25;
+    padding: 10px 18px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #3C62FB 0%, #605EE0 100%);
+    color: #FFFFFF;
+    font-family: "Montserrat", sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    box-shadow: 0 0 26px rgba(60, 98, 251, 0.85), 0 10px 24px rgba(0,0,0,0.5);
+    border: 1.5px solid rgba(255,255,255,0.45);
+    opacity: 0;
+  }
+
+  /* Bottom Dashboard Rows */
+  .dash-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 6px;
+  }
+  .dash-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 18px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, rgba(28, 39, 92, 0.72) 0%, rgba(16, 24, 62, 0.82) 100%);
+    border: 1.5px solid rgba(96, 94, 224, 0.45);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+  }
+  .dash-row-left { display: flex; flex-direction: column; gap: 3px; }
+  .dash-title { font-size: 18px; font-weight: 800; color: #FFFFFF; }
+  .dash-sub { font-size: 13.5px; font-weight: 500; color: #9EA6C7; }
+  .dash-badge {
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums lining-nums;
+    white-space: nowrap;
+  }
+  .badge-red { background: rgba(227, 41, 41, 0.24); border: 1.5px solid #E32929; color: #FF8E8E; }
+  .badge-blue { background: rgba(60, 98, 251, 0.32); border: 1.5px solid #3C62FB; color: #BFD0FF; }
+  .badge-green {
+    background: var(--profit-green);
+    border: 1.5px solid #53E891;
+    color: #FFFFFF;
+    box-shadow: 0 0 20px rgba(29, 155, 83, 0.65);
+  }
+
+  /* =========================================================
+     SCENE 3 — GEODESIC WIREFRAME DOME + 50 SIMULTANEOUS CHATS
+     ========================================================= */
+  .dome-header {
+    position: absolute;
+    top: 266px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 16;
+  }
+  .dome-badge-top {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(60, 98, 251, 0.92), rgba(96, 94, 224, 0.92));
+    border: 1.5px solid rgba(255,255,255,0.45);
+    box-shadow: 0 0 32px rgba(60, 98, 251, 0.85);
+    font-family: "Montserrat", sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: #FFFFFF;
+    margin-bottom: 14px;
+    opacity: 0;
+  }
+  .dome-title {
+    font-family: "Montserrat", sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    color: #CFD7F5;
+  }
+
+  .arch-guide-box {
+    position: absolute;
+    top: 392px;
+    left: 38px;
+    right: 38px;
+    height: 492px;
+    border-top: 2px solid rgba(230, 233, 239, 0.55);
+    border-left: 1.5px solid rgba(230, 233, 239, 0.25);
+    border-right: 1.5px solid rgba(230, 233, 239, 0.25);
+    z-index: 12;
+    pointer-events: none;
+  }
+  .time-pill {
+    position: absolute;
+    top: 414px;
+    left: 60px;
+    padding: 8px 18px;
+    border-radius: 10px;
+    background: rgba(17, 30, 109, 0.82);
+    border: 1.5px solid #3C62FB;
+    font-family: "Montserrat", sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: #E6E9EF;
+    box-shadow: 0 0 18px rgba(60, 98, 251, 0.45);
+    z-index: 16;
+  }
+
+  .dome-svg-wrap {
+    position: absolute;
+    top: 528px;
+    left: 50%;
+    width: 560px;
+    height: 360px;
+    margin-left: -280px;
+    z-index: 14;
+  }
+  .dome-reflection {
+    position: absolute;
+    top: 882px;
+    left: 50%;
+    width: 560px;
+    height: 230px;
+    margin-left: -280px;
+    z-index: 6;
+    transform: scaleY(-1);
+    opacity: 0.28;
+    filter: blur(2.5px);
+    mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 78%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 78%);
+    pointer-events: none;
+  }
+
+  /* Stylized 3D Walking Mannequins */
+  .walker {
+    position: absolute;
+    top: 632px;
+    width: 110px;
+    height: 250px;
+    z-index: 18;
+    will-change: transform;
+  }
+  .float-lead {
+    position: absolute;
+    font-family: "Montserrat", sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: #B0B0EF;
+    text-shadow: 0 0 16px rgba(60, 98, 251, 0.9);
+    z-index: 20;
+    opacity: 0;
+  }
+
+  /* Bottom Odometer Counter */
+  .dome-counter-wrap {
+    position: absolute;
+    bottom: 108px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 22;
+  }
+  #dome-num {
+    font-family: "Montserrat", sans-serif;
+    font-size: 112px;
+    font-weight: 900;
+    line-height: 0.95;
+    color: #807EEF;
+    text-shadow: 0 0 36px rgba(60, 98, 251, 0.85), 0 8px 24px rgba(0,0,0,0.7);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .dome-sub {
+    margin-top: 8px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #E6E9EF;
+  }
+
+  /* =========================================================
+     SCENE 4 — LOCKSCREEN PUSH NOTIFICATION
+     ========================================================= */
+  .lockscreen-phone {
+    position: relative;
+    width: 446px;
+    flex: 1;
+    margin: 0 auto;
+    border-radius: 34px;
+    background: radial-gradient(ellipse 90% 80% at 50% 28%, #152166 0%, #0A1033 58%, #06091E 100%);
+    border: 2.5px solid rgba(128, 126, 239, 0.5);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 36px rgba(60, 98, 251, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 36px 24px 24px;
+    overflow: hidden;
+  }
+  .ls-date {
+    font-size: 17px;
+    font-weight: 600;
+    color: #B4BEE6;
+    margin-bottom: 4px;
+  }
+  .ls-time {
+    font-family: "Montserrat", sans-serif;
+    font-size: 74px;
+    font-weight: 900;
+    color: #FFFFFF;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-shadow: 0 0 28px rgba(60, 98, 251, 0.45);
+    margin-bottom: 36px;
+  }
+  .push-card {
+    width: 100%;
+    border-radius: 20px;
+    background: #FFFFFF;
+    color: #0D143E;
+    padding: 18px 18px 16px;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), 0 0 28px rgba(60, 98, 251, 0.35);
+    opacity: 0;
+  }
+  .push-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .push-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 800;
+    font-size: 15px;
+    color: #0D143E;
+  }
+  .push-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #3C62FB, #605EE0);
+    color: #FFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .push-ago { font-size: 12.5px; color: #747E9C; font-weight: 600; }
+  .push-body {
+    font-size: 16.5px;
+    line-height: 1.35;
+    font-weight: 600;
+    color: #1F294D;
+    margin-bottom: 14px;
+  }
+  .push-btn {
+    width: 100%;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--brand-electric);
+    color: #FFFFFF;
+    font-family: "Montserrat", sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(60, 98, 251, 0.45);
+  }
+
+  /* =========================================================
+     SCENE 5B — OUTRO CTA ESPACIAL
+     ========================================================= */
+  #scene-outro {
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, #091136 0%, #010412 76%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  #star-field {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .star-sq {
+    position: absolute;
+    background: #3C62FB;
+    border-radius: 1px;
+    box-shadow: 0 0 8px rgba(60, 98, 251, 0.9);
+  }
+  .outro-kicker {
+    font-family: "Montserrat", sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #CFD7F5;
+    margin-bottom: 10px;
+    opacity: 0;
+  }
+  .outro-hero {
+    font-family: "Montserrat", sans-serif;
+    font-size: 98px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+    line-height: 1;
+    text-shadow: 0 0 38px rgba(60, 98, 251, 0.78), 0 0 84px rgba(128, 126, 239, 0.35);
+    margin-bottom: 16px;
+    opacity: 0;
+  }
+  .outro-sub {
+    font-family: "Montserrat", sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: #D9E0F7;
+    margin-bottom: 34px;
+    opacity: 0;
+  }
+  .outro-handle {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: rgba(13, 20, 62, 0.85);
+    border: 1.5px solid rgba(128, 126, 239, 0.65);
+    box-shadow: 0 0 28px rgba(60, 98, 251, 0.45);
+    font-family: "Montserrat", sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #FFFFFF;
+    opacity: 0;
+  }
+  .outro-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3C62FB, #8B0FB1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-width="720" data-height="1280" data-fps="30" data-duration="45" data-motion-blur="on">
+  <audio id="master-audio" src="./audio/master_audio.mp3" data-start="0" data-duration="45" data-volume="1"></audio>
+
+  <div class="bg-iso-grid"></div>
+  <div class="bg-vignette"></div>
+
+  <!-- TOP SAFE-ZONE DYNAMIC PT-BR CAPTIONS -->
+  <div id="caption-zone"></div>
+
+  <!-- =========================================================
+       SCENE 1 & 5A: PALCO 3D ARQUITETÔNICO
+       ========================================================= -->
+  <div id="scene-stage" class="scene">
+    <div id="stage-cam">
+      <div class="floor-wrap">
+        <div class="floor-plane"></div>
+        <div class="floor-sheen"></div>
+      </div>
+
+      <div class="arch-frame">
+        <div class="arch-inner-glow"></div>
+        <svg id="arch-growth-svg" viewBox="0 0 470 360">
+          <defs>
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3C62FB" stop-opacity="0.58"/>
+              <stop offset="100%" stop-color="#3C62FB" stop-opacity="0.0"/>
+            </linearGradient>
+          </defs>
+          <path id="growth-area" d="M 10 340 L 85 315 L 155 290 L 220 250 L 290 190 L 365 110 L 455 28 L 455 340 Z" fill="url(#areaGrad)" opacity="0"/>
+          <path id="growth-line" d="M 10 340 L 85 315 L 155 290 L 220 250 L 290 190 L 365 110 L 455 28"
+            fill="none" stroke="#6892FF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"
+            style="filter: drop-shadow(0 0 12px rgba(60,98,251,0.95));"/>
+        </svg>
+      </div>
+
+      <div class="wall-clock">
+        <div id="clock-h" class="clock-hand-h"></div>
+        <div id="clock-m" class="clock-hand-m"></div>
+        <div class="clock-pin"></div>
+      </div>
+
+      <div class="left-console">
+        <div class="console-dome"></div>
+      </div>
+
+      <!-- Central 3D Pedestal + Neural AI Core -->
+      <div class="pedestal-group" id="pedestal-hero">
+        <div class="neural-orb-wrap" id="neural-orb">
+          <div class="neural-disc">
+            <svg width="176" height="176" viewBox="0 0 176 176">
+              <g id="orb-ring-1" transform-origin="88 88">
+                <ellipse cx="88" cy="88" rx="70" ry="28" fill="none" stroke="#FFFFFF" stroke-width="3.5" opacity="0.9" transform="rotate(-28 88 88)"/>
+                <circle cx="150" cy="56" r="7" fill="#FFFFFF"/>
+              </g>
+              <g id="orb-ring-2" transform-origin="88 88">
+                <ellipse cx="88" cy="88" rx="70" ry="28" fill="none" stroke="#B0B0EF" stroke-width="3" opacity="0.85" transform="rotate(32 88 88)"/>
+                <circle cx="28" cy="52" r="6" fill="#E6E9EF"/>
+              </g>
+              <g id="orb-ring-3" transform-origin="88 88">
+                <circle cx="88" cy="88" r="34" fill="rgba(13,20,62,0.52)" stroke="#FFFFFF" stroke-width="3"/>
+                <text x="88" y="99" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="34" font-weight="900" fill="#FFFFFF">IA</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="pedestal-stem"></div>
+        <div class="pedestal-base"></div>
+      </div>
+
+      <!-- Mirrored floor reflection of the pedestal & orb -->
+      <div class="pedestal-reflection">
+        <div style="width:186px;height:186px;border-radius:50%;margin:0 auto;background:radial-gradient(circle, rgba(128,126,239,0.75) 0%, rgba(60,98,251,0.35) 60%, transparent 100%);border:6px solid rgba(230,233,239,0.45);"></div>
+        <div style="width:20px;height:65px;margin:-4px auto 0;background:rgba(160,170,210,0.45);"></div>
+      </div>
+
+      <!-- Pendulum Tag: 3h DE ESPERA -->
+      <div id="tag-wait" class="pendulum-tag" style="margin-left: 36px; opacity: 0;">
+        <div class="tag-cord" style="height: 610px;"></div>
+        <div class="tag-card">
+          <div class="tag-hole"></div>
+          <div class="tag-label">TEMPO DE ESPERA</div>
+          <div class="tag-value">3h</div>
+          <div class="tag-barcode"></div>
+          <div id="tag-wait-slash" class="tag-slash"></div>
+        </div>
+      </div>
+
+      <!-- Pendulum Tag: PASSO 1 -->
+      <div id="tag-step1" class="pendulum-tag" style="margin-left: -210px; opacity: 0;">
+        <div class="tag-cord" style="height: 560px;"></div>
+        <div class="tag-card">
+          <div class="tag-hole"></div>
+          <div class="tag-label">PASSO</div>
+          <div class="tag-value">1</div>
+          <div class="tag-barcode"></div>
+        </div>
+      </div>
+
+      <!-- Pendulum Tag: PASSO 2 -->
+      <div id="tag-step2" class="pendulum-tag" style="margin-left: 50px; opacity: 0;">
+        <div class="tag-cord" style="height: 620px;"></div>
+        <div class="tag-card">
+          <div class="tag-hole"></div>
+          <div class="tag-label">PASSO</div>
+          <div class="tag-value">2</div>
+          <div class="tag-barcode"></div>
+        </div>
+      </div>
+
+      <!-- Pendulum Tag Act 5: LIMITE -->
+      <div id="tag-limit" class="pendulum-tag" style="margin-left: 30px; opacity: 0;">
+        <div class="tag-cord" style="height: 600px;"></div>
+        <div class="tag-card">
+          <div class="tag-hole"></div>
+          <div class="tag-label">ATENDIMENTO MANUAL</div>
+          <div class="tag-value" style="font-size:34px; color:#E32929; margin: 14px 0 16px;">LIMITE</div>
+          <div class="tag-barcode"></div>
+        </div>
+      </div>
+
+      <!-- Act 5 Floating KPI Chips -->
+      <div id="stage-kpi-1" class="stage-kpi-chip" style="top: 368px; left: 74px;">⚡ IA 24h ON</div>
+      <div id="stage-kpi-2" class="stage-kpi-chip" style="top: 416px; right: 116px; border-color: #53E891; box-shadow: 0 0 28px rgba(29,155,83,0.65);">+3,4× ESCALA</div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCENE 2: UI SPLIT-SCREEN #1 (WHATSAPP + PAINEL CONVERSÃO)
+       ========================================================= -->
+  <div id="scene-split1" class="scene">
+    <div class="split-wrap">
+      <div class="ui-panel ui-panel-top">
+        <div class="panel-header"><span class="panel-dot"></span>WHATSAPP DA EMPRESA • IA ATENDENDO</div>
+        <div class="phone-mockup">
+          <div class="wa-header">
+            <div class="wa-avatar">IA</div>
+            <div>
+              <div class="wa-name">Agente Comercial IA</div>
+              <div style="position:relative; height:17px;">
+                <div id="wa1-st-online" class="wa-status" style="position:absolute; left:0; top:0; white-space:nowrap;">online</div>
+                <div id="wa1-st-typing" class="wa-status" style="position:absolute; left:0; top:0; white-space:nowrap; opacity:0;">digitando...</div>
+                <div id="wa1-st-ia" class="wa-status" style="position:absolute; left:0; top:0; white-space:nowrap; opacity:0;">IA respondendo • online</div>
+              </div>
+            </div>
+          </div>
+          <div class="wa-body">
+            <div id="wa1-m1" class="wa-msg wa-in">Oi! Qual o valor do plano completo?</div>
+            <div id="wa1-typing" class="wa-typing"><span></span><span></span><span></span></div>
+            <div id="wa1-m2" class="wa-msg wa-out">Oi! O Plano Pro é <strong>R$ 297/mês</strong> com setup incluso. Quer o link agora? ⚡</div>
+            <div id="wa1-m3" class="wa-msg wa-in">Tem suporte pra configurar?</div>
+            <div id="wa1-m4" class="wa-msg wa-out">
+              Sim! Tudo guiado passo a passo ✓
+              <div class="wa-link-pill">🔗 Link de pagamento Pix / Cartão</div>
+            </div>
+          </div>
+          <div class="wa-input-bar">
+            <div class="wa-input-fake">Mensagem</div>
+            <div class="wa-send-btn">➤</div>
+          </div>
+        </div>
+        <div id="badge-ia24" class="ia-float-badge">IA • 24h</div>
+      </div>
+
+      <div class="ui-panel ui-panel-bottom">
+        <div class="panel-header"><span class="panel-dot"></span>MEU PAINEL • TEMPO E CONVERSÃO</div>
+        <div class="dash-list">
+          <div id="s1-row1" class="dash-row">
+            <div class="dash-row-left">
+              <div class="dash-title">Tempo de resposta</div>
+              <div style="position:relative; height:18px;">
+                <div id="s1-row1-sub-a" class="dash-sub" style="position:absolute; left:0; top:0; white-space:nowrap;">atendimento manual anterior</div>
+                <div id="s1-row1-sub-b" class="dash-sub" style="position:absolute; left:0; top:0; white-space:nowrap; opacity:0;">resposta instantânea da IA</div>
+              </div>
+            </div>
+            <div style="position:relative; width:126px; height:38px;">
+              <div id="s1-row1-badge-a" class="dash-badge badge-red" style="position:absolute; right:0; top:0;">3h 12min</div>
+              <div id="s1-row1-badge-b" class="dash-badge badge-green" style="position:absolute; right:0; top:0; opacity:0;">3 seg</div>
+            </div>
+          </div>
+          <div id="s1-row2" class="dash-row">
+            <div class="dash-row-left">
+              <div class="dash-title">#418 Novo Lead • Plano Pro</div>
+              <div class="dash-sub">qualificado e respondido pela IA</div>
+            </div>
+            <div class="dash-badge badge-green">✓ link enviado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCENE 3: DOMO GEODÉSICO WIREFRAME + 50 ATENDIMENTOS
+       ========================================================= -->
+  <div id="scene-dome" class="scene">
+    <div class="floor-wrap">
+      <div class="floor-plane"></div>
+      <div class="floor-sheen"></div>
+    </div>
+
+    <div class="dome-header">
+      <div id="badge-zerofila" class="dome-badge-top">✓ ZERO FILA • NINGUÉM ESPERA</div>
+      <div class="dome-title">CENTRAL IA</div>
+    </div>
+
+    <div class="arch-guide-box"></div>
+    <div class="time-pill">SEX 21:00</div>
+
+    <!-- Precision SVG Geodesic Wireframe Dome -->
+    <div class="dome-svg-wrap" id="dome-svg-wrap">
+      <svg viewBox="0 0 560 360" width="560" height="360">
+        <defs>
+          <radialGradient id="domeFill" cx="50%" cy="62%" r="52%">
+            <stop offset="0%" stop-color="#3C62FB" stop-opacity="0.42"/>
+            <stop offset="68%" stop-color="#0D143E" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#050922" stop-opacity="0.15"/>
+          </radialGradient>
+        </defs>
+        <!-- Dome base ellipse -->
+        <ellipse cx="280" cy="318" rx="236" ry="34" fill="rgba(60,98,251,0.18)" stroke="#B0B0EF" stroke-width="2.5"/>
+        <!-- Dome silhouette fill -->
+        <path d="M 44 318 A 236 236 0 0 1 516 318 Z" fill="url(#domeFill)" stroke="#E6E9EF" stroke-width="2.8"/>
+        <!-- Geodesic latitude arcs -->
+        <path d="M 78 220 Q 280 258 482 220" fill="none" stroke="rgba(176,176,239,0.58)" stroke-width="1.6"/>
+        <path d="M 136 142 Q 280 172 424 142" fill="none" stroke="rgba(176,176,239,0.52)" stroke-width="1.5"/>
+        <path d="M 205 94 Q 280 112 355 94" fill="none" stroke="rgba(176,176,239,0.48)" stroke-width="1.4"/>
+        <!-- Geodesic ribs / triangulation -->
+        <path d="M 280 82 L 136 142 L 78 220 L 44 318 M 280 82 L 424 142 L 482 220 L 516 318" fill="none" stroke="rgba(230,233,239,0.55)" stroke-width="1.5"/>
+        <path d="M 280 82 L 210 154 L 160 236 L 136 318 M 280 82 L 350 154 L 400 236 L 424 318" fill="none" stroke="rgba(176,176,239,0.52)" stroke-width="1.4"/>
+        <path d="M 136 142 L 210 154 L 160 236 L 78 220 L 136 318 L 160 236 L 236 318" fill="none" stroke="rgba(128,126,239,0.48)" stroke-width="1.3"/>
+        <path d="M 424 142 L 350 154 L 400 236 L 482 220 L 424 318 L 400 236 L 324 318" fill="none" stroke="rgba(128,126,239,0.48)" stroke-width="1.3"/>
+        <path d="M 210 154 L 280 166 L 350 154 M 280 82 L 280 166 L 236 244 L 324 244 L 280 166" fill="none" stroke="rgba(176,176,239,0.45)" stroke-width="1.3"/>
+        <!-- Glowing Door Arch inside Dome -->
+        <path d="M 234 318 L 234 214 A 46 46 0 0 1 326 214 L 326 318" fill="rgba(13,20,62,0.78)" stroke="#FFFFFF" stroke-width="3"/>
+        <!-- Pulsing mini AI core inside dome -->
+        <g id="dome-core-g">
+          <circle cx="280" cy="248" r="24" fill="#605EE0" stroke="#FFFFFF" stroke-width="3" style="filter: drop-shadow(0 0 16px #3C62FB);"/>
+          <text x="280" y="255" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="18" font-weight="900" fill="#FFFFFF">IA</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="dome-reflection">
+      <svg viewBox="0 0 560 360" width="560" height="230">
+        <path d="M 44 318 A 236 236 0 0 1 516 318 Z" fill="rgba(60,98,251,0.32)" stroke="rgba(230,233,239,0.55)" stroke-width="3"/>
+      </svg>
+    </div>
+
+    <!-- Walking Minimalist 3D Mannequins -->
+    <div id="walker-1" class="walker" style="left: -130px;">
+      <svg viewBox="0 0 110 250" width="110" height="250">
+        <defs><linearGradient id="manG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#9BA5C9"/></linearGradient></defs>
+        <circle cx="56" cy="30" r="17" fill="url(#manG1)"/>
+        <rect x="42" y="54" width="28" height="68" rx="14" fill="url(#manG1)"/>
+        <line x1="56" y1="68" x2="88" y2="96" stroke="url(#manG1)" stroke-width="13" stroke-linecap="round"/>
+        <line x1="56" y1="68" x2="28" y2="108" stroke="#8C96BA" stroke-width="12" stroke-linecap="round"/>
+        <line x1="50" y1="118" x2="26" y2="218" stroke="#9EA8CC" stroke-width="15" stroke-linecap="round"/>
+        <line x1="62" y1="118" x2="84" y2="218" stroke="url(#manG1)" stroke-width="15" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div id="walker-2" class="walker" style="left: 740px;">
+      <svg viewBox="0 0 110 250" width="110" height="250" style="transform: scaleX(-1);">
+        <circle cx="56" cy="30" r="17" fill="url(#manG1)"/>
+        <rect x="42" y="54" width="28" height="68" rx="14" fill="url(#manG1)"/>
+        <line x1="56" y1="68" x2="88" y2="96" stroke="url(#manG1)" stroke-width="13" stroke-linecap="round"/>
+        <line x1="56" y1="68" x2="28" y2="108" stroke="#8C96BA" stroke-width="12" stroke-linecap="round"/>
+        <line x1="50" y1="118" x2="26" y2="218" stroke="#9EA8CC" stroke-width="15" stroke-linecap="round"/>
+        <line x1="62" y1="118" x2="84" y2="218" stroke="url(#manG1)" stroke-width="15" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div id="walker-3" class="walker" style="left: -160px; top: 652px; transform: scale(0.92);">
+      <svg viewBox="0 0 110 250" width="110" height="250">
+        <circle cx="56" cy="30" r="17" fill="url(#manG1)"/>
+        <rect x="42" y="54" width="28" height="68" rx="14" fill="url(#manG1)"/>
+        <line x1="56" y1="68" x2="84" y2="100" stroke="url(#manG1)" stroke-width="13" stroke-linecap="round"/>
+        <line x1="50" y1="118" x2="32" y2="218" stroke="#9EA8CC" stroke-width="15" stroke-linecap="round"/>
+        <line x1="62" y1="118" x2="80" y2="218" stroke="url(#manG1)" stroke-width="15" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Floating +1 particles -->
+    <div id="fl-1" class="float-lead" style="left: 96px; top: 556px;">+1 ATENDIMENTO</div>
+    <div id="fl-2" class="float-lead" style="right: 92px; top: 544px;">+1 LEAD</div>
+    <div id="fl-3" class="float-lead" style="left: 260px; top: 536px;">+1 VENDA</div>
+    <div id="fl-4" class="float-lead" style="left: 155px; top: 548px;">+1 CONVERSA</div>
+
+    <div class="dome-counter-wrap">
+      <div id="dome-num">00</div>
+      <div class="dome-sub">ATENDIMENTOS AO MESMO TEMPO</div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCENE 4: UI SPLIT-SCREEN #2 (FOLLOW-UP AUTOMÁTICO + PIX)
+       ========================================================= -->
+  <div id="scene-split2" class="scene">
+    <div class="split-wrap">
+      <div class="ui-panel ui-panel-top">
+        <div class="panel-header"><span class="panel-dot"></span>CELULAR DO CLIENTE • SÁBADO, 10:00</div>
+        <div class="lockscreen-phone">
+          <div class="ls-date">sábado, 12 de dezembro</div>
+          <div class="ls-time">10:00</div>
+          <div id="push-card" class="push-card">
+            <div class="push-top">
+              <div class="push-brand"><span class="push-icon">IA</span>Agente Comercial IA</div>
+              <div class="push-ago">agora</div>
+            </div>
+            <div class="push-body">
+              Lucas, sua vaga com bônus ainda está reservada hoje. Vamos ativar? ⚡
+            </div>
+            <div style="position:relative; width:100%; height:46px;">
+              <div id="push-btn-a" class="push-btn" style="position:absolute; inset:0;">Confirmar agora</div>
+              <div id="push-btn-b" class="push-btn" style="position:absolute; inset:0; background:#1D9B53; box-shadow:0 8px 24px rgba(29,155,83,0.65); opacity:0;">✓ Pago via Pix</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ui-panel ui-panel-bottom">
+        <div class="panel-header"><span class="panel-dot"></span>MEU PAINEL • RECEITA AUTOMÁTICA</div>
+        <div class="dash-list">
+          <div id="s2-row1" class="dash-row">
+            <div class="dash-row-left">
+              <div class="dash-title">Lucas • Plano Pro (via IA)</div>
+              <div class="dash-sub">follow-up automático no WhatsApp</div>
+            </div>
+            <div class="dash-badge badge-green">R$ 297</div>
+          </div>
+          <div id="s2-row2" class="dash-row">
+            <div class="dash-row-left">
+              <div class="dash-title">Custo extra de equipe</div>
+              <div class="dash-sub">100% operado pelo agente 24h</div>
+            </div>
+            <div style="position:relative; width:110px; height:38px;">
+              <div id="s2-row2-badge-a" class="dash-badge badge-blue" style="position:absolute; right:0; top:0;">27%</div>
+              <div id="s2-row2-badge-b" class="dash-badge badge-green" style="position:absolute; right:0; top:0; opacity:0;">R$ 0,00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCENE 5B: OUTRO CTA ESPACIAL
+       ========================================================= -->
+  <div id="scene-outro" class="scene">
+    <div id="star-field"></div>
+    <div id="outro-kicker" class="outro-kicker">Comenta</div>
+    <div id="outro-hero" class="outro-hero">AGENTE</div>
+    <div id="outro-sub" class="outro-sub">e eu te mando o passo a passo</div>
+    <div id="outro-handle" class="outro-handle">
+      <div class="outro-avatar">IA</div>
+      <span>@verticalmotion.ia</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // Deterministic PRNG for starry particle field
+  let seed = 421337;
+  function rand() {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  }
+
+  const starField = document.getElementById("star-field");
+  const stars = [];
+  for (let i = 0; i < 54; i++) {
+    const s = document.createElement("div");
+    s.className = "star-sq";
+    const size = 2 + Math.floor(rand() * 4);
+    s.style.width = size + "px";
+    s.style.height = size + "px";
+    s.style.left = (rand() * 100).toFixed(1) + "%";
+    s.style.top = (rand() * 100).toFixed(1) + "%";
+    s.style.opacity = (0.25 + rand() * 0.7).toFixed(2);
+    starField.appendChild(s);
+    stars.push(s);
+  }
+
+  // =========================================================
+  // MILLISECOND-EXACT PT-BR CAPTIONS (from word_timings.json)
+  // =========================================================
+  // Each cluster: [endClearTime, [ [word, startTime, class], ... ]]
+  const captionClusters = [
+    [2.38, [
+      ["SE VOCÊ AINDA", 0.095, "cap-sm"],
+      ["RESPONDE", 0.868, "cap-lg"],
+      ["CLIENTES", 1.345, "cap-lg"],
+      ["NA MÃO,", 1.834, "cap-sm"]
+    ]],
+    [4.95, [
+      ["ESTÁ PERDENDO", 2.448, "cap-sm"],
+      ["METADE", 3.039, "cap-lg"],
+      ["DAS VENDAS PRA", 3.470, "cap-sm"],
+      ["DEMORA.", 4.175, "cap-lg"]
+    ]],
+    [7.32, [
+      ["COM UM AGENTE DE", 5.364, "cap-sm"],
+      ["INTELIGÊNCIA", 6.080, "cap-accent"],
+      ["ARTIFICIAL,", 6.560, "cap-accent"]
+    ]],
+    [8.82, [
+      ["ISSO ACABA", 7.386, "cap-sm"],
+      ["HOJE.", 7.955, "cap-lg"]
+    ]],
+    [9.74, [
+      ["PRIMEIRO.", 9.068, "cap-lg"]
+    ]],
+    [11.55, [
+      ["O CLIENTE CHAMA NO", 9.807, "cap-sm"],
+      ["WHATSAPP", 10.705, "cap-accent"]
+    ]],
+    [12.88, [
+      ["E A", 11.636, "cap-sm"],
+      ["INTELIGÊNCIA", 11.784, "cap-accent"],
+      ["ARTIFICIAL", 12.260, "cap-accent"]
+    ]],
+    [14.30, [
+      ["RESPONDE EM", 12.909, "cap-sm"],
+      ["3 SEGUNDOS,", 13.420, "cap-lg"]
+    ]],
+    [14.95, [
+      ["TIRA", 14.375, "cap-sm"],
+      ["DÚVIDAS", 14.602, "cap-lg"]
+    ]],
+    [16.82, [
+      ["E ENVIA O", 14.977, "cap-sm"],
+      ["LINK DE PAGAMENTO.", 15.455, "cap-lg"]
+    ]],
+    [18.22, [
+      ["SEXTA À NOITE,", 17.227, "cap-lg"]
+    ]],
+    [20.85, [
+      ["CINQUENTA", 18.273, "cap-accent"],
+      ["CLIENTES CHAMANDO", 18.761, "cap-sm"],
+      ["AO MESMO TEMPO.", 19.602, "cap-lg"]
+    ]],
+    [22.40, [
+      ["A", 21.159, "cap-sm"],
+      ["INTELIGÊNCIA", 21.261, "cap-accent"],
+      ["ARTIFICIAL", 21.750, "cap-accent"]
+    ]],
+    [24.08, [
+      ["ATENDE TODO MUNDO", 22.432, "cap-sm"],
+      ["SEM FILA,", 23.352, "cap-lg"]
+    ]],
+    [25.55, [
+      ["E NINGUÉM", 24.136, "cap-sm"],
+      ["ESPERA.", 24.602, "cap-lg"]
+    ]],
+    [26.55, [
+      ["SEGUNDO.", 25.830, "cap-lg"]
+    ]],
+    [27.54, [
+      ["QUEM NÃO FECHOU", 26.625, "cap-sm"],
+      ["NA HORA", 27.261, "cap-lg"]
+    ]],
+    [28.92, [
+      ["RECEBE UM", 27.580, "cap-sm"],
+      ["LEMBRETE AUTOMÁTICO", 28.011, "cap-accent"]
+    ]],
+    [30.25, [
+      ["NO DIA", 28.943, "cap-sm"],
+      ["SEGUINTE.", 29.250, "cap-lg"]
+    ]],
+    [31.62, [
+      ["ELE SÓ", 30.545, "cap-sm"],
+      ["CONFIRMA,", 30.932, "cap-lg"]
+    ]],
+    [33.48, [
+      ["E A VENDA CAI", 31.693, "cap-sm"],
+      ["SOZINHA.", 32.466, "cap-accent"]
+    ]],
+    [37.05, [
+      ["EMPRESA SEM", 33.807, "cap-sm"],
+      ["IA", 34.557, "cap-accent"],
+      ["TRABALHA NO", 35.682, "cap-sm"],
+      ["LIMITE.", 36.159, "cap-lg"]
+    ]],
+    [40.75, [
+      ["EMPRESA COM", 37.386, "cap-sm"],
+      ["IA", 37.989, "cap-accent"],
+      ["ESCALA", 39.102, "cap-accent"],
+      ["ENQUANTO VOCÊ DORME.", 39.443, "cap-sm"]
+    ]]
+    // Final sentence (41.19s+) is displayed directly by the Outro CTA centerpiece ("Comenta AGENTE...")
+  ];
+
+  const capZone = document.getElementById("caption-zone");
+  const tl = gsap.timeline({ paused: true });
+
+  captionClusters.forEach(([clearAt, tokens], idx) => {
+    const cluster = document.createElement("div");
+    cluster.className = "cap-cluster";
+    cluster.id = "cap-c-" + idx;
+    const firstT = tokens[0][1];
+
+    const wordEls = tokens.map(([txt, t, cls]) => {
+      const span = document.createElement("span");
+      span.className = "cap-w " + cls;
+      span.textContent = txt;
+      cluster.appendChild(span);
+      return { span, t };
+    });
+    capZone.appendChild(cluster);
+
+    tl.set(cluster, { autoAlpha: 1 }, Math.max(0, firstT - 0.04));
+    wordEls.forEach(({ span, t }) => {
+      tl.fromTo(
+        span,
+        { opacity: 0, filter: "blur(8px)", scale: 0.92, y: 7 },
+        { opacity: 1, filter: "blur(0px)", scale: 1, y: 0, duration: 0.14, ease: "power3.out" },
+        t
+      );
+    });
+    tl.to(cluster, { autoAlpha: 0, filter: "blur(6px)", duration: 0.12, ease: "power2.in" }, clearAt - 0.06);
+  });
+
+  // =========================================================
+  // ACT 1: PALCO 3D ARQUITETÔNICO (0.00s -> 8.80s)
+  // =========================================================
+  tl.set("#scene-stage", { autoAlpha: 1, scale: 1, filter: "blur(0px)" }, 0);
+  tl.set(["#tag-wait", "#tag-step1", "#tag-step2", "#tag-limit"], { y: -960, opacity: 0 }, 0);
+  tl.fromTo("#stage-cam", { scale: 1.08, y: 12 }, { scale: 1.0, y: 0, duration: 1.2, ease: "power3.out" }, 0);
+  // Subtle continuous camera breathing & orbital rings
+  tl.to("#stage-cam", { scale: 1.03, duration: 7.4, ease: "sine.inOut" }, 1.2);
+  tl.to("#orb-ring-1", { rotation: 360, duration: 8.8, ease: "none" }, 0);
+  tl.to("#orb-ring-2", { rotation: -360, duration: 10.5, ease: "none" }, 0);
+  tl.to("#clock-m", { rotation: 720, duration: 8.8, ease: "none" }, 0);
+  tl.to("#clock-h", { rotation: 60, duration: 8.8, ease: "none" }, 0);
+  tl.to("#neural-orb", { y: -12, duration: 2.2, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0);
+
+  // Pendulum Tag "3h DE ESPERA" drops at 2.40s
+  tl.fromTo("#tag-wait",
+    { y: -920, rotation: 15, opacity: 1 },
+    { y: 0, rotation: -10, opacity: 1, duration: 0.45, ease: "power3.out", immediateRender: false },
+    2.40
+  )
+  .to("#tag-wait", { rotation: 6, duration: 0.36, ease: "sine.inOut" }, 2.85)
+  .to("#tag-wait", { rotation: -3, duration: 0.32, ease: "sine.inOut" }, 3.21)
+  .to("#tag-wait", { rotation: 0, duration: 0.28, ease: "sine.out" }, 3.53);
+
+  // Red diagonal slash cuts "3h" at 4.15s ("pra demora")
+  tl.to("#tag-wait-slash", { scaleX: 1, duration: 0.22, ease: "power4.out" }, 4.15);
+  tl.to("#stage-cam", { x: -6, duration: 0.04 }, 4.17)
+    .to("#stage-cam", { x: 6, duration: 0.04 }, 4.21)
+    .to("#stage-cam", { x: 0, duration: 0.05 }, 4.25);
+
+  // At 5.40s ("Com um agente de inteligência artificial"), 3h tag detaches & falls out; orb pulses bright!
+  tl.to("#tag-wait", { y: 660, x: 110, rotation: 28, opacity: 0, duration: 0.55, ease: "power3.in" }, 5.40);
+  tl.to("#neural-orb", { scale: 1.12, duration: 0.35, ease: "back.out(1.7)" }, 6.08)
+    .to("#neural-orb", { scale: 1.0, duration: 0.45, ease: "power2.out" }, 6.50);
+
+  // Passo 1 & 2 pendulum tags preview at 7.35s
+  tl.fromTo("#tag-step1",
+    { y: -920, rotation: -14, opacity: 1 },
+    { y: 0, rotation: 8, opacity: 1, duration: 0.42, ease: "power3.out", immediateRender: false },
+    7.35
+  ).to("#tag-step1", { rotation: -2, duration: 0.35, ease: "sine.inOut" }, 7.77);
+
+  tl.fromTo("#tag-step2",
+    { y: -920, rotation: 14, opacity: 1 },
+    { y: 0, rotation: -7, opacity: 1, duration: 0.42, ease: "power3.out", immediateRender: false },
+    7.55
+  ).to("#tag-step2", { rotation: 2, duration: 0.35, ease: "sine.inOut" }, 7.97);
+
+  // Scene 1 exit -> Scene 2 entrance (Speed-Blur zoom transition at 8.70s)
+  tl.to("#scene-stage", { scale: 1.14, filter: "blur(14px)", autoAlpha: 0, duration: 0.26, ease: "power3.in" }, 8.65);
+
+  // =========================================================
+  // ACT 2: UI SPLIT-SCREEN #1 (8.80s -> 16.90s)
+  // =========================================================
+  tl.fromTo("#scene-split1",
+    { autoAlpha: 0, scale: 0.92, filter: "blur(14px)" },
+    { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "power4.out" },
+    8.82
+  );
+
+  // Row 1 initial state ("3h 12min" red) enters softly at 9.2s
+  tl.fromTo("#s1-row1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.30, ease: "power3.out" }, 9.20);
+
+  // Client message 1 at 9.88s ("o cliente chama no WhatsApp")
+  tl.fromTo("#wa1-m1",
+    { opacity: 0, y: 18, scale: 0.92 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: "back.out(1.4)" },
+    9.88
+  );
+
+  // IA 24h badge pops out + typing bubble pulses at 11.65s
+  tl.fromTo("#badge-ia24",
+    { opacity: 0, x: 40, scale: 0.78, rotation: 6 },
+    { opacity: 1, x: 0, scale: 1, rotation: 0, duration: 0.32, ease: "back.out(1.7)" },
+    11.65
+  );
+  tl.set("#wa1-st-online", { opacity: 0 }, 11.70)
+    .set("#wa1-st-typing", { opacity: 1 }, 11.70);
+  tl.fromTo("#wa1-typing", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18 }, 11.75);
+
+  // IA replies in 3 seconds at 12.90s!
+  tl.to("#wa1-typing", { opacity: 0, scale: 0.75, duration: 0.14, ease: "power2.in" }, 12.78);
+  tl.set("#wa1-st-typing", { opacity: 0 }, 12.86)
+    .set("#wa1-st-ia", { opacity: 1 }, 12.86);
+  tl.fromTo("#wa1-m2",
+    { opacity: 0, y: 18, scale: 0.92 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "back.out(1.5)" },
+    12.90
+  );
+
+  // Bottom panel Row 1 transforms from "3h 12min" red -> "3 seg" emerald green at 13.42s!
+  tl.to("#s1-row1-badge-a", { scale: 0.85, opacity: 0, duration: 0.12 }, 13.34)
+    .set("#s1-row1-sub-a", { opacity: 0 }, 13.44)
+    .set("#s1-row1-sub-b", { opacity: 1 }, 13.44)
+    .fromTo("#s1-row1-badge-b", { scale: 0.82, opacity: 0 }, { scale: 1.06, opacity: 1, duration: 0.18, ease: "back.out(2)" }, 13.44)
+    .to("#s1-row1-badge-b", { scale: 1, duration: 0.14 }, 13.63);
+
+  // Client question at 14.37s ("tira dúvidas") + IA payment link at 15.35s ("envia o link de pagamento")
+  tl.fromTo("#wa1-m3",
+    { opacity: 0, y: 16, scale: 0.94 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "power3.out" },
+    14.37
+  );
+  tl.fromTo("#wa1-m4",
+    { opacity: 0, y: 18, scale: 0.92 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "back.out(1.5)" },
+    15.35
+  );
+
+  // Bottom panel Row 2 slides in at 15.85s
+  tl.fromTo("#s1-row2",
+    { opacity: 0, y: 24, filter: "blur(6px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.28, ease: "power3.out" },
+    15.85
+  );
+
+  // Scene 2 exit at 16.75s
+  tl.to("#scene-split1", { scale: 0.92, filter: "blur(14px)", autoAlpha: 0, duration: 0.24, ease: "power3.in" }, 16.72);
+
+  // =========================================================
+  // ACT 3: DOMO GEODÉSICO WIREFRAME + 50 ATENDIMENTOS (16.90s -> 25.50s)
+  // =========================================================
+  tl.fromTo("#scene-dome",
+    { autoAlpha: 0, scale: 1.08, filter: "blur(14px)" },
+    { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "power4.out" },
+    16.90
+  );
+
+  // Walkers stride smoothly across the dome floor
+  tl.fromTo("#walker-1", { x: 0 }, { x: 900, duration: 7.4, ease: "none" }, 17.30);
+  tl.fromTo("#walker-2", { x: 0 }, { x: -920, duration: 7.0, ease: "none" }, 17.90);
+  tl.fromTo("#walker-3", { x: 0 }, { x: 920, duration: 6.4, ease: "none" }, 19.20);
+  // Subtle bounce simulating walking steps
+  tl.to("#walker-1", { y: -10, duration: 0.32, yoyo: true, repeat: 22, ease: "sine.inOut" }, 17.30);
+  tl.to("#walker-2", { y: -10, duration: 0.30, yoyo: true, repeat: 22, ease: "sine.inOut" }, 17.90);
+  tl.to("#walker-3", { y: -9, duration: 0.31, yoyo: true, repeat: 18, ease: "sine.inOut" }, 19.20);
+
+  // Floating +1 particles rising
+  [
+    ["#fl-1", 18.4],
+    ["#fl-2", 19.2],
+    ["#fl-3", 20.1],
+    ["#fl-4", 21.4]
+  ].forEach(([sel, t]) => {
+    tl.fromTo(sel, { opacity: 0, y: 20 }, { opacity: 0.95, y: -30, duration: 0.55, ease: "power2.out" }, t)
+      .to(sel, { opacity: 0, y: -78, duration: 0.65, ease: "power1.in" }, t + 0.55);
+  });
+
+  // Giant Odometer counts 00 -> 50 synced to "cinquenta clientes chamando ao mesmo tempo"
+  const odoObj = { val: 0 };
+  const domeNumEl = document.getElementById("dome-num");
+  tl.to(odoObj, {
+    val: 50,
+    duration: 2.3,
+    ease: "power2.out",
+    onUpdate: () => {
+      domeNumEl.textContent = String(Math.round(odoObj.val)).padStart(2, "0");
+    }
+  }, 18.25);
+
+  // Pulse dome core continuously (concentric svgOrigin)
+  tl.to("#dome-core-g", { scale: 1.14, svgOrigin: "280 248", duration: 0.65, yoyo: true, repeat: 12, ease: "sine.inOut" }, 17.0);
+
+  // "✓ ZERO FILA" badge pops at 23.45s
+  tl.fromTo("#badge-zerofila",
+    { opacity: 0, y: 18, scale: 0.85, filter: "blur(8px)" },
+    { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "back.out(1.7)" },
+    23.45
+  );
+
+  // Scene 3 exit at 25.35s
+  tl.to("#scene-dome", { scale: 1.10, filter: "blur(14px)", autoAlpha: 0, duration: 0.24, ease: "power3.in" }, 25.35);
+
+  // =========================================================
+  // ACT 4: UI SPLIT-SCREEN #2 (25.55s -> 33.50s)
+  // =========================================================
+  tl.fromTo("#scene-split2",
+    { autoAlpha: 0, scale: 0.93, filter: "blur(14px)" },
+    { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "power4.out" },
+    25.55
+  );
+
+  // Push notification drops on lockscreen at 27.90s ("lembrete automático")
+  tl.fromTo("#push-card",
+    { opacity: 0, y: -32, scale: 0.92, filter: "blur(8px)" },
+    { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "back.out(1.6)" },
+    27.90
+  );
+
+  // User taps "Confirmar agora" at 30.85s ("Ele só confirma")
+  tl.to("#push-btn-a", { scale: 0.94, opacity: 0, duration: 0.12, ease: "power2.in" }, 30.82)
+    .fromTo("#push-btn-b", { scale: 0.92, opacity: 0 }, { scale: 1.03, opacity: 1, duration: 0.18, ease: "back.out(2)" }, 30.92)
+    .to("#push-btn-b", { scale: 1, duration: 0.14 }, 31.10);
+
+  // Bottom Panel rows slide in ("e a venda cai sozinha")
+  tl.fromTo("#s2-row1",
+    { opacity: 0, y: 24, filter: "blur(6px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.28, ease: "power3.out" },
+    31.80
+  );
+  tl.fromTo("#s2-row2",
+    { opacity: 0, y: 24, filter: "blur(6px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.28, ease: "power3.out" },
+    32.25
+  );
+  // Badge flips 27% -> R$ 0,00 green at 32.55s
+  tl.to("#s2-row2-badge-a", { scale: 0.85, opacity: 0, duration: 0.10 }, 32.50)
+    .fromTo("#s2-row2-badge-b", { scale: 0.82, opacity: 0 }, { scale: 1.08, opacity: 1, duration: 0.18, ease: "back.out(2)" }, 32.60)
+    .to("#s2-row2-badge-b", { scale: 1, duration: 0.12 }, 32.80);
+
+  // Scene 4 exit at 33.40s
+  tl.to("#scene-split2", { scale: 0.92, filter: "blur(14px)", autoAlpha: 0, duration: 0.24, ease: "power3.in" }, 33.40);
+
+  // =========================================================
+  // ACT 5A: RETORNO AO PALCO 3D (33.55s -> 40.80s)
+  // =========================================================
+  tl.set(["#tag-wait", "#tag-step1", "#tag-step2"], { opacity: 0, y: -960 }, 33.50);
+  tl.set("#stage-cam", { scale: 1.0, x: 0, y: 0 }, 33.50);
+  tl.fromTo("#scene-stage",
+    { autoAlpha: 0, scale: 1.08, filter: "blur(14px)" },
+    { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "power4.out", immediateRender: false },
+    33.55
+  );
+  tl.to("#orb-ring-1", { rotation: "+=360", duration: 7.2, ease: "none" }, 33.55);
+  tl.to("#orb-ring-2", { rotation: "-=360", duration: 8.5, ease: "none" }, 33.55);
+  tl.to("#clock-m", { rotation: "+=720", duration: 7.2, ease: "none" }, 33.55);
+
+  // Red "LIMITE" tag swings in ("Empresa sem IA trabalha no limite")
+  tl.fromTo("#tag-limit",
+    { y: -920, rotation: 14, opacity: 1 },
+    { y: 0, rotation: -8, opacity: 1, duration: 0.42, ease: "power3.out", immediateRender: false },
+    34.00
+  ).to("#tag-limit", { rotation: 4, duration: 0.38, ease: "sine.inOut" }, 34.42)
+   .to("#tag-limit", { rotation: 0, duration: 0.32, ease: "sine.out" }, 34.80);
+
+  // At 37.35s ("Empresa com IA escala enquanto você dorme"), LIMITE drops off; Growth curve + KPI chips rise!
+  tl.to("#tag-limit", { y: 660, x: 120, rotation: 26, opacity: 0, duration: 0.50, ease: "power3.in" }, 37.35);
+
+  const gLine = document.getElementById("growth-line");
+  const gLen = gLine.getTotalLength();
+  tl.set("#arch-growth-svg", { opacity: 1 }, 37.60);
+  tl.set(gLine, { strokeDasharray: gLen, strokeDashoffset: gLen }, 37.60);
+  tl.to(gLine, { strokeDashoffset: 0, duration: 1.75, ease: "power2.out" }, 37.75);
+  tl.to("#growth-area", { opacity: 1, duration: 1.2, ease: "power2.out" }, 38.05);
+
+  tl.fromTo("#stage-kpi-1",
+    { opacity: 0, x: -30, filter: "blur(8px)" },
+    { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.28, ease: "back.out(1.6)" },
+    38.10
+  );
+  tl.fromTo("#stage-kpi-2",
+    { opacity: 0, x: 30, filter: "blur(8px)" },
+    { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.28, ease: "back.out(1.6)" },
+    38.70
+  );
+
+  // Exit Act 5A -> Outro CTA at 40.95s (zero dead starry gap!)
+  tl.to("#scene-stage", { scale: 1.12, filter: "blur(14px)", autoAlpha: 0, duration: 0.28, ease: "power3.in" }, 40.82);
+
+  // =========================================================
+  // ACT 5B: OUTRO CTA ESPACIAL (40.92s -> 45.00s)
+  // =========================================================
+  tl.fromTo("#scene-outro",
+    { autoAlpha: 0, filter: "blur(10px)" },
+    { autoAlpha: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out" },
+    40.92
+  );
+  // Gentle upward drift for starry particles
+  stars.forEach((s, idx) => {
+    tl.to(s, { y: -40 - (idx % 5) * 14, duration: 4.08, ease: "none" }, 40.92);
+  });
+
+  tl.fromTo("#outro-kicker",
+    { opacity: 0, y: 16, filter: "blur(8px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.22, ease: "power3.out" },
+    40.94
+  );
+  tl.fromTo("#outro-hero",
+    { opacity: 0, scale: 0.86, filter: "blur(14px)" },
+    { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "back.out(1.5)" },
+    41.12
+  );
+  tl.fromTo("#outro-sub",
+    { opacity: 0, y: 14, filter: "blur(8px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out" },
+    41.55
+  );
+  tl.fromTo("#outro-handle",
+    { opacity: 0, y: 18, scale: 0.92 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "back.out(1.6)" },
+    41.90
+  );
+
+  // Register master timeline with HyperFrames
+  window.__timelines = window.__timelines || {};
+  window.__timelines["root"] = tl;
+})();
+</script>
+</body>
+</html>
