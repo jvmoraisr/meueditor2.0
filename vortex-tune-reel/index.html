@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=720, initial-scale=1.0" />
+<title>VORTEX TUNE — Reel Oficial de Apresentação v2 (9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+  :root {
+    --bg-carbon: #0A0B0E;
+    --surface-hud: #13161E;
+    --border-tac: #262C3A;
+    --grid-line: rgba(48, 56, 76, 0.36);
+    --accent-tactical: #FF3B1D;
+    --accent-volt: #D9FF00;
+    --gain-green: #00E676;
+    --loss-red: #FF2A4B;
+    --text-white: #F5F7FA;
+    --text-muted: #9AA3B8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 720px;
+    height: 1280px;
+    overflow: hidden;
+    background: var(--bg-carbon);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-white);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    position: relative;
+    width: 720px;
+    height: 1280px;
+    overflow: hidden;
+    background: radial-gradient(ellipse 92% 64% at 50% 44%, #151926 0%, #0D0F16 52%, #08090C 100%);
+    perspective: 1100px;
+  }
+
+  /* =========================================================
+     Z=1..5: ANTI-DEAD-BLACK BACKGROUND (CORNER ISO GRID + VOLUMETRIC LIGHT)
+     ========================================================= */
+  .bg-iso-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(30deg, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(150deg, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(48, 56, 76, 0.16) 1px, transparent 1px);
+    background-size: 52px 90px;
+    mask-image:
+      radial-gradient(circle at 12% 14%, rgba(0,0,0,0.88) 0%, transparent 48%),
+      radial-gradient(circle at 88% 86%, rgba(0,0,0,0.88) 0%, transparent 50%);
+    -webkit-mask-image:
+      radial-gradient(circle at 12% 14%, rgba(0,0,0,0.88) 0%, transparent 48%),
+      radial-gradient(circle at 88% 86%, rgba(0,0,0,0.88) 0%, transparent 50%);
+    mask-composite: add;
+  }
+
+  .bg-glow-top {
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(255, 59, 29, 0.25) 0%, rgba(255, 59, 29, 0) 68%);
+  }
+
+  .bg-glow-bot {
+    position: absolute;
+    bottom: -140px;
+    left: -120px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(0, 230, 118, 0.16) 0%, rgba(0, 230, 118, 0) 68%);
+  }
+
+  .hud-corners {
+    position: absolute;
+    inset: 22px;
+    z-index: 4;
+    pointer-events: none;
+    border: 1px solid rgba(38, 44, 58, 0.55);
+  }
+  .hud-corners::before, .hud-corners::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-color: var(--accent-tactical);
+    border-style: solid;
+  }
+  .hud-corners::before { top: -1px; left: -1px; border-width: 2.5px 0 0 2.5px; }
+  .hud-corners::after { bottom: -1px; right: -1px; border-width: 0 2.5px 2.5px 0; }
+
+  .bg-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 45;
+    pointer-events: none;
+    background: radial-gradient(ellipse 76% 74% at 50% 48%, transparent 55%, rgba(5, 6, 9, 0.68) 100%);
+  }
+
+  /* =========================================================
+     Z=60: TOP SAFE-ZONE DYNAMIC PT-BR CAPTIONS (6.0% - 16.5%)
+     ========================================================= */
+  #caption-zone {
+    position: absolute;
+    top: 76px;
+    left: 44px;
+    right: 44px;
+    height: 144px;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .cap-cluster {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .cap-line {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  .cap-word {
+    display: inline-block;
+    font-family: "Montserrat", sans-serif;
+    text-transform: uppercase;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    will-change: transform, opacity, filter;
+  }
+
+  .cap-sm {
+    font-size: 27px;
+    font-weight: 800;
+    color: #F5F7FA;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  }
+
+  .cap-lg {
+    font-size: 46px;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.9);
+  }
+
+  .cap-accent {
+    font-size: 46px;
+    font-weight: 900;
+    color: #FF3B1D;
+    text-shadow:
+      0 0 14px rgba(255, 59, 29, 0.85),
+      0 0 32px rgba(255, 59, 29, 0.45),
+      0 2px 8px rgba(0, 0, 0, 0.9);
+  }
+
+  .cap-green {
+    font-size: 46px;
+    font-weight: 900;
+    color: #00E676;
+    text-shadow:
+      0 0 14px rgba(0, 230, 118, 0.85),
+      0 0 30px rgba(0, 230, 118, 0.42),
+      0 2px 8px rgba(0, 0, 0, 0.9);
+  }
+
+  /* =========================================================
+     SHARED SCENE STAGE (STRICT SAFE AREA y=235..1085)
+     ========================================================= */
+  .scene {
+    position: absolute;
+    top: 235px;
+    left: 0;
+    right: 0;
+    height: 850px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 40px;
+    opacity: 0;
+    visibility: hidden;
+    transform-style: preserve-3d;
+  }
+
+  .glass-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(19, 22, 30, 0.76) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.5),
+      0 0 22px rgba(255, 59, 29, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--text-white);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .glass-pill .pill-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-tactical);
+    box-shadow: 0 0 10px var(--accent-tactical);
+  }
+
+  .hud-card {
+    width: 100%;
+    background:
+      radial-gradient(circle at 92% 8%, rgba(255, 59, 29, 0.16) 0%, transparent 45%),
+      linear-gradient(180deg, rgba(22, 26, 36, 0.95) 0%, rgba(13, 15, 22, 0.97) 100%);
+    border: 1.5px solid var(--border-tac);
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    padding: 22px 24px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  }
+
+  .hud-card-green {
+    background:
+      radial-gradient(circle at 92% 8%, rgba(0, 230, 118, 0.18) 0%, transparent 48%),
+      linear-gradient(180deg, rgba(18, 26, 28, 0.95) 0%, rgba(11, 15, 18, 0.97) 100%);
+    border-color: rgba(0, 230, 118, 0.45);
+  }
+
+  .energy-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120px;
+    height: 120px;
+    margin: -60px 0 0 -60px;
+    border-radius: 50%;
+    border: 6px solid rgba(255, 59, 29, 0.9);
+    box-shadow: 0 0 44px rgba(255, 59, 29, 0.8), inset 0 0 36px rgba(255, 59, 29, 0.6);
+    z-index: 32;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  /* =========================================================
+     ACT 1: HOOK STUTTER MONITOR HUD
+     ========================================================= */
+  .monitor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-tac);
+    padding-bottom: 13px;
+    margin-bottom: 16px;
+  }
+  .mono-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .alert-badge {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    font-weight: 800;
+    color: #FF8598;
+    background: rgba(255, 42, 75, 0.28);
+    border: 1.5px solid #FF4D6A;
+    padding: 5px 12px;
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 10px rgba(255, 42, 75, 0.55);
+  }
+  .fps-split-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .metric-box {
+    background: rgba(9, 11, 16, 0.88);
+    border: 1px solid var(--border-tac);
+    padding: 14px 16px;
+  }
+  .metric-big {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .float-chip {
+    position: absolute;
+    padding: 9px 15px;
+    background: rgba(16, 19, 27, 0.96);
+    border: 1.5px solid #FF4D6A;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72), 0 0 18px rgba(255, 42, 75, 0.4);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    font-weight: 800;
+    color: #FF7A90;
+    letter-spacing: 0.06em;
+    z-index: 24;
+    white-space: nowrap;
+  }
+
+  /* =========================================================
+     ACT 2: 3D GPU HERO + WINDOWS MYTH + VORTEX TUNE REVEAL
+     ========================================================= */
+  .gpu-showcase {
+    width: 100%;
+    height: 196px;
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    background: #0A0B0E;
+    border: 1px solid rgba(0, 230, 118, 0.35);
+    margin-bottom: 14px;
+  }
+  .gpu-showcase img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .gpu-ok-pill {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 18px;
+    font-weight: 900;
+    color: #00E676;
+    background: rgba(10, 14, 16, 0.88);
+    border: 2px solid #00E676;
+    padding: 6px 14px;
+    box-shadow: 0 0 18px rgba(0, 230, 118, 0.45);
+    white-space: nowrap;
+  }
+
+  .hero-reveal-card {
+    position: absolute;
+    width: 620px;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .emblem-orbit {
+    position: relative;
+    width: 248px;
+    height: 248px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+  .orbit-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px dashed rgba(255, 59, 29, 0.8);
+  }
+  .orbit-ring-2 {
+    position: absolute;
+    inset: -16px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 59, 29, 0.35);
+    box-shadow: 0 0 46px rgba(255, 59, 29, 0.4);
+  }
+  .emblem-img {
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    border: 3px solid var(--accent-tactical);
+    object-fit: cover;
+    box-shadow: 0 0 48px rgba(255, 59, 29, 0.48);
+  }
+  .brand-title-xl {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 88px;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    line-height: 0.94;
+    text-transform: uppercase;
+  }
+  .brand-title-xl span { color: var(--accent-tactical); }
+
+  /* =========================================================
+     ACT 3: COMPUTER SCIENCE AUTHORITY + 3D CPU CHIP
+     ========================================================= */
+  .pack-danger-card {
+    width: 100%;
+    background: linear-gradient(180deg, rgba(40, 14, 20, 0.95) 0%, rgba(16, 10, 13, 0.97) 100%);
+    border: 2px solid rgba(255, 42, 75, 0.75);
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .slash-bar {
+    position: absolute;
+    top: 50%;
+    left: -10%;
+    width: 120%;
+    height: 10px;
+    background: #FF2A4B;
+    box-shadow: 0 0 22px #FF2A4B;
+    transform: rotate(-11deg) scaleX(0);
+    transform-origin: left center;
+  }
+  .cs-badge-card {
+    width: 100%;
+    background:
+      radial-gradient(circle at 88% 12%, rgba(255, 59, 29, 0.22) 0%, transparent 50%),
+      linear-gradient(135deg, #171B26 0%, #0E1118 100%);
+    border: 2px solid var(--accent-tactical);
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6), 0 0 28px rgba(255, 59, 29, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .cpu-thumb {
+    width: 128px;
+    height: 128px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(255, 59, 29, 0.65);
+    object-fit: cover;
+    flex-shrink: 0;
+    box-shadow: 0 0 22px rgba(255, 59, 29, 0.35);
+  }
+  .kpi-stair-grid {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .kpi-stair-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px 22px;
+    background: rgba(18, 22, 31, 0.94);
+    border: 1.5px solid var(--border-tac);
+    border-left-width: 5px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  /* =========================================================
+     ACT 4: DUAL PATHS (SOFTWARE ENGINE + 1-ON-1 BIOS)
+     ========================================================= */
+  .dual-stack {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .engine-progress-track {
+    width: 100%;
+    height: 12px;
+    background: #0A0C12;
+    border: 1px solid var(--border-tac);
+    margin: 14px 0 16px;
+    overflow: hidden;
+  }
+  .engine-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #FF3B1D 0%, #FF8A00 55%, #00E676 100%);
+    box-shadow: 0 0 16px rgba(0, 230, 118, 0.6);
+  }
+  .toggle-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .toggle-chip {
+    background: rgba(10, 12, 18, 0.92);
+    border: 1px solid var(--border-tac);
+    padding: 10px 10px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .bios-tags {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .bios-tag {
+    background: rgba(10, 12, 18, 0.92);
+    border: 1px solid rgba(217, 255, 0, 0.35);
+    padding: 10px 14px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    font-weight: 800;
+    color: #E8EEFA;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .bios-tag span { color: var(--accent-volt); }
+
+  /* =========================================================
+     ACT 5: TELEMETRY CURVE + ODOMETERS + NANO BANANA GAME ICONS
+     ========================================================= */
+  .light-streak-top, .light-streak-bot {
+    position: absolute;
+    height: 3px;
+    width: 180px;
+    background: linear-gradient(90deg, transparent, #00E676, #FFFFFF, transparent);
+    pointer-events: none;
+    opacity: 0;
+  }
+  .light-streak-top { top: 0; left: -180px; }
+  .light-streak-bot { bottom: 0; right: -180px; }
+
+  .odo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .odo-card {
+    background: rgba(9, 12, 16, 0.92);
+    border: 1px solid rgba(0, 230, 118, 0.35);
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .odo-num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 31px;
+    font-weight: 800;
+    color: var(--gain-green);
+    font-variant-numeric: tabular-nums lining-nums;
+    margin-top: 4px;
+  }
+  .games-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 12px;
+    width: 100%;
+  }
+  .game-icon-card {
+    background: linear-gradient(180deg, rgba(20, 24, 34, 0.96) 0%, rgba(11, 13, 18, 0.98) 100%);
+    border: 1.5px solid var(--border-tac);
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    padding: 10px 10px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .game-icon-card img {
+    width: 88px;
+    height: 88px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+  }
+  .game-icon-label {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    color: var(--text-white);
+    line-height: 1;
+  }
+
+  /* =========================================================
+     ACT 6: CTA FINAL DE CONVERSÃO
+     ========================================================= */
+  .cta-stack {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .cta-statement {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 62px;
+    font-weight: 900;
+    line-height: 0.98;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+  .cta-btn-hero {
+    width: 100%;
+    max-width: 560px;
+    padding: 24px 24px;
+    background: linear-gradient(135deg, #FF3B1D 0%, #D62409 100%);
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    box-shadow: 0 0 48px rgba(255, 59, 29, 0.58), 0 18px 40px rgba(0, 0, 0, 0.7);
+    margin-bottom: 20px;
+  }
+  .cta-btn-kicker {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.94);
+  }
+  .cta-btn-word {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 84px;
+    font-weight: 900;
+    line-height: 0.95;
+    color: #FFFFFF;
+    letter-spacing: 0.04em;
+    margin-top: 4px;
+  }
+  .cta-sub-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    background: rgba(19, 22, 30, 0.94);
+    border: 1.5px solid rgba(0, 230, 118, 0.68);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--gain-green);
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+  }
+  .cta-handle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: rgba(19, 22, 30, 0.9);
+    border: 1.5px solid rgba(255, 59, 29, 0.65);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-white);
+  }
+  .cta-handle-pill img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent-tactical);
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-width="720" data-height="1280" data-fps="30" data-duration="39.0" data-motion-blur="on">
+  <audio src="./audio/master_audio.mp3" data-start="0" data-duration="39.0"></audio>
+
+  <!-- Z=1..4: Anti-Dead-Black Background -->
+  <div class="bg-iso-grid"></div>
+  <div id="glow-top" class="bg-glow-top"></div>
+  <div id="glow-bot" class="bg-glow-bot"></div>
+  <div class="hud-corners"></div>
+
+  <!-- Energy Transition Rings -->
+  <div id="ring-orange" class="energy-ring"></div>
+  <div id="ring-green" class="energy-ring" style="border-color:rgba(0,230,118,0.9); box-shadow:0 0 44px rgba(0,230,118,0.85), inset 0 0 36px rgba(0,230,118,0.6);"></div>
+
+  <!-- Z=60: TOP SAFE-ZONE DYNAMIC PT-BR CAPTIONS -->
+  <div id="caption-zone"></div>
+
+  <!-- =========================================================
+       ACT 1: HOOK STUTTER MONITOR HUD (0.00s - 5.42s)
+       ========================================================= -->
+  <div id="scene-1" class="scene">
+    <div style="width:100%; position:relative;">
+      <div class="glass-pill"><span class="pill-dot" style="background:#FF2A4B; box-shadow:0 0 10px #FF2A4B;"></span> TELEMETRIA EM TEMPO REAL</div>
+
+      <div class="hud-card" style="border-color:rgba(255,42,75,0.55);">
+        <div class="monitor-header">
+          <span class="mono-label">FRAME-TIME MONITOR // COMPETITIVO</span>
+          <span id="s1-alert" class="alert-badge">⚠ STUTTER</span>
+        </div>
+
+        <div class="fps-split-metrics">
+          <div class="metric-box">
+            <div class="mono-label">AVG FPS</div>
+            <div class="metric-big" style="color:#F5F7FA;">304</div>
+          </div>
+          <div class="metric-box" style="border-color:rgba(255,42,75,0.65);">
+            <div class="mono-label" style="color:#FF7A90;">1% LOW (QUEDAS)</div>
+            <div id="s1-low" class="metric-big" style="color:#FF2A4B;">185</div>
+          </div>
+        </div>
+
+        <div class="mono-label" style="margin-bottom:8px; color:#FF7A90;">FRAME-TIME SPIKES: <span id="s1-ms">6.2ms</span></div>
+        <svg width="580" height="165" viewBox="0 0 580 165" fill="none" style="width:100%; display:block; background:#090B10; border:1px solid #262C3A;">
+          <line x1="0" y1="55" x2="580" y2="55" stroke="#262C3A" stroke-dasharray="6 6"/>
+          <line x1="0" y1="110" x2="580" y2="110" stroke="#262C3A" stroke-dasharray="6 6"/>
+          <polyline id="stutter-line"
+            points="10,98 46,84 74,142 104,34 138,108 172,78 202,148 232,22 268,112 308,74 342,144 374,26 412,102 448,80 482,146 514,20 550,114 572,62"
+            stroke="#FF2A4B" stroke-width="5" fill="none" stroke-linejoin="miter"
+            style="filter: drop-shadow(0 0 8px rgba(255,42,75,0.75));"/>
+        </svg>
+      </div>
+
+      <div id="s1-chip1" class="float-chip" style="top:18px; right:-12px; transform:rotate(4deg);">⚡ INPUT LAG +18ms</div>
+      <div id="s1-chip2" class="float-chip" style="bottom:-22px; left:-8px; transform:rotate(-4deg);">✕ DPC LATENCY SPIKE</div>
+      <div id="s1-chip3" class="float-chip" style="bottom:-24px; right:8px; transform:rotate(3deg);">⚠ MIRA PESADA</div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 2: 3D GPU HERO + WINDOWS MYTH + VORTEX TUNE REVEAL
+       ========================================================= -->
+  <div id="scene-2" class="scene">
+    <div id="s2-myth" style="width:100%; display:flex; flex-direction:column; gap:16px;">
+      <div id="s2-gpu-card" class="hud-card" style="border-color:rgba(0,230,118,0.5);">
+        <div class="gpu-showcase">
+          <img id="s2-gpu-img" src="./assets/hardware_gpu_3d.jpg" alt="GPU 3D" />
+          <div class="gpu-ok-pill">HARDWARE OK ✓</div>
+        </div>
+        <div class="mono-label" style="color:#00E676;">DIAGNÓSTICO DE HARDWARE // GPU &amp; CPU</div>
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:40px; font-weight:900; margin-top:2px;">SUA PLACA NÃO É O PROBLEMA</div>
+      </div>
+
+      <div id="s2-win-card" class="hud-card" style="border:2px solid #FF2A4B; background:linear-gradient(135deg, rgba(255,42,75,0.2) 0%, #12141B 65%);">
+        <div class="mono-label" style="color:#FF7A90;">GARGALO REAL // SISTEMA OPERACIONAL</div>
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:48px; font-weight:900; line-height:0.98; margin-top:4px;">
+          WINDOWS <span style="color:#FF2A4B;">MAL CONFIGURADO</span>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+          <span class="alert-badge">C-STATES ATIVOS</span>
+          <span class="alert-badge">BLOAT EM 2º PLANO</span>
+          <span class="alert-badge">DRIVERS SUJOS</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="s2-brand" class="hero-reveal-card" style="opacity:0;">
+      <div class="emblem-orbit">
+        <div id="orbit-spin" class="orbit-ring"></div>
+        <div class="orbit-ring-2"></div>
+        <img class="emblem-img" src="./assets/logo_vortex_tune.jpg" alt="VORTEX TUNE" />
+      </div>
+      <div class="brand-title-xl">VORTEX <span>TUNE</span></div>
+      <div class="glass-pill" style="margin-top:20px; margin-bottom:0;">
+        <span class="pill-dot"></span> ENGENHARIA DE PERFORMANCE FPS
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 3: PACKS SLASHED -> CIÊNCIA DA COMPUTAÇÃO + 3D CPU
+       ========================================================= -->
+  <div id="scene-3" class="scene">
+    <div id="s3-packs" class="pack-danger-card" style="position:absolute; width:636px;">
+      <div class="mono-label" style="color:#FF7A90;">ATALHOS DA INTERNET // PERIGO</div>
+      <div style="font-family:'Barlow Condensed',sans-serif; font-size:62px; font-weight:900; line-height:0.98; margin:12px 0;">
+        "PACKS DE FPS"<br /><span style="color:#FF2A4B;">.BAT &amp; .REG GENÉRICOS</span>
+      </div>
+      <div class="mono-label" style="color:#D2D9EA;">QUEBRAM SERVIÇOS • ZERO BACKUP • TELA AZUL</div>
+      <div id="s3-slash" class="slash-bar"></div>
+    </div>
+
+    <div id="s3-cs" style="width:100%; opacity:0;">
+      <div class="glass-pill"><span class="pill-dot"></span> #01 // ENGENHARIA REAL</div>
+
+      <div id="s3-degree" class="cs-badge-card">
+        <img class="cpu-thumb" src="./assets/hardware_cpu_3d.jpg" alt="CPU Architecture 3D" />
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:900; background:#D9FF00; color:#0A0B0E; padding:4px 10px;">B.SC. COMPUTAÇÃO</span>
+          </div>
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:44px; font-weight:900; line-height:0.96; text-transform:uppercase;">
+            FORMADO EM <span style="color:#FF3B1D;">CIÊNCIA DA COMPUTAÇÃO</span>
+          </div>
+          <div style="font-size:16px; color:#C4CCE0; font-weight:600; margin-top:6px;">
+            Engenharia validada pro seu hardware e 100% reversível.
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-stair-grid">
+        <div id="s3-k1" class="kpi-stair-card" style="border-left-color:#FF3B1D;">
+          <div>
+            <div class="mono-label" style="color:#FF3B1D;">PILAR 01</div>
+            <div style="font-family:'Barlow Condensed',sans-serif; font-size:34px; font-weight:900;">SISTEMAS OPERACIONAIS</div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:15px; font-weight:800; color:#F5F7FA;">KERNEL &amp; SCHEDULER</div>
+        </div>
+        <div id="s3-k2" class="kpi-stair-card" style="border-left-color:#D9FF00;">
+          <div>
+            <div class="mono-label" style="color:#D9FF00;">PILAR 02</div>
+            <div style="font-family:'Barlow Condensed',sans-serif; font-size:34px; font-weight:900;">ARQUITETURA &amp; BIOS</div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:15px; font-weight:800; color:#F5F7FA;">CPU • RAM • XMP</div>
+        </div>
+        <div id="s3-k3" class="kpi-stair-card" style="border-left-color:#00E676;">
+          <div>
+            <div class="mono-label" style="color:#00E676;">PILAR 03</div>
+            <div style="font-family:'Barlow Condensed',sans-serif; font-size:34px; font-weight:900;">LATÊNCIA DPC &amp; REDE</div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:15px; font-weight:800; color:#00E676;">ZERO STUTTER ✓</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 4: SOFTWARE PRÓPRIO + REMOTO 1 A 1 BIOS
+       ========================================================= -->
+  <div id="scene-4" class="scene">
+    <div class="glass-pill"><span class="pill-dot"></span> #02 // COMO DESTRAVAMOS SEU PC</div>
+
+    <div class="dual-stack">
+      <div id="s4-sw" class="hud-card" style="border-color:rgba(255,59,29,0.65);">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="mono-label" style="color:#FF3B1D;">CAMINHO 01 // 1 CLIQUE</div>
+            <div style="font-family:'Barlow Condensed',sans-serif; font-size:44px; font-weight:900; line-height:1;">VORTEX ENGINE .EXE</div>
+          </div>
+          <div id="s4-pct" style="font-family:'JetBrains Mono',monospace; font-size:28px; font-weight:800; color:#00E676; font-variant-numeric:tabular-nums;">0%</div>
+        </div>
+
+        <div class="engine-progress-track">
+          <div id="s4-bar" class="engine-progress-fill"></div>
+        </div>
+
+        <div class="toggle-list">
+          <div id="s4-t1" class="toggle-chip"><span>BACKUP</span><span id="s4-t1-st">OFF</span></div>
+          <div id="s4-t2" class="toggle-chip"><span>ENERGIA</span><span id="s4-t2-st">OFF</span></div>
+          <div id="s4-t3" class="toggle-chip"><span>LATÊNCIA</span><span id="s4-t3-st">OFF</span></div>
+        </div>
+      </div>
+
+      <div id="s4-bio" class="hud-card hud-card-green">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="mono-label" style="color:#00E676;">CAMINHO 02 // AO VIVO NO SEU PC</div>
+            <div style="font-family:'Barlow Condensed',sans-serif; font-size:44px; font-weight:900; line-height:1;">OTIMIZAÇÃO 1 A 1 + BIOS</div>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:900; background:#D9FF00; color:#0A0B0E; padding:6px 12px;">PRO + BIOS</span>
+        </div>
+
+        <div class="bios-tags">
+          <div id="s4-b1" class="bios-tag"><span>▸</span> XMP / EXPO RAM</div>
+          <div id="s4-b2" class="bios-tag"><span>▸</span> C-STATES &amp; PBO</div>
+          <div id="s4-b3" class="bios-tag"><span>▸</span> DDU DRIVERS LIMPOS</div>
+          <div id="s4-b4" class="bios-tag"><span>▸</span> CURVA FAN &amp; TEMP</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 5: TELEMETRIA + ODÔMETROS + NANO BANANA GAME ICONS
+       ========================================================= -->
+  <div id="scene-5" class="scene" style="justify-content:flex-start; padding-top:16px;">
+    <div class="glass-pill" style="margin-bottom:14px;"><span class="pill-dot" style="background:#00E676; box-shadow:0 0 10px #00E676;"></span> RESULTADO NA PRÁTICA</div>
+
+    <div id="s5-card" class="hud-card hud-card-green" style="overflow:hidden; padding:18px 20px;">
+      <div id="streak-top" class="light-streak-top"></div>
+      <div id="streak-bot" class="light-streak-bot"></div>
+
+      <div class="monitor-header" style="margin-bottom:12px; padding-bottom:10px;">
+        <div>
+          <div class="mono-label" style="color:#00E676;">CURVA DE ESTABILIDADE // 1% LOW</div>
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:34px; font-weight:900;">ANTES VS. DEPOIS VORTEX TUNE</div>
+        </div>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:16px; font-weight:800; color:#00E676; background:rgba(0,230,118,0.14); padding:6px 12px;">+115%</span>
+      </div>
+
+      <svg width="580" height="136" viewBox="0 0 580 162" preserveAspectRatio="none" fill="none" style="width:100%; height:136px; display:block; background:#080B0F; border:1px solid rgba(0,230,118,0.3);">
+        <defs>
+          <linearGradient id="gainFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#00E676" stop-opacity="0.38"/>
+            <stop offset="100%" stop-color="#00E676" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="0" y1="54" x2="580" y2="54" stroke="#1C2430" stroke-dasharray="6 6"/>
+        <line x1="0" y1="108" x2="580" y2="108" stroke="#1C2430" stroke-dasharray="6 6"/>
+        <path d="M12,132 L75,126 L120,140 L165,118 L210,134" stroke="#FF2A4B" stroke-width="3.5" stroke-dasharray="6 5" opacity="0.7"/>
+        <path id="gain-area" d="M12,132 L110,124 L210,104 L310,68 L430,36 L568,20 L568,162 L12,162 Z" fill="url(#gainFill)" opacity="0"/>
+        <path id="gain-line" d="M12,132 L110,124 L210,104 L310,68 L430,36 L568,20"
+          stroke="#00E676" stroke-width="6" fill="none" stroke-linecap="round"
+          style="filter: drop-shadow(0 0 10px rgba(0,230,118,0.85));"/>
+      </svg>
+
+      <div class="odo-grid">
+        <div class="odo-card">
+          <div class="mono-label">1% LOW</div>
+          <div id="odo-low" class="odo-num">112</div>
+          <div class="mono-label" style="color:#00E676; font-size:11px; margin-top:2px;">FPS ESTÁVEL</div>
+        </div>
+        <div class="odo-card">
+          <div class="mono-label">FRAME-TIME</div>
+          <div id="odo-ms" class="odo-num">11.4ms</div>
+          <div class="mono-label" style="color:#00E676; font-size:11px; margin-top:2px;">-64% DELAY</div>
+        </div>
+        <div class="odo-card">
+          <div class="mono-label">TEMP CPU</div>
+          <div id="odo-temp" class="odo-num">83°C</div>
+          <div class="mono-label" style="color:#00E676; font-size:11px; margin-top:2px;">-13°C FRIO</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Custom Nano Banana Tactical Game Icons -->
+    <div class="games-row">
+      <div id="g-cs2" class="game-icon-card">
+        <img src="./assets/icon_cs2.jpg" alt="CS2" />
+        <div class="game-icon-label">CS2</div>
+      </div>
+      <div id="g-val" class="game-icon-card">
+        <img src="./assets/icon_valorant.jpg" alt="Valorant" />
+        <div class="game-icon-label">VALORANT</div>
+      </div>
+      <div id="g-fort" class="game-icon-card">
+        <img src="./assets/icon_fortnite.jpg" alt="Fortnite" />
+        <div class="game-icon-label">FORTNITE</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 6: CTA FINAL DE CONVERSÃO (32.65s - 39.00s)
+       ========================================================= -->
+  <div id="scene-6" class="scene">
+    <div class="cta-stack">
+      <div id="cta-logo" class="emblem-orbit" style="width:176px; height:176px; margin-bottom:22px;">
+        <div id="cta-orbit" class="orbit-ring"></div>
+        <img class="emblem-img" style="width:150px; height:150px;" src="./assets/logo_vortex_tune.jpg" alt="VORTEX TUNE" />
+      </div>
+
+      <div id="cta-l1" class="cta-statement" style="margin-bottom:4px;">SEU PC NÃO É FRACO.</div>
+      <div id="cta-l2" class="cta-statement" style="color:#FF3B1D; margin-bottom:26px;">SÓ ESTÁ MAL CONFIGURADO.</div>
+
+      <div id="cta-btn" class="cta-btn-hero">
+        <div class="cta-btn-kicker">COMENTE AQUI EMBAIXO:</div>
+        <div class="cta-btn-word">"FPS"</div>
+      </div>
+
+      <div id="cta-sub" class="cta-sub-pill">⚡ DIAGNÓSTICO GRATUITO NO DIRECT</div>
+
+      <div id="cta-handle" class="cta-handle-pill">
+        <img src="./assets/logo_vortex_tune.jpg" alt="VT" />
+        <span>@VORTEXTUNE.GG</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-vignette"></div>
+</div>
+
+<script>
+(() => {
+  const tl = gsap.timeline({ paused: true });
+
+  // =========================================================
+  // 1. DYNAMIC PT-BR CAPTIONS (pt-BR-ThalitaMultilingualNeural)
+  // Exact timestamps locked to word_timings.json (37.1s VO)
+  // =========================================================
+  const captionClusters = [
+    { start: 0.02, end: 2.40, lines: [
+      [{ t: "SEU PC MARCA", c: "cap-sm", at: 0.04 }, { t: "300 FPS", c: "cap-accent", at: 0.90 }]
+    ]},
+    { start: 2.46, end: 3.52, lines: [
+      [{ t: "MAS NA HORA DA", c: "cap-sm", at: 2.50 }],
+      [{ t: "TROCAÇÃO", c: "cap-lg", at: 3.10 }]
+    ]},
+    { start: 3.53, end: 5.40, lines: [
+      [{ t: "A MIRA PARECE", c: "cap-sm", at: 3.55 }],
+      [{ t: "PESADA", c: "cap-accent", at: 4.11 }, { t: "E TRAVADA?", c: "cap-lg", at: 4.62 }]
+    ]},
+    { start: 5.46, end: 7.70, lines: [
+      [{ t: "O PROBLEMA NÃO É", c: "cap-sm", at: 5.50 }],
+      [{ t: "SUA PLACA", c: "cap-lg", at: 6.51 }, { t: "DE VÍDEO", c: "cap-sm", at: 7.01 }]
+    ]},
+    { start: 7.74, end: 9.76, lines: [
+      [{ t: "É O SEU", c: "cap-sm", at: 7.79 }, { t: "WINDOWS", c: "cap-accent", at: 8.21 }],
+      [{ t: "MAL CONFIGURADO", c: "cap-lg", at: 8.63 }]
+    ]},
+    { start: 9.80, end: 11.62, lines: [
+      [{ t: "NÓS SOMOS A", c: "cap-sm", at: 9.84 }],
+      [{ t: "VORTEX TUNE", c: "cap-accent", at: 10.50 }]
+    ]},
+    { start: 11.66, end: 13.98, lines: [
+      [{ t: "DIFERENTE DE", c: "cap-sm", at: 11.70 }, { t: "PACKS", c: "cap-accent", at: 12.34 }],
+      [{ t: "GENÉRICOS", c: "cap-lg", at: 12.63 }]
+    ]},
+    { start: 14.00, end: 16.92, lines: [
+      [{ t: "FEITO POR FORMADO EM", c: "cap-sm", at: 14.03 }],
+      [{ t: "CIÊNCIA DA COMPUTAÇÃO", c: "cap-accent", at: 15.60, fs: 35 }]
+    ]},
+    { start: 16.95, end: 19.28, lines: [
+      [{ t: "APLICANDO", c: "cap-sm", at: 16.98 }],
+      [{ t: "ENGENHARIA REAL", c: "cap-green", at: 17.43 }]
+    ]},
+    { start: 19.32, end: 21.28, lines: [
+      [{ t: "VOCÊ ESCOLHE COMO", c: "cap-sm", at: 19.36 }],
+      [{ t: "DESTRAVAR", c: "cap-accent", at: 20.14 }, { t: "SEU PC", c: "cap-lg", at: 20.57 }]
+    ]},
+    { start: 21.30, end: 23.25, lines: [
+      [{ t: "SOFTWARE PRÓPRIO", c: "cap-accent", at: 21.34 }],
+      [{ t: "EM UM CLIQUE", c: "cap-lg", at: 22.60 }]
+    ]},
+    { start: 23.28, end: 26.50, lines: [
+      [{ t: "OU REMOTO", c: "cap-sm", at: 23.31 }, { t: "1 A 1", c: "cap-green", at: 24.67 }],
+      [{ t: "COM AJUSTE DE", c: "cap-sm", at: 25.12 }, { t: "BIOS", c: "cap-accent", at: 25.82 }]
+    ]},
+    { start: 26.55, end: 27.95, lines: [
+      [{ t: "MAIS", c: "cap-sm", at: 26.60 }, { t: "1% LOW", c: "cap-green", at: 26.83 }]
+    ]},
+    { start: 27.98, end: 29.86, lines: [
+      [{ t: "MENOS", c: "cap-sm", at: 28.01 }, { t: "INPUT LAG", c: "cap-accent", at: 28.22 }],
+      [{ t: "E FRAME-TIME LISO", c: "cap-green", at: 29.03 }]
+    ]},
+    { start: 29.88, end: 32.60, lines: [
+      [{ t: "NO", c: "cap-sm", at: 29.90 }, { t: "CS2,", c: "cap-lg", at: 30.00 }, { t: "VALORANT", c: "cap-accent", at: 30.95 }],
+      [{ t: "E FORTNITE", c: "cap-lg", at: 31.63 }]
+    ]},
+    { start: 32.68, end: 34.48, lines: [
+      [{ t: "COMENTA", c: "cap-sm", at: 32.73 }, { t: "\"FPS\"", c: "cap-accent", at: 33.05 }],
+      [{ t: "AQUI EMBAIXO", c: "cap-sm", at: 33.61 }]
+    ]},
+    { start: 34.52, end: 38.80, lines: [
+      [{ t: "DIAGNÓSTICO", c: "cap-green", at: 34.62 }],
+      [{ t: "GRATUITO NO DIRECT", c: "cap-lg", at: 35.23 }]
+    ]},
+  ];
+
+  const capZone = document.getElementById("caption-zone");
+  captionClusters.forEach((cluster, idx) => {
+    const el = document.createElement("div");
+    el.className = "cap-cluster";
+    const wordEls = [];
+    cluster.lines.forEach((line) => {
+      const lEl = document.createElement("div");
+      lEl.className = "cap-line";
+      line.forEach((w) => {
+        const wEl = document.createElement("span");
+        wEl.className = `cap-word ${w.c}`;
+        wEl.textContent = w.t;
+        if (w.fs) wEl.style.fontSize = w.fs + "px";
+        wEl.style.opacity = "0";
+        lEl.appendChild(wEl);
+        wordEls.push({ el: wEl, at: w.at });
+      });
+      el.appendChild(lEl);
+    });
+    capZone.appendChild(el);
+
+    const nextCluster = captionClusters[idx + 1];
+    // Guarantee zero overlap between outgoing and incoming caption clusters
+    const exitDur = 0.08;
+    const safeExitAt = nextCluster
+      ? Math.min(cluster.end, nextCluster.start - exitDur - 0.04)
+      : cluster.end;
+
+    tl.set(el, { autoAlpha: 1 }, cluster.start);
+    wordEls.forEach(({ el: wEl, at }) => {
+      tl.fromTo(
+        wEl,
+        { opacity: 0, filter: "blur(8px)", scale: 0.92, y: 7 },
+        { opacity: 1, filter: "blur(0px)", scale: 1, y: 0, duration: 0.11, ease: "power3.out" },
+        at
+      );
+    });
+    tl.to(el, { autoAlpha: 0, filter: "blur(6px)", y: -6, duration: exitDur, ease: "power2.in" }, safeExitAt);
+  });
+
+  // Ambient continuous background light movement
+  tl.to("#glow-top", { scale: 1.18, x: -24, y: 24, duration: 4.4, repeat: 8, yoyo: true, ease: "sine.inOut" }, 0);
+  tl.to("#glow-bot", { scale: 1.15, x: 24, y: -20, duration: 5.0, repeat: 7, yoyo: true, ease: "sine.inOut" }, 0);
+
+  // =========================================================
+  // ACT 1: HOOK STUTTER MONITOR HUD (0.00s - 5.42s)
+  // =========================================================
+  const stutterLine = document.getElementById("stutter-line");
+  const stLen = stutterLine.getTotalLength();
+  tl.set(stutterLine, { strokeDasharray: stLen, strokeDashoffset: stLen }, 0);
+
+  tl.fromTo("#scene-1",
+    { autoAlpha: 0, scale: 0.94, rotateY: -10, filter: "blur(10px)" },
+    { autoAlpha: 1, scale: 1, rotateY: 0, filter: "blur(0px)", duration: 0.40, ease: "power4.out" },
+    0.02
+  );
+  tl.to(stutterLine, { strokeDashoffset: 0, duration: 2.0, ease: "power2.inOut" }, 0.30);
+
+  const s1Drop = { low: 185, ms: 6.2 };
+  tl.to(s1Drop, {
+    low: 88, ms: 18.4, duration: 2.1, ease: "power2.out",
+    onUpdate: () => {
+      document.getElementById("s1-low").textContent = Math.round(s1Drop.low);
+      document.getElementById("s1-ms").textContent = s1Drop.ms.toFixed(1) + "ms";
+    }
+  }, 1.45);
+
+  tl.to("#s1-alert", { opacity: 0.45, duration: 0.30, repeat: 12, yoyo: true, ease: "sine.inOut" }, 0.55);
+  tl.fromTo("#s1-chip1",
+    { opacity: 0, z: -40, scale: 0.8, filter: "blur(10px)" },
+    { opacity: 1, z: 50, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "back.out(1.6)" },
+    2.45
+  );
+  tl.fromTo("#s1-chip2",
+    { opacity: 0, z: -40, scale: 0.8, filter: "blur(10px)" },
+    { opacity: 1, z: 50, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "back.out(1.6)" },
+    3.20
+  );
+  tl.fromTo("#s1-chip3",
+    { opacity: 0, z: -40, scale: 0.8, filter: "blur(10px)" },
+    { opacity: 1, z: 50, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "back.out(1.6)" },
+    4.00
+  );
+  tl.to("#scene-1", { filter: "blur(12px) brightness(0.35)", scale: 0.92, autoAlpha: 0, duration: 0.30, ease: "power3.in" }, 5.30);
+
+  // =========================================================
+  // ACT 2: 3D GPU HERO + WINDOWS MYTH + VORTEX TUNE REVEAL
+  // =========================================================
+  tl.set("#scene-2", { autoAlpha: 1 }, 5.42);
+  tl.fromTo("#s2-gpu-card",
+    { opacity: 0, y: 26, filter: "blur(12px)", scale: 0.94 },
+    { opacity: 1, y: 0, filter: "blur(0px)", scale: 1, duration: 0.36, ease: "power3.out" },
+    5.48
+  );
+  // Subtle slow zoom on 3D GPU image
+  tl.fromTo("#s2-gpu-img", { scale: 1.0 }, { scale: 1.08, duration: 3.8, ease: "sine.out" }, 5.50);
+
+  tl.fromTo("#s2-win-card",
+    { opacity: 0, y: 34, filter: "blur(14px)", scale: 0.92 },
+    { opacity: 1, y: 0, filter: "blur(0px)", scale: 1, duration: 0.36, ease: "back.out(1.4)" },
+    7.76
+  );
+  tl.to("#s2-gpu-card", { filter: "blur(4px) brightness(0.48)", scale: 0.96, duration: 0.28, ease: "power2.out" }, 7.80);
+
+  // Fast clean exit BEFORE brand reveal (zero ghost overlap!)
+  tl.to("#s2-myth", { autoAlpha: 0, scale: 0.88, filter: "blur(12px)", duration: 0.20, ease: "power3.in" }, 9.56);
+  tl.fromTo("#ring-orange",
+    { scale: 0.2, opacity: 0.95 },
+    { scale: 7.5, opacity: 0, duration: 0.62, ease: "power3.out", immediateRender: false },
+    9.74
+  );
+  tl.fromTo("#s2-brand",
+    { opacity: 0, scale: 0.78, filter: "blur(14px)", rotateY: 16 },
+    { opacity: 1, scale: 1, filter: "blur(0px)", rotateY: 0, duration: 0.42, ease: "back.out(1.5)" },
+    9.80
+  );
+  tl.to("#orbit-spin", { rotation: 160, duration: 2.0, ease: "none" }, 9.80);
+  tl.to("#scene-2", { autoAlpha: 0, scale: 1.08, filter: "blur(12px)", duration: 0.24, ease: "power3.in" }, 11.48);
+
+  // =========================================================
+  // ACT 3: PACKS SLASHED -> CIÊNCIA DA COMPUTAÇÃO + 3D CPU
+  // =========================================================
+  tl.set("#scene-3", { autoAlpha: 1 }, 11.65);
+  tl.fromTo("#s3-packs",
+    { opacity: 0, scale: 0.92, filter: "blur(12px)" },
+    { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.30, ease: "power3.out" },
+    11.68
+  );
+  tl.to("#s3-slash", { scaleX: 1, duration: 0.22, ease: "power4.out" }, 12.90);
+  tl.to("#s3-packs", { opacity: 0, scale: 0.88, filter: "blur(12px)", duration: 0.22, ease: "power3.in" }, 13.78);
+
+  tl.fromTo("#s3-cs",
+    { opacity: 0, y: 20, filter: "blur(10px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out" },
+    14.02
+  );
+  tl.fromTo("#s3-k1",
+    { opacity: 0, x: -45, filter: "blur(12px)" },
+    { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.30, ease: "power3.out" },
+    15.80
+  );
+  tl.fromTo("#s3-k2",
+    { opacity: 0, x: -45, filter: "blur(12px)" },
+    { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.30, ease: "power3.out" },
+    16.95
+  );
+  tl.fromTo("#s3-k3",
+    { opacity: 0, x: -45, filter: "blur(12px)" },
+    { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.30, ease: "power3.out" },
+    17.85
+  );
+  tl.to("#scene-3", { autoAlpha: 0, y: -24, filter: "blur(12px)", duration: 0.24, ease: "power3.in" }, 19.12);
+
+  // =========================================================
+  // ACT 4: SOFTWARE ENGINE + 1-ON-1 BIOS (19.30s - 26.50s)
+  // =========================================================
+  tl.fromTo("#scene-4",
+    { autoAlpha: 0, filter: "blur(10px)" },
+    { autoAlpha: 1, filter: "blur(0px)", duration: 0.30, ease: "power3.out" },
+    19.32
+  );
+  tl.fromTo("#s4-sw",
+    { opacity: 0, rotateY: 14, scale: 0.92, filter: "blur(10px)" },
+    { opacity: 1, rotateY: 0, scale: 1, filter: "blur(0px)", duration: 0.40, ease: "back.out(1.4)" },
+    19.55
+  );
+
+  const swProg = { p: 0 };
+  tl.to("#s4-bar", { width: "100%", duration: 1.75, ease: "power2.inOut" }, 21.30);
+  tl.to(swProg, {
+    p: 100, duration: 1.75, ease: "power2.inOut",
+    onUpdate: () => { document.getElementById("s4-pct").textContent = Math.round(swProg.p) + "%"; }
+  }, 21.30);
+
+  const flipToggle = (id, at) => {
+    const st = { v: 0 };
+    tl.to(st, {
+      v: 1, duration: 0.20, ease: "power2.out",
+      onUpdate: () => {
+        document.getElementById(`${id}-st`).textContent = st.v >= 0.5 ? "ON ✓" : "OFF";
+      }
+    }, at);
+    tl.to(`#${id}`, {
+      borderColor: "rgba(0, 230, 118, 0.8)",
+      color: "#00E676",
+      backgroundColor: "rgba(0, 230, 118, 0.14)",
+      duration: 0.20,
+      ease: "power2.out"
+    }, at);
+    tl.fromTo(`#${id}`, { scale: 0.92 }, { scale: 1, duration: 0.22, ease: "back.out(1.8)" }, at);
+  };
+  flipToggle("s4-t1", 21.65);
+  flipToggle("s4-t2", 22.25);
+  flipToggle("s4-t3", 22.82);
+
+  tl.fromTo("#s4-bio",
+    { opacity: 0, y: 38, rotateY: -12, scale: 0.92, filter: "blur(12px)" },
+    { opacity: 1, y: 0, rotateY: 0, scale: 1, filter: "blur(0px)", duration: 0.40, ease: "back.out(1.4)" },
+    23.32
+  );
+  ["#s4-b1", "#s4-b2", "#s4-b3", "#s4-b4"].forEach((id, i) => {
+    tl.fromTo(id,
+      { opacity: 0, scale: 0.88, filter: "blur(6px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.22, ease: "back.out(1.6)" },
+      23.90 + i * 0.44
+    );
+  });
+
+  tl.to("#scene-4", { autoAlpha: 0, scale: 0.94, filter: "blur(12px)", duration: 0.24, ease: "power3.in" }, 26.35);
+
+  // =========================================================
+  // ACT 5: TELEMETRY CURVE + ODOMETERS + NANO BANANA GAME ICONS
+  // =========================================================
+  const gainLine = document.getElementById("gain-line");
+  const gLen = gainLine.getTotalLength();
+  tl.set(gainLine, { strokeDasharray: gLen, strokeDashoffset: gLen }, 26.52);
+
+  tl.fromTo("#ring-green",
+    { scale: 0.2, opacity: 0.95 },
+    { scale: 7.5, opacity: 0, duration: 0.60, ease: "power3.out", immediateRender: false },
+    26.52
+  );
+  tl.fromTo("#scene-5",
+    { autoAlpha: 0, scale: 0.94, filter: "blur(10px)" },
+    { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "power3.out" },
+    26.58
+  );
+
+  tl.to(gainLine, { strokeDashoffset: 0, duration: 1.55, ease: "power2.inOut" }, 26.75);
+  tl.to("#gain-area", { opacity: 1, duration: 1.1, ease: "power2.out" }, 27.05);
+  tl.fromTo("#streak-top", { x: 0, opacity: 0.95 }, { x: 820, opacity: 0, duration: 0.85, ease: "power2.inOut" }, 28.35);
+  tl.fromTo("#streak-bot", { x: 0, opacity: 0.95 }, { x: -820, opacity: 0, duration: 0.85, ease: "power2.inOut" }, 28.50);
+
+  const odo = { low: 112, ms: 11.4, temp: 83 };
+  tl.to(odo, {
+    low: 241, ms: 4.1, temp: 70, duration: 1.75, ease: "power3.out",
+    onUpdate: () => {
+      document.getElementById("odo-low").textContent = Math.round(odo.low);
+      document.getElementById("odo-ms").textContent = odo.ms.toFixed(1) + "ms";
+      document.getElementById("odo-temp").textContent = Math.round(odo.temp) + "°C";
+    }
+  }, 26.85);
+
+  // Nano Banana Game Icon Cards popping in exact sync: CS2 (30.00s), Valorant (30.95s), Fortnite (31.63s)
+  const popGame = (id, at, borderCol) => {
+    tl.fromTo(id,
+      { opacity: 0, y: 24, scale: 0.82, rotateY: 14, filter: "blur(10px)" },
+      { opacity: 1, y: 0, scale: 1, rotateY: 0, filter: "blur(0px)", borderColor: borderCol, boxShadow: `0 0 26px ${borderCol}66`, duration: 0.28, ease: "back.out(1.7)" },
+      at
+    );
+  };
+  popGame("#g-cs2", 29.95, "#FF8A00");
+  popGame("#g-val", 30.90, "#FF3B1D");
+  popGame("#g-fort", 31.58, "#00E676");
+
+  tl.to("#scene-5", { autoAlpha: 0, scale: 1.08, filter: "blur(12px)", duration: 0.24, ease: "power3.in" }, 32.45);
+
+  // =========================================================
+  // ACT 6: CTA FINAL DE CONVERSÃO (32.65s - 39.00s)
+  // =========================================================
+  tl.fromTo("#ring-orange",
+    { scale: 0.25, opacity: 0.9 },
+    { scale: 7.2, opacity: 0, duration: 0.58, ease: "power3.out", immediateRender: false },
+    32.60
+  );
+  tl.set("#scene-6", { autoAlpha: 1 }, 32.64);
+  tl.fromTo("#cta-logo",
+    { opacity: 0, scale: 0.72, filter: "blur(12px)" },
+    { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "back.out(1.5)" },
+    32.66
+  );
+  tl.to("#cta-orbit", { rotation: 360, duration: 6.3, ease: "none" }, 32.66);
+  tl.fromTo("#cta-l1",
+    { opacity: 0, y: 20, filter: "blur(10px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out" },
+    32.80
+  );
+  tl.fromTo("#cta-l2",
+    { opacity: 0, y: 20, filter: "blur(10px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out" },
+    32.96
+  );
+  tl.fromTo("#cta-btn",
+    { opacity: 0, scale: 0.82, filter: "blur(12px)" },
+    { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.30, ease: "back.out(1.6)" },
+    33.15
+  );
+  tl.to("#cta-btn", { scale: 1.035, duration: 0.65, repeat: 7, yoyo: true, ease: "sine.inOut" }, 33.70);
+
+  tl.fromTo("#cta-sub",
+    { opacity: 0, y: 16, filter: "blur(8px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.26, ease: "power3.out" },
+    34.62
+  );
+  tl.fromTo("#cta-handle",
+    { opacity: 0, y: 16, scale: 0.92 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "back.out(1.6)" },
+    35.15
+  );
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["root"] = tl;
+})();
+</script>
+</body>
+</html>

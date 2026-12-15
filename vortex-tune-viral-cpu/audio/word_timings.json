@@ -1,0 +1,560 @@
+{
+  "text": "Seu processador dorme no meio da partida. E é por isso que o seu FPS cai do nada. O Windows vem no modo equilibrado. Pra economizar energia, ele derruba o clock da CPU o tempo todo. Quando a trocação começa, o processador precisa acordar, e esse atraso vira microtravada. É tipo um carro que desliga o motor em todo semáforo. Pra resolver, aperta Windows mais R, digita power cfg ponto c p l, e marca alto desempenho. Pronto: clock no máximo e frame time liso. Salva pra fazer depois. E se quiser o ajuste completo, com BIOS e C States, comenta FPS que a Vortex Tune faz o seu diagnóstico grátis.",
+  "words": [
+    {
+      "text": "Seu",
+      "start": 0.045,
+      "end": 0.284
+    },
+    {
+      "text": "processador",
+      "start": 0.284,
+      "end": 0.977
+    },
+    {
+      "text": "dorme",
+      "start": 0.977,
+      "end": 1.318
+    },
+    {
+      "text": "no",
+      "start": 1.318,
+      "end": 1.409
+    },
+    {
+      "text": "meio",
+      "start": 1.409,
+      "end": 1.693
+    },
+    {
+      "text": "da",
+      "start": 1.693,
+      "end": 1.784
+    },
+    {
+      "text": "partida",
+      "start": 1.784,
+      "end": 2.307
+    },
+    {
+      "text": "E",
+      "start": 2.615,
+      "end": 2.706
+    },
+    {
+      "text": "é",
+      "start": 2.706,
+      "end": 2.762
+    },
+    {
+      "text": "por",
+      "start": 2.763,
+      "end": 2.944
+    },
+    {
+      "text": "isso",
+      "start": 2.944,
+      "end": 3.228
+    },
+    {
+      "text": "que",
+      "start": 3.228,
+      "end": 3.285
+    },
+    {
+      "text": "o",
+      "start": 3.285,
+      "end": 3.319
+    },
+    {
+      "text": "seu",
+      "start": 3.319,
+      "end": 3.49
+    },
+    {
+      "text": "FPS",
+      "start": 3.49,
+      "end": 4.126
+    },
+    {
+      "text": "cai",
+      "start": 4.126,
+      "end": 4.297
+    },
+    {
+      "text": "do",
+      "start": 4.297,
+      "end": 4.387
+    },
+    {
+      "text": "nada",
+      "start": 4.388,
+      "end": 4.728
+    },
+    {
+      "text": "O",
+      "start": 5.035,
+      "end": 5.126
+    },
+    {
+      "text": "Windows",
+      "start": 5.126,
+      "end": 5.66
+    },
+    {
+      "text": "vem",
+      "start": 5.66,
+      "end": 5.774
+    },
+    {
+      "text": "no",
+      "start": 5.774,
+      "end": 5.853
+    },
+    {
+      "text": "modo",
+      "start": 5.853,
+      "end": 6.115
+    },
+    {
+      "text": "equilibrado",
+      "start": 6.115,
+      "end": 6.728
+    },
+    {
+      "text": "Pra",
+      "start": 7.045,
+      "end": 7.216
+    },
+    {
+      "text": "economizar",
+      "start": 7.216,
+      "end": 7.727
+    },
+    {
+      "text": "energia",
+      "start": 7.727,
+      "end": 8.273
+    },
+    {
+      "text": "ele",
+      "start": 8.489,
+      "end": 8.625
+    },
+    {
+      "text": "derruba",
+      "start": 8.625,
+      "end": 9.034
+    },
+    {
+      "text": "o",
+      "start": 9.034,
+      "end": 9.102
+    },
+    {
+      "text": "clock",
+      "start": 9.102,
+      "end": 9.386
+    },
+    {
+      "text": "da",
+      "start": 9.386,
+      "end": 9.489
+    },
+    {
+      "text": "CPU",
+      "start": 9.489,
+      "end": 10.011
+    },
+    {
+      "text": "o",
+      "start": 10.011,
+      "end": 10.091
+    },
+    {
+      "text": "tempo",
+      "start": 10.091,
+      "end": 10.42
+    },
+    {
+      "text": "todo",
+      "start": 10.42,
+      "end": 10.75
+    },
+    {
+      "text": "Quando",
+      "start": 11.068,
+      "end": 11.239
+    },
+    {
+      "text": "a",
+      "start": 11.239,
+      "end": 11.284
+    },
+    {
+      "text": "trocação",
+      "start": 11.284,
+      "end": 11.682
+    },
+    {
+      "text": "começa",
+      "start": 11.682,
+      "end": 12.159
+    },
+    {
+      "text": "o",
+      "start": 12.318,
+      "end": 12.375
+    },
+    {
+      "text": "processador",
+      "start": 12.375,
+      "end": 12.932
+    },
+    {
+      "text": "precisa",
+      "start": 12.932,
+      "end": 13.318
+    },
+    {
+      "text": "acordar",
+      "start": 13.318,
+      "end": 13.784
+    },
+    {
+      "text": "e",
+      "start": 14.057,
+      "end": 14.125
+    },
+    {
+      "text": "esse",
+      "start": 14.125,
+      "end": 14.341
+    },
+    {
+      "text": "atraso",
+      "start": 14.341,
+      "end": 14.818
+    },
+    {
+      "text": "vira",
+      "start": 14.818,
+      "end": 15.114
+    },
+    {
+      "text": "microtravada",
+      "start": 15.114,
+      "end": 16.091
+    },
+    {
+      "text": "É",
+      "start": 16.398,
+      "end": 16.5
+    },
+    {
+      "text": "tipo",
+      "start": 16.5,
+      "end": 16.75
+    },
+    {
+      "text": "um",
+      "start": 16.75,
+      "end": 16.841
+    },
+    {
+      "text": "carro",
+      "start": 16.841,
+      "end": 17.182
+    },
+    {
+      "text": "que",
+      "start": 17.182,
+      "end": 17.273
+    },
+    {
+      "text": "desliga",
+      "start": 17.273,
+      "end": 17.739
+    },
+    {
+      "text": "o",
+      "start": 17.739,
+      "end": 17.761
+    },
+    {
+      "text": "motor",
+      "start": 17.761,
+      "end": 18.125
+    },
+    {
+      "text": "em",
+      "start": 18.125,
+      "end": 18.261
+    },
+    {
+      "text": "todo",
+      "start": 18.261,
+      "end": 18.557
+    },
+    {
+      "text": "semáforo",
+      "start": 18.557,
+      "end": 19.136
+    },
+    {
+      "text": "Pra",
+      "start": 19.444,
+      "end": 19.558
+    },
+    {
+      "text": "resolver",
+      "start": 19.558,
+      "end": 20.001
+    },
+    {
+      "text": "aperta",
+      "start": 20.251,
+      "end": 20.603
+    },
+    {
+      "text": "Windows",
+      "start": 20.603,
+      "end": 21.024
+    },
+    {
+      "text": "mais",
+      "start": 21.024,
+      "end": 21.262
+    },
+    {
+      "text": "R",
+      "start": 21.262,
+      "end": 21.603
+    },
+    {
+      "text": "digita",
+      "start": 21.774,
+      "end": 22.115
+    },
+    {
+      "text": "power",
+      "start": 22.115,
+      "end": 22.399
+    },
+    {
+      "text": "cfg",
+      "start": 22.399,
+      "end": 23.001
+    },
+    {
+      "text": "ponto",
+      "start": 23.001,
+      "end": 23.41
+    },
+    {
+      "text": "c",
+      "start": 23.41,
+      "end": 23.649
+    },
+    {
+      "text": "p",
+      "start": 23.649,
+      "end": 23.774
+    },
+    {
+      "text": "l",
+      "start": 23.774,
+      "end": 24.149
+    },
+    {
+      "text": "e",
+      "start": 24.331,
+      "end": 24.387
+    },
+    {
+      "text": "marca",
+      "start": 24.387,
+      "end": 24.717
+    },
+    {
+      "text": "alto",
+      "start": 24.717,
+      "end": 25.047
+    },
+    {
+      "text": "desempenho",
+      "start": 25.047,
+      "end": 25.649
+    },
+    {
+      "text": "Pronto",
+      "start": 25.966,
+      "end": 26.364
+    },
+    {
+      "text": "clock",
+      "start": 26.557,
+      "end": 26.841
+    },
+    {
+      "text": "no",
+      "start": 26.841,
+      "end": 26.92
+    },
+    {
+      "text": "máximo",
+      "start": 26.92,
+      "end": 27.375
+    },
+    {
+      "text": "e",
+      "start": 27.375,
+      "end": 27.42
+    },
+    {
+      "text": "frame",
+      "start": 27.42,
+      "end": 27.773
+    },
+    {
+      "text": "time",
+      "start": 27.773,
+      "end": 28.011
+    },
+    {
+      "text": "liso",
+      "start": 28.011,
+      "end": 28.398
+    },
+    {
+      "text": "Salva",
+      "start": 28.706,
+      "end": 29.262
+    },
+    {
+      "text": "pra",
+      "start": 29.262,
+      "end": 29.399
+    },
+    {
+      "text": "fazer",
+      "start": 29.399,
+      "end": 29.728
+    },
+    {
+      "text": "depois",
+      "start": 29.728,
+      "end": 30.262
+    },
+    {
+      "text": "E",
+      "start": 30.581,
+      "end": 30.637
+    },
+    {
+      "text": "se",
+      "start": 30.637,
+      "end": 30.762
+    },
+    {
+      "text": "quiser",
+      "start": 30.762,
+      "end": 31.058
+    },
+    {
+      "text": "o",
+      "start": 31.058,
+      "end": 31.103
+    },
+    {
+      "text": "ajuste",
+      "start": 31.103,
+      "end": 31.433
+    },
+    {
+      "text": "completo",
+      "start": 31.433,
+      "end": 31.967
+    },
+    {
+      "text": "com",
+      "start": 32.092,
+      "end": 32.251
+    },
+    {
+      "text": "BIOS",
+      "start": 32.251,
+      "end": 32.535
+    },
+    {
+      "text": "e",
+      "start": 32.535,
+      "end": 32.649
+    },
+    {
+      "text": "C",
+      "start": 32.649,
+      "end": 32.819
+    },
+    {
+      "text": "States",
+      "start": 32.819,
+      "end": 33.342
+    },
+    {
+      "text": "comenta",
+      "start": 33.501,
+      "end": 33.842
+    },
+    {
+      "text": "FPS",
+      "start": 33.842,
+      "end": 34.547
+    },
+    {
+      "text": "que",
+      "start": 34.547,
+      "end": 34.637
+    },
+    {
+      "text": "a",
+      "start": 34.638,
+      "end": 34.706
+    },
+    {
+      "text": "Vortex",
+      "start": 34.706,
+      "end": 35.137
+    },
+    {
+      "text": "Tune",
+      "start": 35.138,
+      "end": 35.433
+    },
+    {
+      "text": "faz",
+      "start": 35.433,
+      "end": 35.717
+    },
+    {
+      "text": "o",
+      "start": 35.717,
+      "end": 35.819
+    },
+    {
+      "text": "seu",
+      "start": 35.819,
+      "end": 35.967
+    },
+    {
+      "text": "diagnóstico",
+      "start": 35.967,
+      "end": 36.581
+    },
+    {
+      "text": "grátis",
+      "start": 36.581,
+      "end": 37.092
+    }
+  ]
+}

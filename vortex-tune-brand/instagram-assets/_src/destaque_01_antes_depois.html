@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+<style>
+
+:root {
+  --bg-carbon: #0A0B0E;
+  --surface-hud: #13151C;
+  --surface-elev: #191C26;
+  --border-tac: #262A36;
+  --accent-tactical: #FF3B1D;
+  --accent-volt: #D9FF00;
+  --gain-green: #00E676;
+  --loss-red: #FF2A4B;
+  --text-white: #F5F7FA;
+  --text-muted: #939BB0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow: hidden;
+  background: var(--bg-carbon);
+  color: var(--text-white);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  width: 1080px;
+  height: 1080px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 59, 29, 0.22) 0%, rgba(10, 11, 14, 0) 62%),
+    linear-gradient(to right, rgba(38, 42, 54, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 42, 54, 0.28) 1px, transparent 1px),
+    #0A0B0E;
+  background-size: auto, 48px 48px, 48px 48px, auto;
+  position: relative;
+}
+/* Outer tactical ring that stays clean inside IG circular crop */
+.ring-outer {
+  width: 740px;
+  height: 740px;
+  border-radius: 50%;
+  border: 6px solid rgba(255, 59, 29, 0.85);
+  box-shadow: 0 0 60px rgba(255, 59, 29, 0.28), inset 0 0 60px rgba(255, 59, 29, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: radial-gradient(circle at 50% 45%, #151822 0%, #0A0B0E 78%);
+}
+.ring-inner {
+  position: absolute;
+  inset: 24px;
+  border-radius: 50%;
+  border: 2px dashed rgba(147, 155, 176, 0.28);
+}
+.code-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: #00E676;
+  margin-bottom: 18px;
+}
+.sub-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #939BB0;
+  margin-top: 24px;
+}
+</style></head>
+<body>
+  <div class="ring-outer">
+    <div class="ring-inner"></div>
+    <div class="code-tag">// 01</div>
+    
+      <svg width="310" height="310" viewBox="0 0 120 120" fill="none">
+        <!-- Before/After bar chart + upward arrow -->
+        <rect x="16" y="72" width="22" height="30" fill="#FF2A4B" opacity="0.9"/>
+        <rect x="49" y="52" width="22" height="50" fill="#F5F7FA" opacity="0.22" stroke="#F5F7FA" stroke-width="2.5"/>
+        <rect x="82" y="34" width="22" height="68" fill="#00E676"/>
+        <path d="M18 52 L54 32 L92 12" stroke="#FF3B1D" stroke-width="5.5" stroke-linecap="square"/>
+        <path d="M77 12 L94 12 L94 27" stroke="#FF3B1D" stroke-width="5.5" stroke-linecap="square"/>
+        <line x1="10" y1="104" x2="110" y2="104" stroke="#8B92A5" stroke-width="3"/>
+      </svg>
+    
+    <div class="sub-tag">TELEMETRIA</div>
+  </div>
+</body></html>

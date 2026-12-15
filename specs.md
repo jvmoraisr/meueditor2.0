@@ -311,3 +311,28 @@ Abaixo estão os padrões universais que se repetem nos vídeos de alta retenç�
   - Palavras de impacto: `1.0em–1.25em` em `#FFFFFF`.
   - Palavras de conversão/marca/tecnologia: `1.0em–1.25em` na cor de destaque (`#3C62FB` ou `#8B0FB1`) + `text-shadow: 0 0 18px <cor>@75%`.
 - **Entrada**: Palavra por palavra em `120ms` (`opacity: 0 → 1`, `blur(8px) → 0`, `scale(0.94) → 1`), máximo de 2 linhas e 1–5 palavras simultâneas.
+
+
+---
+
+## Apêndice — Análise de 4 Reels Virais do Nicho PC/FPS (Hooks de 0–3.5s, Color-Shift & Tutoriais Salváveis)
+
+Vídeos salvos em `referência/virais_hooks/` (todos `720×1280 @ 30fps`):
+
+1. **`viral_01_DgilEivxnwy.mp4` (`54.7s` — Octane Optimizer)**
+   - **Hook (`0–3.5s`):** *"PC fraco: por que ele roda alguns jogos melhor que o seu?"* — 1 único gabinete estilizado central + tipografia sanduíche (`PC FRACO` acima / `RODA JOGOS` abaixo → `MELHOR` / `SEU?` + barra verde vencendo o PC maior) → em `3.5s`, **Circle Iris Wipe branco gigante** trocando do azul-noite para fundo claro radial.
+   - **Metáforas Físicas:** Carro de corrida depenado vs. porta-malas lotado de caixas de apps, balança/velocímetro, iceberg com telemetria submersa, régua de tomadas arrancando plugs um a um, botão gigante `1` (1 clique).
+   - **Color-Shift:** Escuro `#080C18` → Claro radial `#E6E8EC` → Azul cobalto `#2046D2` → Verde-lima `#9AC419` na solução/CTA.
+
+2. **`viral_02_DgoAZ_TRD9u.mp4` (`31.7s` — Discord da Vegas)**
+   - **Hook (`0–3.5s`):** *"Tem 17 efeitos visuais no teu Windows. Num PC fraco, eles disputam força com o teu jogo."* — Janela real `Opções de Desempenho` já visível em `0.0s` + odômetro `1 → 13 → 17` + palavra gigante fantasma em outline (`FORÇA`, `WINDOWS`) atrás.
+   - **Mecânica Viral:** Tutorial real de 10 segundos (`Win+R` → `sysdm.cpl` digitado com Foley de teclado → `Avançado > Desempenho > Melhor desempenho` + exceção inteligente *"Usar fontes com cantos arredondados"*).
+   - **Retenção/Salvamento:** Tela final com ícone gigante de bandeirinha **`SALVA PRA FAZER DEPOIS`** + caixa com o caminho resumido em texto para o usuário salvar/printar.
+
+3. **`viral_03_DgfZrsjxT-p.mp4` (`47.6s` — Octane Optimizer)**
+   - **Hook (`0–4.5s`):** *"Tem um computador escondido rodando dentro do seu PC — e ele tá roubando seu FPS agora mesmo."* — Scanner raio-X no gabinete revelando mini-PC oculto (Hyper-V) acendendo vermelho + tanque de FPS vazando por torneirinha!
+   - **Ponte Conteúdo → Produto:** Ensina comando real no CMD como administrador para desligar em 10s → depois faz a ponte: *"E se quiser aplicar essa e mais de 144 ajustes com 1 clique..."*.
+
+4. **`viral_04_Dg0aUGVvNt6.mp4` (`40.8s` — TL Optimizer)**
+   - **Hook (`0–4.5s`):** *"Sua placa de vídeo não é fraca. Ela chama o processador do jeito antigo — e isso pode virar microtravada no seu jogo."* — GPU grande nítida em `0.0s` (`NÃO É FRACA` neon) → GPU encolhe conectada à CPU com carimbo inclinado `JEITO ANTIGO` → gráfico `TEMPO DE QUADRO` com 3 picos vermelhos + carimbo `MICROTRAVADA`.
+   - **Explicação Técnica Visual:** Diagrama limpo comparando `LINHA DIVIDIDA` (`QUEM CHAMOU?` — IRQ antigo) vs. `CADA UM NA SUA VIA` (`MSI — MENSAGEM DIRETA`) + prova real no Gerenciador de Dispositivos (`Número negativo = MSI`) + ponte para o software com 1 clique.

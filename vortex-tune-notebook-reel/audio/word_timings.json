@@ -1,0 +1,642 @@
+{
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "text": "Você joga em notebook travado nos sessenta FPS, esquentando demais e com atraso na mira? A maioria dos notebooks perde metade do desempenho por causa do Windows pesado, energia limitada e aquecimento. Na Vortex Tune, com engenharia de Ciência da Computação, a gente destrava seu notebook pra sair de sessenta pra cento e vinte FPS no Valorant e no CS2. Além de dobrar a fluidez, reduzimos o input lag da sua mira e baixamos a temperatura, prolongando a vida útil da placa, da bateria e do processador. Quer ver quanto o seu notebook aguenta? Comenta notebook aqui embaixo que eu faço o diagnóstico gratuito no Direct.",
+  "words": [
+    {
+      "text": "Você",
+      "start": 0.046,
+      "duration": 0.232,
+      "end": 0.278
+    },
+    {
+      "text": "joga",
+      "start": 0.278,
+      "duration": 0.289,
+      "end": 0.567
+    },
+    {
+      "text": "em",
+      "start": 0.567,
+      "duration": 0.058,
+      "end": 0.625
+    },
+    {
+      "text": "notebook",
+      "start": 0.625,
+      "duration": 0.637,
+      "end": 1.262
+    },
+    {
+      "text": "travado",
+      "start": 1.262,
+      "duration": 0.405,
+      "end": 1.667
+    },
+    {
+      "text": "nos",
+      "start": 1.667,
+      "duration": 0.127,
+      "end": 1.794
+    },
+    {
+      "text": "sessenta",
+      "start": 1.794,
+      "duration": 0.451,
+      "end": 2.245
+    },
+    {
+      "text": "FPS",
+      "start": 2.245,
+      "duration": 0.671,
+      "end": 2.917
+    },
+    {
+      "text": "esquentando",
+      "start": 3.137,
+      "duration": 0.475,
+      "end": 3.611
+    },
+    {
+      "text": "demais",
+      "start": 3.611,
+      "duration": 0.382,
+      "end": 3.993
+    },
+    {
+      "text": "e",
+      "start": 3.993,
+      "duration": 0.081,
+      "end": 4.074
+    },
+    {
+      "text": "com",
+      "start": 4.074,
+      "duration": 0.139,
+      "end": 4.213
+    },
+    {
+      "text": "atraso",
+      "start": 4.213,
+      "duration": 0.359,
+      "end": 4.572
+    },
+    {
+      "text": "na",
+      "start": 4.572,
+      "duration": 0.093,
+      "end": 4.664
+    },
+    {
+      "text": "mira",
+      "start": 4.664,
+      "duration": 0.324,
+      "end": 4.988
+    },
+    {
+      "text": "A",
+      "start": 5.302,
+      "duration": 0.081,
+      "end": 5.383
+    },
+    {
+      "text": "maioria",
+      "start": 5.383,
+      "duration": 0.405,
+      "end": 5.788
+    },
+    {
+      "text": "dos",
+      "start": 5.788,
+      "duration": 0.127,
+      "end": 5.915
+    },
+    {
+      "text": "notebooks",
+      "start": 5.915,
+      "duration": 0.648,
+      "end": 6.563
+    },
+    {
+      "text": "perde",
+      "start": 6.563,
+      "duration": 0.301,
+      "end": 6.864
+    },
+    {
+      "text": "metade",
+      "start": 6.864,
+      "duration": 0.475,
+      "end": 7.339
+    },
+    {
+      "text": "do",
+      "start": 7.339,
+      "duration": 0.093,
+      "end": 7.431
+    },
+    {
+      "text": "desempenho",
+      "start": 7.431,
+      "duration": 0.625,
+      "end": 8.056
+    },
+    {
+      "text": "por",
+      "start": 8.056,
+      "duration": 0.127,
+      "end": 8.184
+    },
+    {
+      "text": "causa",
+      "start": 8.184,
+      "duration": 0.324,
+      "end": 8.508
+    },
+    {
+      "text": "do",
+      "start": 8.508,
+      "duration": 0.069,
+      "end": 8.577
+    },
+    {
+      "text": "Windows",
+      "start": 8.577,
+      "duration": 0.405,
+      "end": 8.982
+    },
+    {
+      "text": "pesado",
+      "start": 8.982,
+      "duration": 0.556,
+      "end": 9.538
+    },
+    {
+      "text": "energia",
+      "start": 9.677,
+      "duration": 0.417,
+      "end": 10.093
+    },
+    {
+      "text": "limitada",
+      "start": 10.094,
+      "duration": 0.752,
+      "end": 10.846
+    },
+    {
+      "text": "e",
+      "start": 10.846,
+      "duration": 0.093,
+      "end": 10.938
+    },
+    {
+      "text": "aquecimento",
+      "start": 10.938,
+      "duration": 0.694,
+      "end": 11.633
+    },
+    {
+      "text": "Na",
+      "start": 11.948,
+      "duration": 0.174,
+      "end": 12.122
+    },
+    {
+      "text": "Vortex",
+      "start": 12.122,
+      "duration": 0.509,
+      "end": 12.631
+    },
+    {
+      "text": "Tune",
+      "start": 12.631,
+      "duration": 0.336,
+      "end": 12.967
+    },
+    {
+      "text": "com",
+      "start": 13.106,
+      "duration": 0.116,
+      "end": 13.221
+    },
+    {
+      "text": "engenharia",
+      "start": 13.221,
+      "duration": 0.486,
+      "end": 13.707
+    },
+    {
+      "text": "de",
+      "start": 13.707,
+      "duration": 0.081,
+      "end": 13.788
+    },
+    {
+      "text": "Ciência",
+      "start": 13.788,
+      "duration": 0.417,
+      "end": 14.205
+    },
+    {
+      "text": "da",
+      "start": 14.205,
+      "duration": 0.081,
+      "end": 14.286
+    },
+    {
+      "text": "Computação",
+      "start": 14.286,
+      "duration": 0.613,
+      "end": 14.9
+    },
+    {
+      "text": "a",
+      "start": 15.108,
+      "duration": 0.046,
+      "end": 15.154
+    },
+    {
+      "text": "gente",
+      "start": 15.154,
+      "duration": 0.232,
+      "end": 15.386
+    },
+    {
+      "text": "destrava",
+      "start": 15.386,
+      "duration": 0.37,
+      "end": 15.756
+    },
+    {
+      "text": "seu",
+      "start": 15.756,
+      "duration": 0.15,
+      "end": 15.906
+    },
+    {
+      "text": "notebook",
+      "start": 15.906,
+      "duration": 0.602,
+      "end": 16.508
+    },
+    {
+      "text": "pra",
+      "start": 16.508,
+      "duration": 0.139,
+      "end": 16.647
+    },
+    {
+      "text": "sair",
+      "start": 16.647,
+      "duration": 0.347,
+      "end": 16.994
+    },
+    {
+      "text": "de",
+      "start": 16.994,
+      "duration": 0.116,
+      "end": 17.11
+    },
+    {
+      "text": "sessenta",
+      "start": 17.11,
+      "duration": 0.556,
+      "end": 17.666
+    },
+    {
+      "text": "pra",
+      "start": 17.666,
+      "duration": 0.15,
+      "end": 17.816
+    },
+    {
+      "text": "cento",
+      "start": 17.816,
+      "duration": 0.324,
+      "end": 18.14
+    },
+    {
+      "text": "e",
+      "start": 18.14,
+      "duration": 0.035,
+      "end": 18.175
+    },
+    {
+      "text": "vinte",
+      "start": 18.175,
+      "duration": 0.197,
+      "end": 18.372
+    },
+    {
+      "text": "FPS",
+      "start": 18.372,
+      "duration": 0.625,
+      "end": 18.997
+    },
+    {
+      "text": "no",
+      "start": 18.997,
+      "duration": 0.081,
+      "end": 19.078
+    },
+    {
+      "text": "Valorant",
+      "start": 19.078,
+      "duration": 0.544,
+      "end": 19.622
+    },
+    {
+      "text": "e",
+      "start": 19.622,
+      "duration": 0.081,
+      "end": 19.703
+    },
+    {
+      "text": "no",
+      "start": 19.703,
+      "duration": 0.104,
+      "end": 19.807
+    },
+    {
+      "text": "CS2",
+      "start": 19.807,
+      "duration": 0.937,
+      "end": 20.744
+    },
+    {
+      "text": "Além",
+      "start": 21.057,
+      "duration": 0.289,
+      "end": 21.346
+    },
+    {
+      "text": "de",
+      "start": 21.346,
+      "duration": 0.093,
+      "end": 21.439
+    },
+    {
+      "text": "dobrar",
+      "start": 21.439,
+      "duration": 0.336,
+      "end": 21.775
+    },
+    {
+      "text": "a",
+      "start": 21.775,
+      "duration": 0.046,
+      "end": 21.821
+    },
+    {
+      "text": "fluidez",
+      "start": 21.821,
+      "duration": 0.544,
+      "end": 22.365
+    },
+    {
+      "text": "reduzimos",
+      "start": 22.596,
+      "duration": 0.428,
+      "end": 23.025
+    },
+    {
+      "text": "o",
+      "start": 23.025,
+      "duration": 0.15,
+      "end": 23.175
+    },
+    {
+      "text": "input",
+      "start": 23.175,
+      "duration": 0.313,
+      "end": 23.488
+    },
+    {
+      "text": "lag",
+      "start": 23.488,
+      "duration": 0.255,
+      "end": 23.742
+    },
+    {
+      "text": "da",
+      "start": 23.742,
+      "duration": 0.116,
+      "end": 23.858
+    },
+    {
+      "text": "sua",
+      "start": 23.858,
+      "duration": 0.185,
+      "end": 24.043
+    },
+    {
+      "text": "mira",
+      "start": 24.043,
+      "duration": 0.486,
+      "end": 24.529
+    },
+    {
+      "text": "e",
+      "start": 24.529,
+      "duration": 0.058,
+      "end": 24.587
+    },
+    {
+      "text": "baixamos",
+      "start": 24.587,
+      "duration": 0.44,
+      "end": 25.027
+    },
+    {
+      "text": "a",
+      "start": 25.027,
+      "duration": 0.104,
+      "end": 25.131
+    },
+    {
+      "text": "temperatura",
+      "start": 25.131,
+      "duration": 0.671,
+      "end": 25.802
+    },
+    {
+      "text": "prolongando",
+      "start": 25.953,
+      "duration": 0.475,
+      "end": 26.427
+    },
+    {
+      "text": "a",
+      "start": 26.427,
+      "duration": 0.081,
+      "end": 26.508
+    },
+    {
+      "text": "vida",
+      "start": 26.508,
+      "duration": 0.336,
+      "end": 26.844
+    },
+    {
+      "text": "útil",
+      "start": 26.844,
+      "duration": 0.243,
+      "end": 27.087
+    },
+    {
+      "text": "da",
+      "start": 27.087,
+      "duration": 0.116,
+      "end": 27.203
+    },
+    {
+      "text": "placa",
+      "start": 27.203,
+      "duration": 0.405,
+      "end": 27.608
+    },
+    {
+      "text": "da",
+      "start": 27.758,
+      "duration": 0.069,
+      "end": 27.828
+    },
+    {
+      "text": "bateria",
+      "start": 27.828,
+      "duration": 0.637,
+      "end": 28.464
+    },
+    {
+      "text": "e",
+      "start": 28.464,
+      "duration": 0.046,
+      "end": 28.511
+    },
+    {
+      "text": "do",
+      "start": 28.511,
+      "duration": 0.081,
+      "end": 28.592
+    },
+    {
+      "text": "processador",
+      "start": 28.592,
+      "duration": 0.613,
+      "end": 29.205
+    },
+    {
+      "text": "Quer",
+      "start": 29.525,
+      "duration": 0.197,
+      "end": 29.722
+    },
+    {
+      "text": "ver",
+      "start": 29.722,
+      "duration": 0.301,
+      "end": 30.023
+    },
+    {
+      "text": "quanto",
+      "start": 30.023,
+      "duration": 0.336,
+      "end": 30.359
+    },
+    {
+      "text": "o",
+      "start": 30.359,
+      "duration": 0.023,
+      "end": 30.382
+    },
+    {
+      "text": "seu",
+      "start": 30.382,
+      "duration": 0.139,
+      "end": 30.521
+    },
+    {
+      "text": "notebook",
+      "start": 30.521,
+      "duration": 0.451,
+      "end": 30.972
+    },
+    {
+      "text": "aguenta",
+      "start": 30.972,
+      "duration": 0.451,
+      "end": 31.424
+    },
+    {
+      "text": "Comenta",
+      "start": 31.736,
+      "duration": 0.417,
+      "end": 32.153
+    },
+    {
+      "text": "notebook",
+      "start": 32.153,
+      "duration": 0.625,
+      "end": 32.778
+    },
+    {
+      "text": "aqui",
+      "start": 32.778,
+      "duration": 0.197,
+      "end": 32.975
+    },
+    {
+      "text": "embaixo",
+      "start": 32.975,
+      "duration": 0.44,
+      "end": 33.414
+    },
+    {
+      "text": "que",
+      "start": 33.414,
+      "duration": 0.046,
+      "end": 33.461
+    },
+    {
+      "text": "eu",
+      "start": 33.461,
+      "duration": 0.046,
+      "end": 33.507
+    },
+    {
+      "text": "faço",
+      "start": 33.507,
+      "duration": 0.255,
+      "end": 33.762
+    },
+    {
+      "text": "o",
+      "start": 33.762,
+      "duration": 0.012,
+      "end": 33.773
+    },
+    {
+      "text": "diagnóstico",
+      "start": 33.773,
+      "duration": 0.637,
+      "end": 34.41
+    },
+    {
+      "text": "gratuito",
+      "start": 34.41,
+      "duration": 0.59,
+      "end": 35
+    },
+    {
+      "text": "no",
+      "start": 35,
+      "duration": 0.104,
+      "end": 35.104
+    },
+    {
+      "text": "Direct",
+      "start": 35.104,
+      "duration": 0.498,
+      "end": 35.602
+    }
+  ]
+}

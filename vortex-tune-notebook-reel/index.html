@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=720, initial-scale=1.0" />
+<title>VORTEX TUNE — Otimização de Notebook 60→120 FPS (9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+  :root {
+    --bg-carbon: #0A0B0E;
+    --surface-hud: #13161E;
+    --border-tac: #262C3A;
+    --grid-line: rgba(48, 56, 76, 0.36);
+    --accent-tactical: #FF3B1D;
+    --accent-volt: #D9FF00;
+    --gain-green: #00E676;
+    --loss-red: #FF2A4B;
+    --text-white: #F5F7FA;
+    --text-muted: #9AA3B8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 720px;
+    height: 1280px;
+    overflow: hidden;
+    background: var(--bg-carbon);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-white);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    position: relative;
+    width: 720px;
+    height: 1280px;
+    overflow: hidden;
+    background: radial-gradient(ellipse 92% 64% at 50% 44%, #151926 0%, #0D0F16 52%, #08090C 100%);
+    perspective: 1100px;
+  }
+
+  /* =========================================================
+     Z=1..5: ANTI-DEAD-BLACK BACKGROUND (CORNER ISO GRID + LIGHT LEAKS)
+     ========================================================= */
+  .bg-iso-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(30deg, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(150deg, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(48, 56, 76, 0.16) 1px, transparent 1px);
+    background-size: 52px 90px;
+    mask-image:
+      radial-gradient(circle at 12% 14%, rgba(0,0,0,0.88) 0%, transparent 48%),
+      radial-gradient(circle at 88% 86%, rgba(0,0,0,0.88) 0%, transparent 50%);
+    -webkit-mask-image:
+      radial-gradient(circle at 12% 14%, rgba(0,0,0,0.88) 0%, transparent 48%),
+      radial-gradient(circle at 88% 86%, rgba(0,0,0,0.88) 0%, transparent 50%);
+    mask-composite: add;
+  }
+
+  .bg-glow-top {
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(255, 59, 29, 0.25) 0%, rgba(255, 59, 29, 0) 68%);
+  }
+
+  .bg-glow-bot {
+    position: absolute;
+    bottom: -140px;
+    left: -120px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(0, 230, 118, 0.16) 0%, rgba(0, 230, 118, 0) 68%);
+  }
+
+  .hud-corners {
+    position: absolute;
+    inset: 22px;
+    z-index: 4;
+    pointer-events: none;
+    border: 1px solid rgba(38, 44, 58, 0.55);
+  }
+  .hud-corners::before, .hud-corners::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-color: var(--accent-tactical);
+    border-style: solid;
+  }
+  .hud-corners::before { top: -1px; left: -1px; border-width: 2.5px 0 0 2.5px; }
+  .hud-corners::after { bottom: -1px; right: -1px; border-width: 0 2.5px 2.5px 0; }
+
+  .bg-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 45;
+    pointer-events: none;
+    background: radial-gradient(ellipse 76% 74% at 50% 48%, transparent 55%, rgba(5, 6, 9, 0.68) 100%);
+  }
+
+  /* =========================================================
+     Z=60: TOP SAFE-ZONE DYNAMIC PT-BR CAPTIONS (6.0% - 16.5%)
+     ========================================================= */
+  #caption-zone {
+    position: absolute;
+    top: 76px;
+    left: 44px;
+    right: 44px;
+    height: 144px;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .cap-cluster {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .cap-line {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  .cap-word {
+    display: inline-block;
+    font-family: "Montserrat", sans-serif;
+    text-transform: uppercase;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    will-change: transform, opacity, filter;
+  }
+
+  .cap-sm {
+    font-size: 27px;
+    font-weight: 800;
+    color: #F5F7FA;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  }
+
+  .cap-lg {
+    font-size: 46px;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.9);
+  }
+
+  .cap-accent {
+    font-size: 46px;
+    font-weight: 900;
+    color: #FF3B1D;
+    text-shadow:
+      0 0 14px rgba(255, 59, 29, 0.85),
+      0 0 32px rgba(255, 59, 29, 0.45),
+      0 2px 8px rgba(0, 0, 0, 0.9);
+  }
+
+  .cap-green {
+    font-size: 46px;
+    font-weight: 900;
+    color: #00E676;
+    text-shadow:
+      0 0 14px rgba(0, 230, 118, 0.85),
+      0 0 30px rgba(0, 230, 118, 0.42),
+      0 2px 8px rgba(0, 0, 0, 0.9);
+  }
+
+  /* =========================================================
+     SHARED STAGE (STRICT SAFE AREA y=235..1045 -> >18% bottom free)
+     ========================================================= */
+  .scene {
+    position: absolute;
+    top: 235px;
+    left: 0;
+    right: 0;
+    height: 810px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 38px;
+    opacity: 0;
+    visibility: hidden;
+    transform-style: preserve-3d;
+  }
+
+  .glass-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(19, 22, 30, 0.78) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.5),
+      0 0 22px rgba(255, 59, 29, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--text-white);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .glass-pill .pill-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-tactical);
+    box-shadow: 0 0 10px var(--accent-tactical);
+  }
+
+  .hud-card {
+    width: 100%;
+    background:
+      radial-gradient(circle at 92% 8%, rgba(255, 59, 29, 0.16) 0%, transparent 45%),
+      linear-gradient(180deg, rgba(22, 26, 36, 0.95) 0%, rgba(13, 15, 22, 0.97) 100%);
+    border: 1.5px solid var(--border-tac);
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    padding: 20px 24px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  }
+
+  .hud-card-green {
+    background:
+      radial-gradient(circle at 92% 8%, rgba(0, 230, 118, 0.18) 0%, transparent 48%),
+      linear-gradient(180deg, rgba(18, 26, 28, 0.95) 0%, rgba(11, 15, 18, 0.97) 100%);
+    border-color: rgba(0, 230, 118, 0.45);
+  }
+
+  .mono-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .energy-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120px;
+    height: 120px;
+    margin: -60px 0 0 -60px;
+    border-radius: 50%;
+    border: 6px solid rgba(255, 59, 29, 0.9);
+    box-shadow: 0 0 44px rgba(255, 59, 29, 0.8), inset 0 0 36px rgba(255, 59, 29, 0.6);
+    z-index: 32;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  /* =========================================================
+     LAPTOP HERO STAGE & REFLECTION (USER'S UPLOADED NOTEBOOK)
+     ========================================================= */
+  .laptop-stage {
+    position: relative;
+    width: 560px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .laptop-wrap {
+    position: relative;
+    width: 540px;
+    height: 448px;
+  }
+  .laptop-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    position: relative;
+    z-index: 2;
+  }
+  .laptop-heat-aura {
+    position: absolute;
+    inset: 25px 40px 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 42, 75, 0.42) 0%, rgba(255, 59, 29, 0.14) 55%, transparent 72%);
+    z-index: 1;
+    filter: blur(22px);
+  }
+  .laptop-cool-aura {
+    position: absolute;
+    inset: 20px 35px 75px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 230, 118, 0.42) 0%, rgba(0, 230, 118, 0.12) 55%, transparent 74%);
+    z-index: 1;
+    filter: blur(22px);
+  }
+  /* Live HUD overlay positioned directly over the laptop's screen area */
+  .laptop-screen-hud {
+    position: absolute;
+    top: 37px;
+    left: 88px;
+    width: 364px;
+    height: 222px;
+    z-index: 5;
+    background: rgba(10, 12, 18, 0.82);
+    border: 1.5px solid rgba(255, 42, 75, 0.72);
+    backdrop-filter: blur(4px);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .laptop-reflection {
+    width: 490px;
+    height: 110px;
+    margin-top: -14px;
+    overflow: hidden;
+    opacity: 0.28;
+    filter: blur(2.5px);
+    transform: scaleY(-1);
+    mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 78%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 78%);
+    pointer-events: none;
+  }
+  .laptop-reflection img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-top: -290px;
+  }
+  .float-chip {
+    position: absolute;
+    padding: 10px 16px;
+    background: rgba(16, 19, 27, 0.96);
+    border: 1.5px solid #FF4D6A;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), 0 0 18px rgba(255, 42, 75, 0.45);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    font-weight: 800;
+    color: #FF8598;
+    letter-spacing: 0.06em;
+    z-index: 24;
+    white-space: nowrap;
+  }
+
+  /* =========================================================
+     ACT 2: RACK-FOCUS + 3 NOTEBOOK BOTTLENECKS
+     ========================================================= */
+  .bottleneck-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    z-index: 15;
+  }
+  .bn-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    background: rgba(18, 21, 30, 0.94);
+    border: 1.5px solid var(--border-tac);
+    border-left: 5px solid #FF2A4B;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+  }
+  .bn-title {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1;
+    margin-top: 4px;
+  }
+  .bn-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    font-weight: 800;
+    color: #FF8598;
+    background: rgba(255, 42, 75, 0.22);
+    border: 1px solid rgba(255, 42, 75, 0.65);
+    padding: 6px 12px;
+    white-space: nowrap;
+  }
+
+  /* =========================================================
+     ACT 3: 60 -> 120 FPS + USER'S OFFICIAL VALORANT & CS2 ICONS
+     ========================================================= */
+  .boost-banner {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, rgba(255, 59, 29, 0.18) 0%, rgba(19, 22, 30, 0.95) 60%);
+    border: 1.5px solid rgba(255, 59, 29, 0.65);
+    margin-bottom: 14px;
+  }
+  .game-pop-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .official-game-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    background: rgba(17, 21, 30, 0.96);
+    border: 2px solid var(--border-tac);
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+  }
+  .official-game-card img {
+    width: 68px;
+    height: 68px;
+    border-radius: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  /* =========================================================
+     ACT 4: INPUT LAG + TEMPERATURE & LONGEVITY
+     ========================================================= */
+  .bar-track {
+    width: 100%;
+    height: 16px;
+    background: #090B10;
+    border: 1px solid var(--border-tac);
+    margin: 12px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .bar-fill-red {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 100%;
+    background: linear-gradient(90deg, #FF2A4B, #FF6B81);
+  }
+  .bar-fill-green {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 100%;
+    background: linear-gradient(90deg, #00B85C, #00E676);
+    box-shadow: 0 0 16px rgba(0, 230, 118, 0.6);
+  }
+  .life-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .life-chip {
+    background: rgba(10, 13, 18, 0.94);
+    border: 1.5px solid var(--border-tac);
+    padding: 12px 8px;
+    text-align: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-muted);
+  }
+
+  /* =========================================================
+     ACT 5: CTA FINAL
+     ========================================================= */
+  .cta-stack {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .emblem-orbit {
+    position: relative;
+    width: 164px;
+    height: 164px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .orbit-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px dashed rgba(255, 59, 29, 0.85);
+  }
+  .emblem-img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 3px solid var(--accent-tactical);
+    object-fit: cover;
+    box-shadow: 0 0 42px rgba(255, 59, 29, 0.5);
+  }
+  .cta-statement {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 62px;
+    font-weight: 900;
+    line-height: 0.98;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+  .cta-btn-hero {
+    width: 100%;
+    max-width: 560px;
+    padding: 22px 24px;
+    background: linear-gradient(135deg, #FF3B1D 0%, #D62409 100%);
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    box-shadow: 0 0 48px rgba(255, 59, 29, 0.58), 0 18px 40px rgba(0, 0, 0, 0.7);
+    margin-bottom: 18px;
+  }
+  .cta-btn-kicker {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.94);
+  }
+  .cta-btn-word {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 74px;
+    font-weight: 900;
+    line-height: 0.98;
+    color: #FFFFFF;
+    letter-spacing: 0.04em;
+    margin-top: 4px;
+  }
+  .cta-sub-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 22px;
+    background: rgba(19, 22, 30, 0.94);
+    border: 1.5px solid rgba(0, 230, 118, 0.68);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--gain-green);
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+  }
+  .cta-handle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 22px;
+    border-radius: 999px;
+    background: rgba(19, 22, 30, 0.9);
+    border: 1.5px solid rgba(255, 59, 29, 0.65);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-white);
+  }
+  .cta-handle-pill img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent-tactical);
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-width="720" data-height="1280" data-fps="30" data-duration="37.5" data-motion-blur="on">
+  <audio src="./audio/master_audio.mp3" data-start="0" data-duration="37.5"></audio>
+
+  <!-- Z=1..4: Anti-Dead-Black Background -->
+  <div class="bg-iso-grid"></div>
+  <div id="glow-top" class="bg-glow-top"></div>
+  <div id="glow-bot" class="bg-glow-bot"></div>
+  <div class="hud-corners"></div>
+
+  <!-- Energy Transition Rings -->
+  <div id="ring-orange" class="energy-ring"></div>
+  <div id="ring-green" class="energy-ring" style="border-color:rgba(0,230,118,0.9); box-shadow:0 0 44px rgba(0,230,118,0.85), inset 0 0 36px rgba(0,230,118,0.6);"></div>
+
+  <!-- Z=60: TOP SAFE-ZONE DYNAMIC PT-BR CAPTIONS -->
+  <div id="caption-zone"></div>
+
+  <!-- =========================================================
+       ACT 1: HOOK — NOTEBOOK TRAVADO 60 FPS + QUENTE + DELAY
+       ========================================================= -->
+  <div id="scene-1" class="scene">
+    <div class="glass-pill"><span class="pill-dot" style="background:#FF2A4B; box-shadow:0 0 10px #FF2A4B;"></span> DIAGNÓSTICO DE NOTEBOOK</div>
+
+    <div class="laptop-stage">
+      <div class="laptop-wrap">
+        <div id="s1-heat" class="laptop-heat-aura"></div>
+        <img class="laptop-img" src="./assets/notebook_cutout.png" alt="Notebook" style="filter: drop-shadow(0 20px 36px rgba(255,42,75,0.28));" />
+
+        <!-- Live Red Alert HUD directly on the laptop display -->
+        <div class="laptop-screen-hud">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="mono-label" style="color:#FF8598; font-size:11px;">STATUS // LIMITADO</span>
+            <span id="s1-warn" style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:800; color:#FF8598; background:rgba(255,42,75,0.26); border:1px solid #FF4D6A; padding:2px 7px;">⚠ THROTTLING</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin:4px 0;">
+            <div>
+              <div class="mono-label" style="font-size:10px;">FPS TRAVADO</div>
+              <div style="font-family:'Barlow Condensed',sans-serif; font-size:66px; font-weight:900; color:#FF2A4B; line-height:0.9;">60 <span style="font-size:26px; color:#FF8598;">FPS</span></div>
+            </div>
+            <div style="text-align:right;">
+              <div class="mono-label" style="font-size:10px;">TEMP CPU</div>
+              <div id="s1-temp" style="font-family:'JetBrains Mono',monospace; font-size:34px; font-weight:800; color:#FF6B2B;">78°C</div>
+            </div>
+          </div>
+          <svg width="330" height="44" viewBox="0 0 330 44" fill="none" style="width:100%;">
+            <polyline id="s1-wave" points="4,26 32,20 56,38 82,8 112,30 144,18 174,40 204,6 236,30 268,14 298,38 326,16"
+              stroke="#FF2A4B" stroke-width="3.5" fill="none" />
+          </svg>
+        </div>
+
+        <!-- 3D Pop-Out Warning Chips -->
+        <div id="s1-c1" class="float-chip" style="top:-12px; right:-24px; transform:rotate(5deg);">⚠ TRAVADO EM 60 FPS</div>
+        <div id="s1-c2" class="float-chip" style="top:170px; left:-32px; transform:rotate(-5deg);">🔥 91°C SUPERAQUECENDO</div>
+        <div id="s1-c3" class="float-chip" style="bottom:68px; right:-22px; transform:rotate(4deg);">⚡ INPUT LAG +16.6ms</div>
+      </div>
+      <div class="laptop-reflection"><img src="./assets/notebook_cutout.png" alt="" /></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 2: RACK-FOCUS — OS 3 VILÕES DO NOTEBOOK (5.25s - 11.80s)
+       ========================================================= -->
+  <div id="scene-2" class="scene">
+    <img id="s2-bg-lap" src="./assets/notebook_cutout.png" alt="" style="position:absolute; width:460px; opacity:0.26; filter:blur(5px) brightness(0.55); top:40px; pointer-events:none; z-index:2;" />
+
+    <div class="glass-pill" style="z-index:15;"><span class="pill-dot" style="background:#FF2A4B;"></span> POR QUE ELE PERDE 50% DA FORÇA</div>
+
+    <div class="bottleneck-list">
+      <div id="s2-b1" class="bn-card">
+        <div>
+          <div class="mono-label" style="color:#FF8598;">GARGALO 01</div>
+          <div class="bn-title">WINDOWS PESADO</div>
+          <div style="font-size:16px; color:#B9C2D6; margin-top:4px;">Processos em 2º plano drenando CPU e RAM.</div>
+        </div>
+        <span class="bn-tag">BLOAT ATIVO</span>
+      </div>
+
+      <div id="s2-b2" class="bn-card" style="border-left-color:#FF8A00;">
+        <div>
+          <div class="mono-label" style="color:#FFB04D;">GARGALO 02</div>
+          <div class="bn-title">ENERGIA LIMITADA</div>
+          <div style="font-size:16px; color:#B9C2D6; margin-top:4px;">Plano de bateria e C-States cortando o clock.</div>
+        </div>
+        <span class="bn-tag" style="color:#FFB04D; border-color:#FF8A00;">CLOCK CAPADO</span>
+      </div>
+
+      <div id="s2-b3" class="bn-card" style="border-left-color:#FF2A4B;">
+        <div>
+          <div class="mono-label" style="color:#FF8598;">GARGALO 03</div>
+          <div class="bn-title">AQUECIMENTO CRÍTICO</div>
+          <div style="font-size:16px; color:#B9C2D6; margin-top:4px;">Thermal throttling derrubando FPS na trocação.</div>
+        </div>
+        <span class="bn-tag">91°C ALERTA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 3: VORTEX TUNE — 60 -> 120 FPS + VALORANT & CS2 OFICIAIS
+       ========================================================= -->
+  <div id="scene-3" class="scene" style="justify-content:flex-start; padding-top:8px;">
+    <div id="s3-brand-bar" class="boost-banner">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <img src="./assets/logo_vortex_tune.jpg" alt="VT" style="width:48px; height:48px; border-radius:50%; border:2px solid #FF3B1D;" />
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:32px; font-weight:900; line-height:1;">VORTEX <span style="color:#FF3B1D;">TUNE</span></div>
+          <div class="mono-label" style="font-size:11px; color:#D2D9EA;">ENGENHARIA // CIÊNCIA DA COMPUTAÇÃO</div>
+        </div>
+      </div>
+      <span style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:900; background:#D9FF00; color:#0A0B0E; padding:5px 10px;">+100% FPS</span>
+    </div>
+
+    <!-- User's Cutout Laptop Transformed with Green Telemetry HUD (60 -> 120 FPS) -->
+    <div id="s3-laptop-box" class="laptop-wrap" style="width:490px; height:406px;">
+      <div class="laptop-cool-aura"></div>
+      <img class="laptop-img" src="./assets/notebook_cutout.png" alt="Notebook Otimizado" style="filter: drop-shadow(0 18px 34px rgba(0,230,118,0.28));" />
+
+      <div class="laptop-screen-hud" style="top:33px; left:80px; width:330px; height:201px; border-color:rgba(0,230,118,0.8); background:rgba(8,14,16,0.88);">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="mono-label" style="color:#00E676; font-size:11px;">VORTEX TUNE // ATIVO</span>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:800; color:#0A0B0E; background:#00E676; padding:2px 7px;">2× FLUIDEZ</span>
+        </div>
+
+        <div style="display:flex; align-items:baseline; justify-content:center; gap:12px; margin:2px 0;">
+          <span style="font-family:'JetBrains Mono',monospace; font-size:24px; font-weight:800; color:#FF526E; text-decoration:line-through;">60</span>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:22px; color:#9AA3B8;">→</span>
+          <span id="s3-fps" style="font-family:'Barlow Condensed',sans-serif; font-size:74px; font-weight:900; color:#00E676; line-height:0.9; font-variant-numeric:tabular-nums; text-shadow:0 0 22px rgba(0,230,118,0.65);">60</span>
+          <span style="font-family:'Barlow Condensed',sans-serif; font-size:28px; font-weight:900; color:#00E676;">FPS</span>
+        </div>
+
+        <svg width="298" height="44" viewBox="0 0 298 44" fill="none" style="width:100%;">
+          <path id="s3-curve" d="M4,38 L64,34 L126,24 L196,12 L294,6" stroke="#00E676" stroke-width="4.5" fill="none" stroke-linecap="round" style="filter:drop-shadow(0 0 8px #00E676);"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- User's 2 Uploaded Official Game Icons (Valorant & CS2) -->
+    <div class="game-pop-row">
+      <div id="s3-val" class="official-game-card">
+        <img src="./assets/valorant_official.png" alt="Valorant" />
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:32px; font-weight:900; line-height:1;">VALORANT</div>
+          <div class="mono-label" style="color:#00E676; font-size:13px; margin-top:4px;">60 → 120+ FPS ✓</div>
+        </div>
+      </div>
+
+      <div id="s3-cs2" class="official-game-card">
+        <img src="./assets/cs2_official.png" alt="CS2" />
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:32px; font-weight:900; line-height:1;">CS2</div>
+          <div class="mono-label" style="color:#00E676; font-size:13px; margin-top:4px;">LISO SEM QUEDAS ✓</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 4: INPUT LAG REDUZIDO + TEMPERATURA + VIDA ÚTIL
+       ========================================================= -->
+  <div id="scene-4" class="scene">
+    <div class="glass-pill"><span class="pill-dot" style="background:#00E676; box-shadow:0 0 10px #00E676;"></span> #02 // MENOS DELAY + VIDA ÚTIL</div>
+
+    <div style="width:100%; display:flex; flex-direction:column; gap:18px;">
+      <!-- Panel 1: Input Lag Drop -->
+      <div id="s4-lag-card" class="hud-card" style="border-color:rgba(255,59,29,0.6);">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="mono-label" style="color:#FF3B1D;">RESPOSTA DA MIRA // INPUT LAG</div>
+            <div style="font-family:'Barlow Condensed',sans-serif; font-size:40px; font-weight:900; line-height:1;">ATRASO DE COMANDO CORTADO</div>
+          </div>
+          <div id="s4-ms" style="font-family:'JetBrains Mono',monospace; font-size:32px; font-weight:900; color:#00E676; font-variant-numeric:tabular-nums;">16.6ms</div>
+        </div>
+
+        <div class="bar-track">
+          <div class="bar-fill-red" style="opacity:0.25;"></div>
+          <div id="s4-lag-bar" class="bar-fill-green"></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:800;">
+          <span style="color:#FF8598;">ANTES: 16.6ms (PESADO)</span>
+          <span style="color:#00E676;">DEPOIS: 6.8ms (-59% DELAY)</span>
+        </div>
+      </div>
+
+      <!-- Panel 2: Temperature & Hardware Lifespan -->
+      <div id="s4-life-card" class="hud-card hud-card-green">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="mono-label" style="color:#00E676;">PROTEÇÃO TÉRMICA // LONGEVIDADE</div>
+            <div style="font-family:'Barlow Condensed',sans-serif; font-size:40px; font-weight:900; line-height:1;">MAIS VIDA ÚTIL PRO NOTEBOOK</div>
+          </div>
+          <div id="s4-temp" style="font-family:'JetBrains Mono',monospace; font-size:34px; font-weight:900; color:#00E676; font-variant-numeric:tabular-nums;">91°C</div>
+        </div>
+
+        <div class="life-grid">
+          <div id="s4-p1" class="life-chip">
+            <div style="font-size:22px; margin-bottom:4px;">🛡</div>
+            <div>PLACA</div>
+            <div id="s4-p1-st" style="font-size:11px; margin-top:3px;">EM RISCO</div>
+          </div>
+          <div id="s4-p2" class="life-chip">
+            <div style="font-size:22px; margin-bottom:4px;">🔋</div>
+            <div>BATERIA</div>
+            <div id="s4-p2-st" style="font-size:11px; margin-top:3px;">DESGASTE</div>
+          </div>
+          <div id="s4-p3" class="life-chip">
+            <div style="font-size:22px; margin-bottom:4px;">⚙</div>
+            <div>PROCESSADOR</div>
+            <div id="s4-p3-st" style="font-size:11px; margin-top:3px;">THROTTLING</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 5: CTA FINAL — COMENTE "NOTEBOOK" (29.45s - 37.50s)
+       ========================================================= -->
+  <div id="scene-5" class="scene">
+    <div class="cta-stack">
+      <div id="cta-logo" class="emblem-orbit">
+        <div id="cta-orbit" class="orbit-ring"></div>
+        <img class="emblem-img" src="./assets/logo_vortex_tune.jpg" alt="VORTEX TUNE" />
+      </div>
+
+      <div id="cta-l1" class="cta-statement" style="margin-bottom:4px;">DOBRE O FPS DO</div>
+      <div id="cta-l2" class="cta-statement" style="color:#FF3B1D; margin-bottom:24px;">SEU NOTEBOOK.</div>
+
+      <div id="cta-btn" class="cta-btn-hero">
+        <div class="cta-btn-kicker">COMENTE AQUI EMBAIXO:</div>
+        <div class="cta-btn-word">"NOTEBOOK"</div>
+      </div>
+
+      <div id="cta-sub" class="cta-sub-pill">⚡ DIAGNÓSTICO GRATUITO NO DIRECT</div>
+
+      <div id="cta-handle" class="cta-handle-pill">
+        <img src="./assets/logo_vortex_tune.jpg" alt="VT" />
+        <span>@VORTEXTUNE.GG</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-vignette"></div>
+</div>
+
+<script>
+(() => {
+  const tl = gsap.timeline({ paused: true });
+
+  // =========================================================
+  // 1. ZERO-OVERLAP DYNAMIC PT-BR CAPTIONS (ThalitaMultilingualNeural)
+  // =========================================================
+  const captionClusters = [
+    { start: 0.02, end: 1.24, lines: [
+      [{ t: "VOCÊ JOGA EM", c: "cap-sm", at: 0.04 }],
+      [{ t: "NOTEBOOK", c: "cap-accent", at: 0.62 }]
+    ]},
+    { start: 1.26, end: 3.04, lines: [
+      [{ t: "TRAVADO NOS", c: "cap-sm", at: 1.26 }],
+      [{ t: "60 FPS,", c: "cap-accent", at: 1.79 }]
+    ]},
+    { start: 3.10, end: 5.18, lines: [
+      [{ t: "ESQUENTANDO", c: "cap-lg", at: 3.13 }, { t: "DEMAIS", c: "cap-sm", at: 3.61 }],
+      [{ t: "E COM", c: "cap-sm", at: 3.99 }, { t: "ATRASO?", c: "cap-accent", at: 4.21 }]
+    ]},
+    { start: 5.26, end: 8.10, lines: [
+      [{ t: "NOTEBOOKS PERDEM", c: "cap-sm", at: 5.38 }],
+      [{ t: "METADE", c: "cap-accent", at: 6.86 }, { t: "DA FORÇA", c: "cap-lg", at: 7.43 }]
+    ]},
+    { start: 8.15, end: 9.60, lines: [
+      [{ t: "POR CAUSA DO", c: "cap-sm", at: 8.18 }],
+      [{ t: "WINDOWS PESADO", c: "cap-accent", at: 8.57 }]
+    ]},
+    { start: 9.64, end: 11.78, lines: [
+      [{ t: "ENERGIA LIMITADA", c: "cap-lg", at: 9.67, fs: 40 }],
+      [{ t: "E", c: "cap-sm", at: 10.84 }, { t: "AQUECIMENTO", c: "cap-accent", at: 10.94, fs: 42 }]
+    ]},
+    { start: 11.90, end: 13.06, lines: [
+      [{ t: "NA", c: "cap-sm", at: 11.95 }, { t: "VORTEX TUNE", c: "cap-accent", at: 12.12 }]
+    ]},
+    { start: 13.10, end: 15.04, lines: [
+      [{ t: "ENGENHARIA DE", c: "cap-sm", at: 13.22 }],
+      [{ t: "CIÊNCIA DA COMPUTAÇÃO", c: "cap-accent", at: 13.79, fs: 35 }]
+    ]},
+    { start: 15.08, end: 16.95, lines: [
+      [{ t: "A GENTE", c: "cap-sm", at: 15.15 }, { t: "DESTRAVA", c: "cap-green", at: 15.39 }],
+      [{ t: "SEU NOTEBOOK", c: "cap-lg", at: 15.76 }]
+    ]},
+    { start: 16.98, end: 18.96, lines: [
+      [{ t: "DE", c: "cap-sm", at: 16.99 }, { t: "60", c: "cap-accent", at: 17.11 }, { t: "PRA", c: "cap-sm", at: 17.66 }, { t: "120 FPS", c: "cap-green", at: 17.82 }]
+    ]},
+    { start: 19.00, end: 20.92, lines: [
+      [{ t: "NO", c: "cap-sm", at: 19.00 }, { t: "VALORANT", c: "cap-accent", at: 19.08 }],
+      [{ t: "E NO", c: "cap-sm", at: 19.62 }, { t: "CS2", c: "cap-green", at: 19.81 }]
+    ]},
+    { start: 21.00, end: 22.48, lines: [
+      [{ t: "ALÉM DE DOBRAR", c: "cap-sm", at: 21.06 }],
+      [{ t: "A FLUIDEZ", c: "cap-green", at: 21.82 }]
+    ]},
+    { start: 22.54, end: 24.50, lines: [
+      [{ t: "REDUZIMOS O", c: "cap-sm", at: 22.60 }],
+      [{ t: "INPUT LAG", c: "cap-accent", at: 23.17 }, { t: "DA MIRA", c: "cap-lg", at: 23.86 }]
+    ]},
+    { start: 24.54, end: 25.88, lines: [
+      [{ t: "E BAIXAMOS A", c: "cap-sm", at: 24.59 }],
+      [{ t: "TEMPERATURA", c: "cap-green", at: 25.13 }]
+    ]},
+    { start: 25.92, end: 29.38, lines: [
+      [{ t: "MAIS", c: "cap-sm", at: 25.95 }, { t: "VIDA ÚTIL", c: "cap-green", at: 26.51 }],
+      [{ t: "PLACA • BATERIA • CPU", c: "cap-sm", at: 27.20 }]
+    ]},
+    { start: 29.48, end: 31.62, lines: [
+      [{ t: "QUER VER QUANTO", c: "cap-sm", at: 29.53 }],
+      [{ t: "ELE AGUENTA?", c: "cap-lg", at: 30.52 }]
+    ]},
+    { start: 31.68, end: 33.68, lines: [
+      [{ t: "COMENTA", c: "cap-sm", at: 31.74 }, { t: "\"NOTEBOOK\"", c: "cap-accent", at: 32.15, fs: 42 }],
+      [{ t: "AQUI EMBAIXO", c: "cap-sm", at: 32.78 }]
+    ]},
+    { start: 33.72, end: 37.30, lines: [
+      [{ t: "DIAGNÓSTICO", c: "cap-green", at: 33.77 }],
+      [{ t: "GRATUITO NO DIRECT", c: "cap-lg", at: 34.41 }]
+    ]},
+  ];
+
+  const capZone = document.getElementById("caption-zone");
+  captionClusters.forEach((cluster, idx) => {
+    const el = document.createElement("div");
+    el.className = "cap-cluster";
+    const wordEls = [];
+    cluster.lines.forEach((line) => {
+      const lEl = document.createElement("div");
+      lEl.className = "cap-line";
+      line.forEach((w) => {
+        const wEl = document.createElement("span");
+        wEl.className = `cap-word ${w.c}`;
+        wEl.textContent = w.t;
+        if (w.fs) wEl.style.fontSize = w.fs + "px";
+        wEl.style.opacity = "0";
+        lEl.appendChild(wEl);
+        wordEls.push({ el: wEl, at: w.at });
+      });
+      el.appendChild(lEl);
+    });
+    capZone.appendChild(el);
+
+    const nextCluster = captionClusters[idx + 1];
+    const exitDur = 0.08;
+    const safeExitAt = nextCluster
+      ? Math.min(cluster.end, nextCluster.start - exitDur - 0.04)
+      : cluster.end;
+
+    tl.set(el, { autoAlpha: 1 }, cluster.start);
+    wordEls.forEach(({ el: wEl, at }) => {
+      tl.fromTo(
+        wEl,
+        { opacity: 0, filter: "blur(8px)", scale: 0.92, y: 7 },
+        { opacity: 1, filter: "blur(0px)", scale: 1, y: 0, duration: 0.11, ease: "power3.out" },
+        at
+      );
+    });
+    tl.to(el, { autoAlpha: 0, filter: "blur(6px)", y: -6, duration: exitDur, ease: "power2.in" }, safeExitAt);
+  });
+
+  // Ambient continuous background breathing
+  tl.to("#glow-top", { scale: 1.18, x: -24, y: 24, duration: 4.2, repeat: 8, yoyo: true, ease: "sine.inOut" }, 0);
+  tl.to("#glow-bot", { scale: 1.15, x: 24, y: -20, duration: 4.8, repeat: 7, yoyo: true, ease: "sine.inOut" }, 0);
+
+  // =========================================================
+  // ACT 1: HOOK — NOTEBOOK 60 FPS + HEAT (0.00s - 5.20s)
+  // =========================================================
+  const s1Wave = document.getElementById("s1-wave");
+  const wLen = s1Wave.getTotalLength();
+  tl.set(s1Wave, { strokeDasharray: wLen, strokeDashoffset: wLen }, 0);
+
+  tl.fromTo("#scene-1",
+    { autoAlpha: 0, scale: 0.92, rotateY: -10, filter: "blur(10px)" },
+    { autoAlpha: 1, scale: 1, rotateY: 0, filter: "blur(0px)", duration: 0.42, ease: "power4.out" },
+    0.02
+  );
+  tl.to(s1Wave, { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut" }, 0.35);
+
+  const tRise = { t: 78 };
+  tl.to(tRise, {
+    t: 91, duration: 2.2, ease: "power2.out",
+    onUpdate: () => { document.getElementById("s1-temp").textContent = Math.round(tRise.t) + "°C"; }
+  }, 1.80);
+  tl.to("#s1-heat", { scale: 1.14, opacity: 1, duration: 0.55, repeat: 7, yoyo: true, ease: "sine.inOut" }, 0.60);
+  tl.to("#s1-warn", { opacity: 0.45, duration: 0.30, repeat: 12, yoyo: true, ease: "sine.inOut" }, 0.60);
+
+  tl.fromTo("#s1-c1",
+    { opacity: 0, z: -40, scale: 0.8, filter: "blur(10px)" },
+    { opacity: 1, z: 50, scale: 1, filter: "blur(0px)", duration: 0.30, ease: "back.out(1.6)" },
+    1.75
+  );
+  tl.fromTo("#s1-c2",
+    { opacity: 0, z: -40, scale: 0.8, filter: "blur(10px)" },
+    { opacity: 1, z: 50, scale: 1, filter: "blur(0px)", duration: 0.30, ease: "back.out(1.6)" },
+    3.12
+  );
+  tl.fromTo("#s1-c3",
+    { opacity: 0, z: -40, scale: 0.8, filter: "blur(10px)" },
+    { opacity: 1, z: 50, scale: 1, filter: "blur(0px)", duration: 0.30, ease: "back.out(1.6)" },
+    4.18
+  );
+
+  tl.to("#scene-1", { filter: "blur(12px) brightness(0.35)", scale: 0.90, autoAlpha: 0, duration: 0.24, ease: "power3.in" }, 5.02);
+
+  // =========================================================
+  // ACT 2: RACK-FOCUS BOTTLENECKS (5.25s - 11.80s)
+  // =========================================================
+  tl.fromTo("#scene-2",
+    { autoAlpha: 0, filter: "blur(10px)" },
+    { autoAlpha: 1, filter: "blur(0px)", duration: 0.30, ease: "power3.out" },
+    5.26
+  );
+  tl.fromTo("#s2-b1",
+    { opacity: 0, x: -45, filter: "blur(12px)" },
+    { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out" },
+    6.45
+  );
+  tl.fromTo("#s2-b2",
+    { opacity: 0, x: -45, filter: "blur(12px)" },
+    { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out" },
+    9.55
+  );
+  tl.fromTo("#s2-b3",
+    { opacity: 0, x: -45, filter: "blur(12px)" },
+    { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out" },
+    10.75
+  );
+  tl.to("#scene-2", { autoAlpha: 0, scale: 0.92, filter: "blur(12px)", duration: 0.20, ease: "power3.in" }, 11.65);
+
+  // =========================================================
+  // ACT 3: VORTEX TUNE 60 -> 120 FPS + VALORANT & CS2 OFICIAIS
+  // =========================================================
+  const s3Curve = document.getElementById("s3-curve");
+  const cLen = s3Curve.getTotalLength();
+  tl.set(s3Curve, { strokeDasharray: cLen, strokeDashoffset: cLen }, 11.85);
+
+  tl.fromTo("#ring-orange",
+    { scale: 0.2, opacity: 0.95 },
+    { scale: 7.5, opacity: 0, duration: 0.58, ease: "power3.out", immediateRender: false },
+    11.85
+  );
+  tl.set("#scene-3", { autoAlpha: 1 }, 11.90);
+  tl.fromTo("#s3-brand-bar",
+    { opacity: 0, y: -18, filter: "blur(10px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power3.out" },
+    11.95
+  );
+  tl.fromTo("#s3-laptop-box",
+    { opacity: 0, scale: 0.86, rotateY: 14, filter: "blur(12px)" },
+    { opacity: 1, scale: 1, rotateY: 0, filter: "blur(0px)", duration: 0.44, ease: "back.out(1.4)" },
+    12.35
+  );
+
+  // 60 -> 120 FPS odometer + green curve draw synced to "sair de 60 pra 120 FPS"
+  const fpsBoost = { v: 60 };
+  tl.to(fpsBoost, {
+    v: 120, duration: 1.45, ease: "power3.out",
+    onUpdate: () => { document.getElementById("s3-fps").textContent = Math.round(fpsBoost.v); }
+  }, 17.05);
+  tl.to(s3Curve, { strokeDashoffset: 0, duration: 1.45, ease: "power2.out" }, 17.05);
+
+  // Official Valorant & CS2 cards pop on exact spoken words: Valorant (19.08s), CS2 (19.81s)
+  tl.fromTo("#s3-val",
+    { opacity: 0, y: 24, scale: 0.84, filter: "blur(10px)" },
+    { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", borderColor: "#FF4655", boxShadow: "0 0 24px rgba(255,70,85,0.45)", duration: 0.28, ease: "back.out(1.7)" },
+    18.95
+  );
+  tl.fromTo("#s3-cs2",
+    { opacity: 0, y: 24, scale: 0.84, filter: "blur(10px)" },
+    { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", borderColor: "#FF9F1C", boxShadow: "0 0 24px rgba(255,159,28,0.45)", duration: 0.28, ease: "back.out(1.7)" },
+    19.72
+  );
+
+  tl.to("#scene-3", { autoAlpha: 0, scale: 1.06, filter: "blur(12px)", duration: 0.22, ease: "power3.in" }, 20.76);
+
+  // =========================================================
+  // ACT 4: INPUT LAG + TEMPERATURE & LONGEVITY (21.00s - 29.38s)
+  // =========================================================
+  tl.fromTo("#ring-green",
+    { scale: 0.2, opacity: 0.95 },
+    { scale: 7.5, opacity: 0, duration: 0.58, ease: "power3.out", immediateRender: false },
+    20.98
+  );
+  tl.fromTo("#scene-4",
+    { autoAlpha: 0, filter: "blur(10px)" },
+    { autoAlpha: 1, filter: "blur(0px)", duration: 0.30, ease: "power3.out" },
+    21.04
+  );
+  tl.fromTo("#s4-lag-card",
+    { opacity: 0, y: 24, rotateY: 10, filter: "blur(10px)" },
+    { opacity: 1, y: 0, rotateY: 0, filter: "blur(0px)", duration: 0.36, ease: "back.out(1.4)" },
+    21.18
+  );
+
+  // Input lag drops 16.6ms -> 6.8ms
+  const lagObj = { ms: 16.6 };
+  tl.to("#s4-lag-bar", { width: "41%", duration: 1.35, ease: "power3.out" }, 22.65);
+  tl.to(lagObj, {
+    ms: 6.8, duration: 1.35, ease: "power3.out",
+    onUpdate: () => { document.getElementById("s4-ms").textContent = lagObj.ms.toFixed(1) + "ms"; }
+  }, 22.65);
+
+  // Temperature + Longevity card
+  tl.fromTo("#s4-life-card",
+    { opacity: 0, y: 30, rotateY: -10, filter: "blur(10px)" },
+    { opacity: 1, y: 0, rotateY: 0, filter: "blur(0px)", duration: 0.38, ease: "back.out(1.4)" },
+    24.55
+  );
+  const coolObj = { t: 91 };
+  tl.to(coolObj, {
+    t: 72, duration: 1.45, ease: "power3.out",
+    onUpdate: () => { document.getElementById("s4-temp").textContent = Math.round(coolObj.t) + "°C"; }
+  }, 24.85);
+
+  const protectChip = (id, at, okLabel) => {
+    const st = { v: 0 };
+    tl.to(st, {
+      v: 1, duration: 0.20, ease: "power2.out",
+      onUpdate: () => {
+        const el = document.getElementById(`${id}-st`);
+        el.textContent = st.v >= 0.5 ? okLabel : "ALERTA";
+      }
+    }, at);
+    tl.to(`#${id}`, {
+      borderColor: "rgba(0, 230, 118, 0.8)",
+      color: "#00E676",
+      backgroundColor: "rgba(0, 230, 118, 0.14)",
+      duration: 0.22,
+      ease: "power2.out"
+    }, at);
+    tl.fromTo(`#${id}`, { scale: 0.90 }, { scale: 1, duration: 0.24, ease: "back.out(1.7)" }, at);
+  };
+  protectChip("s4-p1", 27.15, "PROTEGIDA ✓");
+  protectChip("s4-p2", 27.80, "SAUDÁVEL ✓");
+  protectChip("s4-p3", 28.55, "FRIO ✓");
+
+  tl.to("#scene-4", { autoAlpha: 0, scale: 0.94, filter: "blur(12px)", duration: 0.22, ease: "power3.in" }, 29.22);
+
+  // =========================================================
+  // ACT 5: CTA FINAL — COMENTE "NOTEBOOK" (29.45s - 37.50s)
+  // =========================================================
+  tl.fromTo("#ring-orange",
+    { scale: 0.25, opacity: 0.9 },
+    { scale: 7.2, opacity: 0, duration: 0.56, ease: "power3.out", immediateRender: false },
+    29.42
+  );
+  tl.set("#scene-5", { autoAlpha: 1 }, 29.46);
+  tl.fromTo("#cta-logo",
+    { opacity: 0, scale: 0.72, filter: "blur(12px)" },
+    { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "back.out(1.5)" },
+    29.50
+  );
+  tl.to("#cta-orbit", { rotation: 360, duration: 8.0, ease: "none" }, 29.50);
+  tl.fromTo("#cta-l1",
+    { opacity: 0, y: 20, filter: "blur(10px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out" },
+    29.75
+  );
+  tl.fromTo("#cta-l2",
+    { opacity: 0, y: 20, filter: "blur(10px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.24, ease: "power3.out" },
+    29.95
+  );
+  tl.fromTo("#cta-btn",
+    { opacity: 0, scale: 0.82, filter: "blur(12px)" },
+    { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.30, ease: "back.out(1.6)" },
+    31.75
+  );
+  tl.to("#cta-btn", { scale: 1.035, duration: 0.65, repeat: 8, yoyo: true, ease: "sine.inOut" }, 32.20);
+  tl.fromTo("#cta-sub",
+    { opacity: 0, y: 16, filter: "blur(8px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.26, ease: "power3.out" },
+    33.70
+  );
+  tl.fromTo("#cta-handle",
+    { opacity: 0, y: 16, scale: 0.92 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "back.out(1.6)" },
+    34.30
+  );
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["root"] = tl;
+})();
+</script>
+</body>
+</html>

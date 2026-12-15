@@ -1,4 +1,7 @@
-# Blueprint de Negócio, Naming e Instagram — Otimização de PCs Gamer (Esports Tactical)
+# Blueprint de Negócio, Naming e Instagram — VORTEX TUNE (Esports Tactical)
+
+> **Marca Definida:** **VORTEX TUNE** (`@vortextune.gg`) | Kit Visual: [identidade-visual.html](file:///c:/Users/jv/Documents/MEU_EDITOR2/vortex-tune-brand/identidade-visual.html)
+
 
 Documento estratégico consolidado a partir da análise real do perfil [@tweaksbw](https://www.instagram.com/tweaksbw/) e das decisões definidas na entrevista `/grill-me`.
 
@@ -8,7 +11,7 @@ Documento estratégico consolidado a partir da análise real do perfil [@tweaksb
 
 | Pilar | Padrão Validado no `@tweaksbw` | Como Você Vai Aplicar & Superar |
 |---|---|---|
-| **Posicionamento** | Promete 3 dores claras (*estabilidade de FPS, redução de delay/input lag e vida útil do PC*) + ataque direto a "packs mágicos". | Manter o foco em **1% Low, frame-time liso e input lag (ms)** em **CS2, Valorant e Fortnite**, mas diferenciar: *"Scripts genéricos da internet quebram seu Windows; nós operamos com engenharia proprietária (via nosso Software Guiado ou ajuste manual 1 a 1 na BIOS)"*. |
+| **Posicionamento** | Promete 3 dores claras (*estabilidade de FPS, redução de delay/input lag e vida útil do PC*) + ataque direto a "packs mágicos". | Manter o foco em **1% Low, frame-time liso e input lag (ms)** em **CS2, Valorant e Fortnite**, com o diferencial imbatível de **autoridade acadêmica/técnica**: fundador **formado em Ciência da Computação** (Sistemas Operacionais, Arquitetura de Computadores e Redes). *"Enquanto perfis anônimos vendem scripts copiados do Discord, nós aplicamos engenharia real (via Software próprio ou ajuste 1 a 1 na BIOS)."* |
 | **Modelo de Receita** | Apenas serviço manual 1 a 1 (gargalo de tempo/escala). | **Escada de Valor em 3 níveis**: Software Licenciado (escala sem tomar seu tempo) + Remoto Express + Remoto Pro com BIOS/RAM. |
 | **Identidade Visual** | Azul elétrico + preto, capas de Reels bem "cruas" (adesivo branco padrão do Instagram filmando o monitor no escuro). | **Esports Tactical / Pro-Player** (Preto Carbono + Laranja/Vermelho Tático `#FF3B1D` + Verde Telemetria `#00E676`), fugindo 100% do azul saturado do nicho e elevando os criativos com motion HUD nível estúdio. |
 | **Destaques** | 10 destaques uniformes (80% prova social numerada `FEEDBACKS` / `SOLUCIONADOS` + `Como Funciona` + `APP ❌`). | Começar enxuto e tático com **5 destaques padronizados** (fundo `#0A0B0E` + aro/ícone `#FF3B1D` ou branco): `RESULTADOS`, `COMO FUNCIONA`, `SOFTWARE`, `DÚVIDAS`, `BETA`. |
@@ -99,17 +102,25 @@ Sistema visual desenhado para **destruir a mesmice azul** do mercado gamer e uni
 ## 5. Estrutura Pronta do Instagram
 
 ### Nome SEO (Campo "Nome" do perfil)
-`[NOME DA MARCA] | FPS Boost • Otimização PC`
+`VORTEX TUNE | FPS Boost • Otimização PC`
 
-### Bio Pronta (Versão Fase Beta — Honesta e Forte)
+### Bio Pronta (Versão Fase Beta — Com Diferencial Ciência da Computação)
 ```text
-⚡ Engenharia de Performance para FPS Competitivo
+🎓 Cientista da Computação | Engenharia de Performance FPS
 🎯 +1% Low, -Input Lag e Frame-Time liso (CS2 • Val • Fort)
 🛠️ Software Próprio + Otimização Manual 100% Remota
 👇 Diagnóstico GRATUITO do seu PC no WhatsApp
 [link]
 ```
 *(Assim que passar de 50–100 PCs otimizados, troque a 3ª linha para prova numérica real, ex: `✅ +150 PCs otimizados sem perder garantia`.)*
+
+### Diferencial de Autoridade — Fotos Reais (Ciência da Computação)
+- **Por que isso quebra o mercado:** 95% dos concorrentes são perfis anônimos rodando `.bat`/`.reg` prontos. Mostrar o rosto + formação em **Ciência da Computação** derruba instantaneamente o medo de vírus (crucial para vender o seu **Software `.exe`**!) e de "quebrar o Windows".
+- **Tratamento visual das fotos (para não destoar do feed Esports Tactical):** aplicar filtro **Preto & Branco de alto contraste** (ou leve dessaturação fria), escurecer bordas com vinheta `#0A0B0E` e colocar moldura HUD + tipografia `Barlow Condensed` / `JetBrains Mono` em `#FF3B1D` e `#00E676` por cima.
+- **Onde usar:**
+  1. **Post Fixado #2 (Autoridade & Bastidores):** Carrossel *"Por que um Cientista da Computação decidiu acabar com os 'packs de FPS'"* abrindo com foto sua na aula/laboratório.
+  2. **Destaque `COMO FUNCIONA` (ou `SOBRE`):** 2–3 stories apresentando você, sua formação e seu laboratório/código.
+  3. **Reels de Software / Objeção:** 2 segundos iniciais com foto/vídeo real seu codando ou na faculdade para provar que há engenharia real por trás do **Vortex Tune**.
 
 ### 5 Destaques Estratégicos (Capas `#0A0B0E` + Ícone Branco/Laranja Tático `#FF3B1D`)
 1. **`ANTES/DEPOIS`** — Prints reais de benchmark CS2/Valorant/Fortnite + gráficos de frame-time.
