@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=720, height=1280, initial-scale=1.0" />
+<title>VORTEX TUNE — Você pagou 144Hz e tá jogando em 60</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&family=JetBrains+Mono:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+  :root {
+    --carbon: #0A0B0E;
+    --card: #13161E;
+    --orange: #FF3B1D;
+    --crimson: #FF2A4B;
+    --green: #00E676;
+    --volt: #D9FF00;
+    --text: #F5F7FA;
+    --muted: #98A1B5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 720px;
+    height: 1280px;
+    overflow: hidden;
+    background: var(--carbon);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    position: relative;
+    width: 720px;
+    height: 1280px;
+    overflow: hidden;
+    background: var(--carbon);
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .disp {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 720px;
+    height: 1280px;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+  }
+
+  /* Backgrounds with real spatial depth (ZERO flat dead black) */
+  .bg-carbon {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 48%, rgba(255, 59, 29, 0.14) 0%, rgba(16, 20, 32, 0.7) 44%, #0A0B0E 86%);
+  }
+  .bg-grid-corners {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 38px 38px;
+    mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.12) 22%, rgba(0,0,0,0.92) 86%);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.12) 22%, rgba(0,0,0,0.92) 86%);
+  }
+  .bg-light-radial {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 48%, #F8F9FC 0%, #E5E9F0 58%, #C4CBD6 100%);
+  }
+  .bg-orange-tactical {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, #FF4D29 0%, #E02B10 56%, #8F1202 100%);
+  }
+
+  .vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, transparent 56%, rgba(4, 5, 9, 0.62) 100%);
+    z-index: 38;
+    pointer-events: none;
+  }
+
+  .hud-corners {
+    position: absolute;
+    inset: 22px;
+    z-index: 39;
+    pointer-events: none;
+    opacity: 0.72;
+  }
+  .hud-corners::before, .hud-corners::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-color: rgba(255, 59, 29, 0.72);
+    border-style: solid;
+  }
+  .hud-corners::before { top: 0; left: 0; border-width: 2.5px 0 0 2.5px; }
+  .hud-corners::after { top: 0; right: 0; border-width: 2.5px 2.5px 0 0; }
+
+  /* =========================================================
+     DYNAMIC PT-BR CAPTIONS (Top Third Safe Zone: 6.2% - 16%)
+     ========================================================= */
+  #caption-zone {
+    position: absolute;
+    top: 78px;
+    left: 26px;
+    right: 26px;
+    height: 158px;
+    z-index: 55;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cap-cluster {
+    position: absolute;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .cap-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+    line-height: 1.02;
+    flex-wrap: nowrap;
+  }
+  .cap-word {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  /* Dark / Orange background caption tokens */
+  .cap-sm { font-size: 32px; color: #FFFFFF; text-shadow: 0 3px 14px rgba(0,0,0,0.95); }
+  .cap-lg { font-size: 54px; color: #FFFFFF; text-shadow: 0 5px 18px rgba(0,0,0,0.98); }
+  .cap-red { font-size: 56px; color: #FF2A4B; text-shadow: 0 0 22px rgba(255,42,75,0.82), 0 4px 16px rgba(0,0,0,0.98); }
+  .cap-orange { font-size: 56px; color: #FF3B1D; text-shadow: 0 0 22px rgba(255,59,29,0.8), 0 4px 16px rgba(0,0,0,0.98); }
+  .cap-green { font-size: 56px; color: #00E676; text-shadow: 0 0 22px rgba(0,230,118,0.82), 0 4px 16px rgba(0,0,0,0.98); }
+  .cap-volt { font-size: 56px; color: #D9FF00; text-shadow: 0 0 22px rgba(217,255,0,0.78), 0 4px 16px rgba(0,0,0,0.98); }
+  /* Light Studio radial dark-ink caption tokens */
+  .cap-ink-sm { font-size: 32px; color: #242936; }
+  .cap-ink-lg { font-size: 54px; color: #0D1017; }
+  .cap-ink-red { font-size: 56px; color: #D91636; text-shadow: 0 2px 12px rgba(217,22,54,0.22); }
+  .cap-ink-green { font-size: 56px; color: #00994D; }
+
+  /* =========================================================
+     ACT 1 (0.00s - 3.95s): SANDWICH HOOK + 3D MONITOR
+     ========================================================= */
+  .hook-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 88px 24px 200px;
+    z-index: 10;
+  }
+  .sw-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 76px;
+    line-height: 0.92;
+    text-transform: uppercase;
+    text-align: center;
+    color: #FFFFFF;
+    text-shadow: 0 6px 26px rgba(0,0,0,0.95);
+  }
+  .monitor-stage {
+    position: relative;
+    width: 610px;
+    height: 610px;
+    margin: -18px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .monitor-stage img {
+    width: 610px;
+    height: 610px;
+    object-fit: cover;
+    display: block;
+    border-radius: 24px;
+    mask-image: radial-gradient(circle at 50% 50%, black 62%, transparent 98%);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, black 62%, transparent 98%);
+  }
+  /* Bezel sticker "144Hz" pinned cleanly on top-right corner of monitor frame */
+  .bezel-144-badge {
+    position: absolute;
+    top: 122px;
+    right: 52px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #00E676, #00B85C);
+    color: #0A0B0E;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    transform: rotate(5deg);
+    box-shadow: 0 8px 24px rgba(0, 230, 118, 0.55), 0 0 0 2px #FFFFFF;
+    z-index: 18;
+  }
+  /* Live Blinking 60 Hz Red HUD inside the monitor's obsidian screen */
+  .screen-hud {
+    position: absolute;
+    top: 152px;
+    left: 84px;
+    width: 442px;
+    height: 244px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 42, 75, 0.16) 0%, rgba(11, 13, 18, 0.25) 75%);
+    z-index: 15;
+  }
+  .screen-60-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 132px;
+    font-weight: 900;
+    line-height: 0.86;
+    color: #FF2A4B;
+    text-shadow: 0 0 36px rgba(255, 42, 75, 0.92), 0 0 12px rgba(255, 42, 75, 0.7);
+  }
+  .screen-warn-pill {
+    margin-top: 12px;
+    padding: 5px 14px;
+    border-radius: 4px;
+    background: rgba(255, 42, 75, 0.2);
+    border: 1.5px solid #FF2A4B;
+    color: #FF8A9B;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  /* =========================================================
+     CIRCLE IRIS WIPE LAYER (100% Opaque, z: 26)
+     ========================================================= */
+  #iris-wipe {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 48%, #F8F9FC 0%, #E5E9F0 58%, #C4CBD6 100%);
+    clip-path: circle(0% at 50% 50%);
+    z-index: 26;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  /* =========================================================
+     ACT 2 (4.22s - 11.45s): LIGHT RADIAL + STAMP + 60 vs 144 BALLS
+     ========================================================= */
+  .stamp-60 {
+    position: absolute;
+    top: 47%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-9deg);
+    padding: 14px 44px;
+    border: 7px solid #D91636;
+    background: rgba(255, 255, 255, 0.95);
+    color: #D91636;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 112px;
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    box-shadow: 0 24px 60px rgba(217, 22, 54, 0.3), inset 0 0 0 4px rgba(217, 22, 54, 0.16);
+    z-index: 22;
+    opacity: 0;
+    white-space: nowrap;
+  }
+
+  .balls-card {
+    position: absolute;
+    top: 295px;
+    left: 34px;
+    right: 34px;
+    background: #10131B;
+    border-radius: 22px;
+    border: 2px solid rgba(16, 19, 27, 0.25);
+    padding: 26px 26px 28px;
+    box-shadow: 0 28px 65px rgba(13, 18, 30, 0.34);
+    z-index: 16;
+    opacity: 0;
+  }
+  .lane-wrap {
+    background: #080A0F;
+    border-radius: 14px;
+    padding: 18px 20px 22px;
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+  }
+  .lane-track {
+    position: relative;
+    width: 100%;
+    height: 76px;
+    margin-top: 12px;
+    border-radius: 10px;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 46px);
+    overflow: hidden;
+  }
+  .ball {
+    position: absolute;
+    top: 15px;
+    left: 14px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+  }
+  .ball-red {
+    background: radial-gradient(circle at 35% 35%, #FF788E, #FF2A4B 68%, #9E0E24);
+    box-shadow: 0 0 22px rgba(255, 42, 75, 0.85);
+  }
+  .ball-ghost {
+    position: absolute;
+    top: 15px;
+    left: 14px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px dashed rgba(255, 42, 75, 0.65);
+    background: rgba(255, 42, 75, 0.16);
+  }
+  .ball-green {
+    background: radial-gradient(circle at 35% 35%, #A6FFD2, #00E676 68%, #008A45);
+    box-shadow: 0 0 26px rgba(0, 230, 118, 0.92);
+  }
+  .ball-trail-green {
+    position: absolute;
+    top: 23px;
+    left: 14px;
+    width: 110px;
+    height: 30px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(0,230,118,0) 0%, rgba(0,230,118,0.55) 100%);
+    filter: blur(4px);
+    transform: translateX(-82px);
+  }
+
+  /* =========================================================
+     ACT 3 (11.45s - 16.75s): TACTICAL ORANGE FUNNEL 200 FPS -> 60
+     ========================================================= */
+  .funnel-stage {
+    position: absolute;
+    top: 270px;
+    left: 34px;
+    right: 34px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 16;
+  }
+  .fps-top-box {
+    width: 100%;
+    padding: 18px 24px;
+    border-radius: 16px;
+    background: rgba(11, 13, 18, 0.94);
+    border: 2.5px solid #D9FF00;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .fps-bot-box {
+    width: 100%;
+    padding: 18px 24px;
+    border-radius: 16px;
+    background: rgba(11, 13, 18, 0.96);
+    border: 2.5px solid #FF2A4B;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .funnel-svg-box {
+    position: relative;
+    width: 560px;
+    height: 340px;
+    margin: 8px 0;
+  }
+
+  /* =========================================================
+     ACT 4 (16.75s - 23.15s): WINDOWS 11 TUTORIAL SCREENCAST
+     ========================================================= */
+  .ghost-bg-text {
+    position: absolute;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 165px;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.055);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .keys-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .keycap {
+    padding: 14px 26px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #252A36 0%, #151821 100%);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 7px 0 #07080B, 0 14px 28px rgba(0, 0, 0, 0.65);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+
+  .win11-window {
+    position: relative;
+    width: 632px;
+    border-radius: 16px;
+    background: #1C1F26;
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 32px 75px rgba(0, 0, 0, 0.92), 0 0 38px rgba(0, 140, 255, 0.15);
+    overflow: hidden;
+    transform-origin: 50% 65%;
+  }
+  .win11-titlebar {
+    height: 40px;
+    background: #16181F;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #D2D8E4;
+  }
+  .win11-body {
+    display: flex;
+    min-height: 448px;
+    position: relative;
+  }
+  .win11-sidebar {
+    width: 174px;
+    background: #171A21;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 16px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .win11-nav-item {
+    padding: 11px 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #A2ACBE;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border-left: 3px solid transparent;
+  }
+  .win11-nav-active {
+    background: rgba(96, 205, 255, 0.12);
+    color: #FFFFFF;
+    border-left-color: #60CDFF;
+  }
+  .win11-content {
+    flex: 1;
+    padding: 18px 20px;
+    position: relative;
+  }
+  .win11-breadcrumb {
+    font-size: 18px;
+    font-weight: 700;
+    color: #9AA5B8;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .win11-crumb-active { color: #FFFFFF; }
+
+  .win11-row {
+    background: #252933;
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .win11-row-focus {
+    border-color: #60CDFF;
+    background: #2A3242;
+  }
+  .win11-dropdown-btn {
+    padding: 8px 14px;
+    border-radius: 7px;
+    background: #171A21;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 146px;
+    justify-content: space-between;
+  }
+  .win11-dropdown-menu {
+    position: absolute;
+    right: 20px;
+    top: 236px;
+    width: 176px;
+    border-radius: 10px;
+    background: #1C2029;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.85);
+    padding: 6px;
+    z-index: 25;
+    opacity: 0;
+  }
+  .dd-opt {
+    padding: 10px 12px;
+    border-radius: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 800;
+    color: #CFD6E3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .dd-opt-144 {
+    background: rgba(0, 230, 118, 0.16);
+    border: 1.5px solid #00E676;
+    color: #00E676;
+  }
+
+  #win-cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    z-index: 35;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.9));
+    pointer-events: none;
+  }
+  #win-click-ripple {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 3px solid #00E676;
+    opacity: 0;
+    z-index: 34;
+    pointer-events: none;
+  }
+
+  /* =========================================================
+     ACT 5 (23.15s - 28.20s): CABLE SPECIALIST TIP (HDMI vs DP)
+     ========================================================= */
+  .cable-wrap {
+    position: absolute;
+    top: 268px;
+    left: 34px;
+    right: 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    z-index: 16;
+  }
+  .cable-card {
+    border-radius: 18px;
+    padding: 22px 24px;
+    background: rgba(16, 20, 29, 0.96);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* =========================================================
+     ACT 6 (28.20s - 30.30s): SALVA PRA FAZER DEPOIS
+     ========================================================= */
+  .save-wrap {
+    position: absolute;
+    top: 265px;
+    left: 34px;
+    right: 34px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 18;
+  }
+  .save-box {
+    width: 100%;
+    margin-top: 20px;
+    padding: 24px 26px;
+    border-radius: 18px;
+    background: rgba(16, 20, 29, 0.96);
+    border: 2px solid rgba(255, 59, 29, 0.78);
+    text-align: left;
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85), 0 0 32px rgba(255, 59, 29, 0.2);
+  }
+
+  /* =========================================================
+     ACT 7 (30.30s - 39.60s): RACK-FOCUS CTA
+     ========================================================= */
+  .cta-wrap {
+    position: absolute;
+    top: 226px;
+    left: 32px;
+    right: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 24;
+  }
+  .emblem-orbit {
+    position: relative;
+    width: 132px;
+    height: 132px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  .orbit-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2.5px dashed rgba(255, 59, 29, 0.85);
+    box-shadow: 0 0 28px rgba(255, 59, 29, 0.45);
+  }
+  .emblem-img {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2.5px solid #FF3B1D;
+    box-shadow: 0 0 28px rgba(255, 59, 29, 0.65);
+  }
+  .cta-card-hz {
+    width: 100%;
+    max-width: 580px;
+    padding: 18px 22px;
+    border-radius: 16px;
+    background: rgba(16, 20, 30, 0.96);
+    border: 2.5px solid #D9FF00;
+    box-shadow: 0 18px 46px rgba(0,0,0,0.85), 0 0 28px rgba(217,255,0,0.22);
+    margin-bottom: 16px;
+  }
+  .cta-card-vortex {
+    width: 100%;
+    max-width: 580px;
+    padding: 18px 22px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #FF3B1D 0%, #D9230F 100%);
+    border: 2.5px solid #FF9A7A;
+    box-shadow: 0 18px 48px rgba(255,59,29,0.52), 0 0 36px rgba(255,59,29,0.42);
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-width="720" data-height="1280" data-fps="30" data-duration="42.9">
+
+  <!-- MASTER STEREO AUDIO (Ear-Verified PT-BR +10% + Synthwave + Synced Foley) -->
+  <audio id="master-audio" src="./audio/master_audio.mp3" data-start="0" data-duration="42.9" data-volume="1"></audio>
+
+  <!-- =========================================================
+       ACT 1 (0.00s - 3.95s): HOOK — MONITOR 3D + 60Hz BLINKING
+       ========================================================= -->
+  <div id="scene-hook" class="scene" style="z-index: 10;">
+    <div class="bg-carbon"></div>
+    <div class="bg-grid-corners"></div>
+
+    <div class="hook-wrap">
+      <div id="hk-top" class="sw-text">
+        VOCÊ PAGOU <span style="color:#00E676; text-shadow:0 0 28px rgba(0,230,118,0.85);">144Hz</span>
+      </div>
+
+      <div id="hk-mon" class="monitor-stage">
+        <img id="img-monitor-3d" src="./assets/monitor_3d.jpg" alt="Monitor 144Hz" />
+        <div id="hk-bezel-badge" class="bezel-144-badge">144Hz ✓</div>
+
+        <div class="screen-hud">
+          <div class="mono" style="font-size:14px; color:#FF8A9B; margin-bottom:4px;">TAXA ATUAL DO WINDOWS</div>
+          <div id="hk-60-blink" class="screen-60-val">60 Hz</div>
+          <div class="screen-warn-pill">⚠ TRAVADO DE FÁBRICA</div>
+        </div>
+      </div>
+
+      <div id="hk-bot" class="sw-text" style="font-size:74px;">
+        E TÁ JOGANDO EM <span style="color:#FF2A4B; text-shadow:0 0 28px rgba(255,42,75,0.9);">60</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CIRCLE IRIS WIPE OVERLAY (z: 26, above scene-hook, below scene-light!) -->
+  <div id="iris-wipe"></div>
+
+  <!-- =========================================================
+       ACT 2 (4.22s - 11.45s): LIGHT RADIAL + STAMP 60Hz + 2 BOLINHAS
+       ========================================================= -->
+  <div id="scene-light" class="scene" style="z-index: 28;">
+    <div class="bg-light-radial"></div>
+
+    <!-- 4.28s Slanted Red Stamp Slam -->
+    <div id="stamp-60" class="stamp-60">60 Hz</div>
+
+    <!-- 5.20s - 11.45s: Dual Ball Metaphor (60 Hz Choppy vs 144 Hz Smooth) -->
+    <div id="balls-card" class="balls-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+        <span class="mono" style="font-size:14px; color:#98A1B5;">COMPARAÇÃO REAL NA TELA</span>
+        <span class="mono" style="font-size:13px; color:#FF2A4B; background:rgba(255,42,75,0.14); border:1px solid #FF2A4B; padding:4px 10px; border-radius:6px;">MESMO MONITOR</span>
+      </div>
+
+      <!-- Top Lane: 60 Hz Choppy Stepped Ball -->
+      <div class="lane-wrap" style="border-color:rgba(255,42,75,0.45); margin-bottom:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="disp" style="font-size:40px; color:#FF2A4B;">60 Hz</span>
+            <span class="mono" style="font-size:12px; color:#FF8A9B; background:rgba(255,42,75,0.15); padding:4px 9px; border-radius:5px;">PADRÃO WINDOWS</span>
+          </div>
+          <span class="mono" style="font-size:13px; color:#FF6B81;">PULA QUADROS ✗</span>
+        </div>
+        <div class="lane-track">
+          <div id="ghost-1" class="ball-ghost" style="opacity:0.22;"></div>
+          <div id="ghost-2" class="ball-ghost" style="opacity:0.42;"></div>
+          <div id="ball-60" class="ball ball-red"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Lane: 144 Hz Silky Smooth Ball -->
+      <div class="lane-wrap" style="border-color:rgba(0,230,118,0.55);">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="disp" style="font-size:40px; color:#00E676;">144 Hz</span>
+            <span class="mono" style="font-size:12px; color:#0A0B0E; background:#00E676; padding:4px 9px; border-radius:5px;">TAXA REAL</span>
+          </div>
+          <span class="mono" style="font-size:13px; color:#00E676;">2,4× MAIS LISO ✓</span>
+        </div>
+        <div class="lane-track">
+          <div id="trail-144" class="ball-trail-green"></div>
+          <div id="ball-144" class="ball ball-green"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px; display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-radius:10px; background:rgba(255,42,75,0.12); border:1.5px solid rgba(255,42,75,0.45);">
+        <span class="mono" style="font-size:13px; color:#FF8A9B;">IMAGENS PERDIDAS EM 60Hz</span>
+        <span class="disp" style="font-size:34px; color:#FF2A4B;">-58% DE FLUIDEZ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 3 (11.45s - 16.75s): TACTICAL ORANGE — FUNIL 200 FPS -> 60
+       ========================================================= -->
+  <div id="scene-funnel" class="scene" style="z-index: 29;">
+    <div class="bg-orange-tactical"></div>
+    <div class="bg-grid-corners" style="opacity:0.45;"></div>
+
+    <div class="funnel-stage">
+      <div id="fun-top" class="fps-top-box">
+        <div>
+          <div class="mono" style="font-size:13px; color:#98A1B5;">SEU PC PRODUZINDO NO JOGO</div>
+          <div class="disp" style="font-size:34px; color:#FFFFFF;">PLACA DE VÍDEO SOBRANDO</div>
+        </div>
+        <div style="text-align:right;">
+          <div id="fun-200-num" class="disp" style="font-size:66px; line-height:0.86; color:#D9FF00; text-shadow:0 0 22px rgba(217,255,0,0.6);">200</div>
+          <div class="mono" style="font-size:13px; color:#D9FF00;">FPS REAIS</div>
+        </div>
+      </div>
+
+      <!-- Bottleneck Funnel SVG -->
+      <div class="funnel-svg-box">
+        <svg width="560" height="340" viewBox="0 0 560 340" fill="none" style="display:block; width:100%; height:100%;">
+          <!-- Wide incoming stream dots (200 FPS) -->
+          <g id="dots-in">
+            <circle cx="155" cy="24" r="9" fill="#D9FF00"/>
+            <circle cx="215" cy="18" r="9" fill="#D9FF00"/>
+            <circle cx="280" cy="26" r="10" fill="#00E676"/>
+            <circle cx="345" cy="18" r="9" fill="#D9FF00"/>
+            <circle cx="405" cy="24" r="9" fill="#D9FF00"/>
+            <circle cx="195" cy="64" r="8" fill="#00E676"/>
+            <circle cx="260" cy="70" r="9" fill="#D9FF00"/>
+            <circle cx="315" cy="64" r="8" fill="#D9FF00"/>
+            <circle cx="375" cy="68" r="8" fill="#00E676"/>
+          </g>
+
+          <!-- Funnel Body -->
+          <path d="M 90 50 L 470 50 L 325 205 L 325 290 L 235 290 L 235 205 Z"
+                fill="rgba(10,12,18,0.92)" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+          <!-- Inner neon flow gradient -->
+          <path d="M 110 62 L 450 62 L 312 198 L 248 198 Z" fill="rgba(217,255,0,0.16)"/>
+
+          <!-- Red Chokepoint Clamp at Neck -->
+          <rect id="funnel-clamp" x="118" y="196" width="324" height="56" rx="10" fill="#18070B" stroke="#FF2A4B" stroke-width="4"/>
+          <text x="280" y="233" text-anchor="middle" fill="#FF2A4B" font-family="Barlow Condensed, sans-serif" font-size="31" font-weight="900">GARGALO: TELA 60Hz</text>
+
+          <!-- Sparse outgoing dots (only 60 pass!) -->
+          <g id="dots-out">
+            <circle cx="280" cy="280" r="10" fill="#FF2A4B"/>
+            <circle cx="280" cy="316" r="10" fill="#FF2A4B"/>
+          </g>
+        </svg>
+      </div>
+
+      <div id="fun-bot" class="fps-bot-box">
+        <div>
+          <div class="mono" style="font-size:13px; color:#FF8A9B;">O QUE CHEGA NOS SEUS OLHOS</div>
+          <div class="disp" style="font-size:34px; color:#FFFFFF;">VOCÊ SÓ ENXERGA</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="disp" style="font-size:72px; line-height:0.86; color:#FF2A4B; text-shadow:0 0 22px rgba(255,42,75,0.75);">60</div>
+          <div class="mono" style="font-size:13px; color:#FF6B81;">IMAGENS / SEG</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 4 (16.75s - 23.15s): WINDOWS 11 TUTORIAL (Win+I -> 144Hz)
+       ========================================================= -->
+  <div id="scene-tut" class="scene" style="z-index: 30;">
+    <div class="bg-carbon"></div>
+    <div class="bg-grid-corners"></div>
+
+    <div id="ghost-w1" class="ghost-bg-text" style="top: 300px; left: -60px;">WINDOWS 11</div>
+    <div id="ghost-w2" class="ghost-bg-text" style="top: 760px; left: -20px;">144 HERTZ</div>
+
+    <div style="position:absolute; top:250px; left:32px; right:32px; display:flex; flex-direction:column; align-items:center; z-index:16;">
+      <!-- Win + I Mechanical Keycaps -->
+      <div id="tut-keys" class="keys-row">
+        <div id="key-win" class="keycap">⊞ WIN</div>
+        <div class="mono" style="font-size:32px; color:#FF3B1D;">+</div>
+        <div id="key-i" class="keycap">I</div>
+      </div>
+
+      <!-- Authentic Windows 11 Settings Window -->
+      <div id="win11-win" class="win11-window">
+        <div class="win11-titlebar">
+          <span>⚙ Configurações — Windows 11</span>
+          <span style="letter-spacing:0.25em; color:#8A94A8;">— □ ✕</span>
+        </div>
+
+        <div class="win11-body">
+          <div class="win11-sidebar">
+            <div id="nav-sys" class="win11-nav-item win11-nav-active">🖥 Sistema</div>
+            <div class="win11-nav-item">📶 Rede e Internet</div>
+            <div class="win11-nav-item">🎮 Jogos</div>
+            <div class="win11-nav-item">🔄 Windows Update</div>
+          </div>
+
+          <div class="win11-content">
+            <div class="win11-breadcrumb">
+              <span id="bc-sys" class="win11-crumb-active">Sistema</span>
+              <span id="bc-sep1" style="opacity:0.35;">›</span>
+              <span id="bc-tela" style="opacity:0.45;">Tela</span>
+              <span id="bc-sep2" style="opacity:0.35;">›</span>
+              <span id="bc-adv" style="opacity:0.45;">Tela avançada</span>
+            </div>
+
+            <!-- Step 1 & 2 View: Tela -> Tela avançada -->
+            <div id="win-panel-1">
+              <div id="row-tela" class="win11-row">
+                <div>
+                  <div style="font-size:17px; font-weight:700; color:#FFFFFF;">Tela</div>
+                  <div style="font-size:12px; color:#98A1B5;">Monitores, brilho, escala e layout</div>
+                </div>
+                <span style="color:#98A1B5; font-size:20px;">›</span>
+              </div>
+
+              <div id="row-adv" class="win11-row" style="margin-top:14px;">
+                <div>
+                  <div style="font-size:17px; font-weight:700; color:#FFFFFF;">Tela avançada</div>
+                  <div style="font-size:12px; color:#98A1B5;">Informações do monitor e taxa de atualização</div>
+                </div>
+                <span style="color:#60CDFF; font-size:20px;">›</span>
+              </div>
+
+              <div class="win11-row" style="opacity:0.45;">
+                <div>
+                  <div style="font-size:16px; font-weight:600; color:#CFD6E3;">Elementos gráficos</div>
+                  <div style="font-size:12px; color:#8A94A8;">Preferências de GPU por aplicativo</div>
+                </div>
+                <span style="color:#8A94A8; font-size:18px;">›</span>
+              </div>
+            </div>
+
+            <!-- Step 3 View: Escolher uma taxa de atualização (60Hz -> 144Hz) -->
+            <div id="win-panel-2" style="position:absolute; top:56px; left:20px; right:20px; opacity:0;">
+              <div class="win11-row" style="background:#1F232D; margin-bottom:14px;">
+                <div>
+                  <div class="mono" style="font-size:11px; color:#60CDFF;">MONITOR 1 · CONECTADO À GPU</div>
+                  <div style="font-size:18px; font-weight:700; color:#FFF; margin-top:2px;">1920 × 1080 · Monitor Gamer</div>
+                </div>
+              </div>
+
+              <div id="row-hz" class="win11-row win11-row-focus" style="padding:18px 16px;">
+                <div>
+                  <div style="font-size:17px; font-weight:700; color:#FFFFFF;">Escolher uma taxa de atualização</div>
+                  <div style="font-size:12px; color:#98A1B5;">Uma taxa maior proporciona movimento mais suave</div>
+                </div>
+                <div id="hz-dd-btn" class="win11-dropdown-btn">
+                  <span id="hz-dd-val" style="color:#FF2A4B;">60,00 Hz</span>
+                  <span>▾</span>
+                </div>
+              </div>
+
+              <!-- Green Unlocked Confirmation Banner -->
+              <div id="hz-unlocked-pill" style="margin-top:16px; padding:14px 18px; border-radius:10px; background:rgba(0,230,118,0.16); border:2px solid #00E676; display:flex; align-items:center; justify-content:space-between; opacity:0; box-shadow:0 0 28px rgba(0,230,118,0.32);">
+                <span class="mono" style="font-size:15px; color:#00E676;">✓ TAXA MÁXIMA ATIVADA</span>
+                <span class="disp" style="font-size:34px; color:#D9FF00;">144 Hz LIBERADO</span>
+              </div>
+            </div>
+
+            <!-- Floating Dropdown Menu -->
+            <div id="hz-dd-menu" class="win11-dropdown-menu">
+              <div class="dd-opt"><span>60,00 Hz</span><span style="color:#FF2A4B;">✗</span></div>
+              <div class="dd-opt"><span>120,00 Hz</span></div>
+              <div id="dd-opt-144" class="dd-opt dd-opt-144"><span>144,00 Hz</span><span>✓</span></div>
+            </div>
+          </div>
+
+          <!-- Animated Click Ripple + Mouse Pointer (GPU x/y transforms!) -->
+          <div id="win-click-ripple"></div>
+          <svg id="win-cursor" viewBox="0 0 28 28" fill="none">
+            <path d="M3 2 L3 23 L9 17.5 L13.5 26 L16.8 24.4 L12.2 16 L21 16 Z" fill="#FFFFFF" stroke="#0A0B0E" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 5 (23.15s - 28.20s): DICA DE ESPECIALISTA — HDMI vs DP
+       ========================================================= -->
+  <div id="scene-cable" class="scene" style="z-index: 31;">
+    <div class="bg-carbon"></div>
+    <div class="bg-grid-corners"></div>
+
+    <div class="cable-wrap">
+      <div style="text-align:center;">
+        <span class="mono" style="font-size:14px; color:#D9FF00; background:rgba(217,255,0,0.12); border:1.5px solid #D9FF00; padding:6px 16px; border-radius:999px;">⚡ DICA DE ESPECIALISTA</span>
+      </div>
+
+      <!-- Card 1: Old HDMI Cable -->
+      <div id="cab-hdmi" class="cable-card" style="border:2px solid rgba(255,42,75,0.72);">
+        <svg width="112" height="112" viewBox="0 0 112 112" fill="none" style="flex-shrink:0;">
+          <rect x="6" y="6" width="100" height="100" rx="18" fill="#1C0C10" stroke="#FF2A4B" stroke-width="2.5"/>
+          <!-- HDMI Trapezoid Connector -->
+          <path d="M24 44 H88 V62 L78 72 H34 L24 62 Z" fill="#2A2F3D" stroke="#FF6B81" stroke-width="3"/>
+          <rect x="34" y="54" width="44" height="7" rx="2" fill="#FF2A4B"/>
+          <text x="56" y="34" text-anchor="middle" fill="#FF6B81" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800">HDMI 1.4</text>
+          <text x="56" y="93" text-anchor="middle" fill="#FF2A4B" font-family="Barlow Condensed, sans-serif" font-size="19" font-weight="900">ANTIGO</text>
+        </svg>
+        <div style="flex:1;">
+          <div class="mono" style="font-size:13px; color:#FF6B81;">LIMITE DE BANDA</div>
+          <div class="disp" style="font-size:42px; color:#FFFFFF; line-height:0.96; margin:4px 0;">CABO HDMI ANTIGO</div>
+          <div class="mono" style="font-size:14px; color:#FF2A4B; background:rgba(255,42,75,0.14); display:inline-block; padding:5px 10px; border-radius:6px; margin-top:4px;">✗ TRAVA EM 60Hz</div>
+        </div>
+      </div>
+
+      <!-- Card 2: DisplayPort / Original Monitor Cable -->
+      <div id="cab-dp" class="cable-card" style="border:2.5px solid #00E676; box-shadow:0 20px 55px rgba(0,230,118,0.22);">
+        <svg width="112" height="112" viewBox="0 0 112 112" fill="none" style="flex-shrink:0;">
+          <rect x="6" y="6" width="100" height="100" rx="18" fill="#081E14" stroke="#00E676" stroke-width="2.5"/>
+          <!-- DisplayPort Asymmetric Corner Connector -->
+          <path d="M24 44 H88 V69 H36 L24 58 Z" fill="#1F2B28" stroke="#00E676" stroke-width="3"/>
+          <rect x="35" y="53" width="44" height="7" rx="2" fill="#00E676"/>
+          <text x="56" y="34" text-anchor="middle" fill="#00E676" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800">DISPLAYPORT</text>
+          <text x="56" y="92" text-anchor="middle" fill="#D9FF00" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="900">144Hz–240Hz</text>
+        </svg>
+        <div style="flex:1;">
+          <div class="mono" style="font-size:13px; color:#00E676;">RECOMENDADO</div>
+          <div class="disp" style="font-size:42px; color:#FFFFFF; line-height:0.96; margin:4px 0;">DISPLAYPORT / ORIGINAL</div>
+          <div class="mono" style="font-size:14px; color:#0A0B0E; background:#00E676; display:inline-block; padding:5px 10px; border-radius:6px; margin-top:4px;">✓ LIBERA 144Hz+</div>
+        </div>
+      </div>
+
+      <div id="cab-tip-bar" style="padding:16px 20px; border-radius:14px; background:rgba(19,22,30,0.95); border:1.5px solid rgba(217,255,0,0.55); text-align:center;">
+        <span class="disp" style="font-size:32px; color:#D9FF00;">USE O CABO QUE VEIO NA CAIXA DO MONITOR</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 6 (28.20s - 30.30s): CARD "SALVA PRA FAZER DEPOIS"
+       ========================================================= -->
+  <div id="scene-save" class="scene" style="z-index: 32;">
+    <div id="save-blur-wrap" style="position:absolute; inset:0; will-change:filter,transform;">
+      <div class="bg-carbon"></div>
+      <div class="bg-grid-corners"></div>
+
+      <div class="save-wrap">
+        <svg id="save-icon" width="118" height="118" viewBox="0 0 80 80" fill="none">
+          <path d="M18 10 H62 V70 L40 54 L18 70 Z" fill="#FF3B1D" stroke="#FFFFFF" stroke-width="3.5" style="filter:drop-shadow(0 0 24px rgba(255,59,29,0.8));"/>
+        </svg>
+
+        <div class="disp" style="font-size:74px; line-height:0.92; margin-top:14px;">
+          SALVA <span style="color:#FF3B1D;">PRA FAZER</span><br />DEPOIS
+        </div>
+
+        <div class="save-box">
+          <div class="mono" style="font-size:14px; color:#FF3B1D; margin-bottom:12px;">CAMINHO RÁPIDO (10 SEGUNDOS):</div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:21px; font-weight:800; color:#F5F7FA; line-height:1.6;">
+            1. <span style="color:#D9FF00;">Win + I</span><br />
+            2. Sistema › Tela › <span style="color:#60CDFF;">Tela avançada</span><br />
+            3. Taxa de atualização › <span style="color:#00E676;">144 Hz ✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 7 (30.30s - 39.60s): RACK-FOCUS VIRAL CTA
+       ========================================================= -->
+  <div id="scene-cta" class="scene" style="z-index: 34;">
+    <div class="bg-carbon" style="opacity:0.92;"></div>
+    <div class="bg-grid-corners"></div>
+
+    <div class="cta-wrap">
+      <div id="cta-logo" class="emblem-orbit">
+        <div id="cta-orbit" class="orbit-ring"></div>
+        <img id="img-logo-cta" class="emblem-img" src="./assets/logo_vortex.png" alt="VORTEX TUNE" />
+      </div>
+
+      <!-- Primary Engagement Driver: "Comenta quantos Hz tava" -->
+      <div id="cta-hz-card" class="cta-card-hz">
+        <div class="mono" style="font-size:14px; color:#D9FF00; margin-bottom:4px;">TESTA AGORA EM 10 SEGUNDOS 👇</div>
+        <div class="disp" style="font-size:56px; line-height:0.94; color:#FFFFFF;">COMENTA QUANTOS <span style="color:#D9FF00;">Hz</span> TAVA</div>
+        <div style="display:flex; justify-content:center; gap:12px; margin-top:10px;">
+          <span class="mono" style="font-size:13px; color:#FF6B81; background:rgba(255,42,75,0.16); border:1px solid #FF2A4B; padding:5px 12px; border-radius:6px;">60Hz 💀</span>
+          <span class="mono" style="font-size:13px; color:#00E676; background:rgba(0,230,118,0.16); border:1px solid #00E676; padding:5px 12px; border-radius:6px;">144Hz+ ⚡</span>
+        </div>
+      </div>
+
+      <!-- Secondary Conversion Bridge: VORTEX TUNE -->
+      <div id="cta-vortex-card" class="cta-card-vortex">
+        <div class="mono" style="font-size:13px; color:rgba(255,255,255,0.92);">JÁ TAVA CERTO E AINDA ENGASGA?</div>
+        <div class="disp" style="font-size:68px; line-height:0.94; color:#FFFFFF; margin-top:4px; text-shadow:0 4px 16px rgba(0,0,0,0.35);">COMENTA "VORTEX"</div>
+        <div class="mono" style="font-size:13px; color:#D9FF00; margin-top:6px;">⚡ EU VEJO O SEU PC NO PRIVADO</div>
+      </div>
+
+      <div id="cta-handle" style="margin-top:16px; display:inline-flex; align-items:center; gap:10px; padding:8px 20px; border-radius:999px; background:rgba(19,22,30,0.95); border:1.5px solid rgba(255,59,29,0.7); font-family:'JetBrains Mono',monospace; font-size:16px; font-weight:800;">
+        <span style="width:10px; height:10px; border-radius:50%; background:#FF3B1D; box-shadow:0 0 10px #FF3B1D;"></span>
+        <span>@VORTEXTUNE.GG</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSISTENT FRAME POLISH -->
+  <div class="vignette"></div>
+  <div class="hud-corners"></div>
+
+  <!-- DYNAMIC PT-BR CAPTIONS (Top Third Safe Zone, starts post-hook at 4.38s!) -->
+  <div id="caption-zone"></div>
+
+</div>
+
+<script>
+(() => {
+  const tl = gsap.timeline({ paused: true });
+
+  // =========================================================
+  // 1. ZERO-OVERLAP DYNAMIC PT-BR CAPTIONS (Synced to word_timings.json!)
+  // =========================================================
+  const captionClusters = [
+    // Act 2 — Light Studio Radial (Dark Ink classes! Starts strictly at 4.70s AFTER iris wipe!)
+    { start: 4.70, end: 6.12, lines: [
+      [{ t: "NA MAIORIA DOS", c: "cap-ink-sm", at: 4.72 }],
+      [{ t: "COMPUTADORES", c: "cap-ink-lg", at: 5.30 }]
+    ]},
+    { start: 6.14, end: 8.38, lines: [
+      [{ t: "O WINDOWS DEIXA", c: "cap-ink-sm", at: 6.18 }],
+      [{ t: "EM 60Hz DE FÁBRICA", c: "cap-ink-red", at: 7.24, fs: 48 }]
+    ]},
+    { start: 8.42, end: 9.58, lines: [
+      [{ t: "E NINGUÉM", c: "cap-ink-sm", at: 8.46 }],
+      [{ t: "AVISA", c: "cap-ink-lg", at: 8.91 }]
+    ]},
+    { start: 9.68, end: 12.82, lines: [
+      [{ t: "O MONITOR MOSTRA", c: "cap-ink-sm", at: 9.72 }],
+      [{ t: "MENOS DA METADE", c: "cap-ink-red", at: 10.60, fs: 48 }]
+    ]},
+
+    // Act 3 — Tactical Orange (White + Volt tokens!)
+    { start: 13.08, end: 15.62, lines: [
+      [{ t: "NÃO ADIANTA TER", c: "cap-sm", at: 13.12 }],
+      [{ t: "200 FPS NO JOGO", c: "cap-volt", at: 14.06, fs: 52 }]
+    ]},
+    { start: 15.66, end: 18.32, lines: [
+      [{ t: "SE A TELA TÁ EM", c: "cap-sm", at: 15.70 }, { t: "60", c: "cap-volt", at: 16.25 }],
+      [{ t: "VOCÊ SÓ ENXERGA 60", c: "cap-lg", at: 16.94, fs: 46 }]
+    ]},
+
+    // Act 4 — Dark Windows 11 Tutorial
+    { start: 18.60, end: 21.20, lines: [
+      [{ t: "PRA CONFERIR:", c: "cap-sm", at: 18.64 }],
+      [{ t: "WINDOWS + I", c: "cap-volt", at: 20.10 }]
+    ]},
+    { start: 21.24, end: 23.72, lines: [
+      [{ t: "SISTEMA › TELA", c: "cap-sm", at: 21.56 }],
+      [{ t: "TELA AVANÇADA", c: "cap-green", at: 22.83, fs: 50 }]
+    ]},
+    { start: 23.76, end: 25.44, lines: [
+      [{ t: "ESCOLHE A", c: "cap-sm", at: 23.87 }],
+      [{ t: "MAIOR TAXA (144Hz)", c: "cap-green", at: 24.27, fs: 46 }]
+    ]},
+
+    // Act 5 — Specialist Cable Tip
+    { start: 25.70, end: 27.96, lines: [
+      [{ t: "NÃO APARECEU", c: "cap-sm", at: 25.75 }],
+      [{ t: "144Hz?", c: "cap-red", at: 26.62 }]
+    ]},
+    { start: 28.00, end: 30.92, lines: [
+      [{ t: "CABO ANTIGO PODE", c: "cap-sm", at: 28.03 }],
+      [{ t: "TRAVAR EM 60Hz", c: "cap-volt", at: 29.22, fs: 50 }]
+    ]},
+
+    // Act 6 — Save Card
+    { start: 31.18, end: 33.04, lines: [
+      [{ t: "SALVA O VÍDEO", c: "cap-orange", at: 31.22 }],
+      [{ t: "PRA FAZER DEPOIS", c: "cap-lg", at: 32.04, fs: 46 }]
+    ]},
+
+    // Act 7 — Viral CTA
+    { start: 33.30, end: 35.94, lines: [
+      [{ t: "TESTA AGORA E COMENTA", c: "cap-sm", at: 33.35 }],
+      [{ t: "QUANTOS Hz TAVA", c: "cap-volt", at: 34.53, fs: 48 }]
+    ]},
+    { start: 36.04, end: 38.26, lines: [
+      [{ t: "JÁ TAVA CERTO", c: "cap-sm", at: 36.10 }],
+      [{ t: "E AINDA ENGASGA?", c: "cap-red", at: 37.19, fs: 48 }]
+    ]},
+    { start: 38.30, end: 42.55, lines: [
+      [{ t: "COMENTA", c: "cap-sm", at: 38.35 }, { t: "VORTEX TUNE", c: "cap-green", at: 38.71, fs: 50 }],
+      [{ t: "QUE EU VEJO NO PRIVADO", c: "cap-lg", at: 40.12, fs: 40 }]
+    ]}
+  ];
+
+  const capZone = document.getElementById("caption-zone");
+  captionClusters.forEach((cluster, idx) => {
+    const el = document.createElement("div");
+    el.className = "cap-cluster";
+    const wordEls = [];
+    cluster.lines.forEach((line) => {
+      const lEl = document.createElement("div");
+      lEl.className = "cap-line";
+      line.forEach((w) => {
+        const wEl = document.createElement("span");
+        wEl.className = `cap-word ${w.c}`;
+        wEl.textContent = w.t;
+        if (w.fs) wEl.style.fontSize = w.fs + "px";
+        wEl.style.opacity = "0";
+        lEl.appendChild(wEl);
+        wordEls.push({ el: wEl, at: w.at });
+      });
+      el.appendChild(lEl);
+    });
+    capZone.appendChild(el);
+
+    const nextCluster = captionClusters[idx + 1];
+    const exitDur = 0.06;
+    const safeExitAt = nextCluster
+      ? Math.min(cluster.end, nextCluster.start - exitDur - 0.03)
+      : cluster.end;
+
+    tl.set(el, { autoAlpha: 1 }, cluster.start);
+    wordEls.forEach(({ el: wEl, at }) => {
+      tl.fromTo(wEl,
+        { opacity: 0, filter: "blur(7px)", scale: 0.94, y: 6 },
+        { opacity: 1, filter: "blur(0px)", scale: 1, y: 0, duration: 0.11, ease: "power3.out" },
+        at
+      );
+    });
+    tl.to(el, { autoAlpha: 0, y: -5, duration: exitDur, ease: "power2.in" }, safeExitAt);
+  });
+
+  // =========================================================
+  // ACT 1: SANDWICH HOOK + 3D MONITOR (0.00s - 4.28s)
+  // =========================================================
+  tl.set("#scene-hook", { autoAlpha: 1 }, 0);
+  tl.fromTo("#hk-top",
+    { opacity: 0, y: -22, filter: "blur(10px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.30, ease: "power3.out" },
+    0.02
+  );
+  tl.fromTo("#hk-mon",
+    { opacity: 0, scale: 0.88, filter: "blur(10px)" },
+    { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.36, ease: "back.out(1.4)" },
+    0.04
+  );
+  tl.fromTo("#hk-bezel-badge",
+    { opacity: 0, scale: 0.5, rotation: -12 },
+    { opacity: 1, scale: 1, rotation: 5, duration: 0.34, ease: "back.out(1.8)" },
+    1.28
+  );
+  tl.fromTo("#hk-bot",
+    { opacity: 0, y: 24, scale: 0.92, filter: "blur(10px)" },
+    { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.30, ease: "back.out(1.6)" },
+    3.04
+  );
+  tl.to("#hk-mon", { scale: 1.035, duration: 3.75, ease: "sine.inOut" }, 0.44);
+  tl.to("#hk-60-blink", { opacity: 0.25, duration: 0.25, repeat: 12, yoyo: true, ease: "steps(1)" }, 0.35);
+
+  // =========================================================
+  // CIRCLE IRIS WIPE (4.26s - 4.62s) -> ACT 2 LIGHT RADIAL
+  // =========================================================
+  tl.set("#iris-wipe", { opacity: 1 }, 4.26);
+  tl.fromTo("#iris-wipe",
+    { clipPath: "circle(0% at 50% 50%)" },
+    { clipPath: "circle(135% at 50% 50%)", duration: 0.34, ease: "power2.inOut" },
+    4.26
+  );
+  tl.set("#scene-hook", { autoAlpha: 0 }, 4.60);
+  tl.set("#scene-light", { autoAlpha: 1 }, 4.60);
+  tl.set("#iris-wipe", { opacity: 0 }, 4.64);
+
+  // =========================================================
+  // ACT 2: STAMP 60Hz + 60Hz vs 144Hz BALLS (4.60s - 12.95s)
+  // =========================================================
+  tl.fromTo("#stamp-60",
+    { opacity: 0, scale: 1.85, rotation: -16, filter: "blur(10px)" },
+    { opacity: 1, scale: 1, rotation: -9, filter: "blur(0px)", duration: 0.22, ease: "power4.out" },
+    4.62
+  );
+  tl.to("#stamp-60",
+    { opacity: 0, scale: 0.82, y: -40, duration: 0.24, ease: "power2.in" },
+    5.45
+  );
+
+  tl.fromTo("#balls-card",
+    { opacity: 0, y: 28, scale: 0.94, filter: "blur(8px)" },
+    { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "back.out(1.4)" },
+    5.62
+  );
+
+  tl.fromTo("#ball-60",
+    { x: 0 },
+    { x: 512, duration: 1.85, repeat: 3, yoyo: true, ease: "steps(6)" },
+    5.70
+  );
+  tl.fromTo("#ghost-1",
+    { x: 0 },
+    { x: 425, duration: 1.85, repeat: 3, yoyo: true, ease: "steps(6)" },
+    5.85
+  );
+  tl.fromTo("#ghost-2",
+    { x: 0 },
+    { x: 468, duration: 1.85, repeat: 3, yoyo: true, ease: "steps(6)" },
+    5.78
+  );
+
+  tl.fromTo("#ball-144",
+    { x: 0 },
+    { x: 512, duration: 1.85, repeat: 3, yoyo: true, ease: "sine.inOut" },
+    5.70
+  );
+  tl.fromTo("#trail-144",
+    { x: -82 },
+    { x: 430, duration: 1.85, repeat: 3, yoyo: true, ease: "sine.inOut" },
+    5.70
+  );
+
+  tl.to("#scene-light", { autoAlpha: 0, duration: 0.10 }, 12.90);
+
+  // =========================================================
+  // ACT 3: TACTICAL ORANGE — FUNIL 200 FPS -> 60 (12.94s - 18.46s)
+  // =========================================================
+  tl.set("#scene-funnel", { autoAlpha: 1 }, 12.94);
+  tl.fromTo("#fun-top",
+    { opacity: 0, y: -24, scale: 0.92, filter: "blur(8px)" },
+    { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "back.out(1.5)" },
+    13.00
+  );
+  tl.fromTo("#fun-bot",
+    { opacity: 0, y: 24, scale: 0.92, filter: "blur(8px)" },
+    { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "back.out(1.5)" },
+    13.24
+  );
+  tl.fromTo("#dots-in",
+    { y: -12, opacity: 0.95 },
+    { y: 112, opacity: 0.15, duration: 0.72, repeat: 7, ease: "power1.in" },
+    13.04
+  );
+  tl.fromTo("#dots-out",
+    { y: -10, opacity: 1 },
+    { y: 42, opacity: 0.15, duration: 1.05, repeat: 5, ease: "none" },
+    13.04
+  );
+  tl.to("#funnel-clamp",
+    { scale: 1.04, svgOrigin: "280 223", duration: 0.35, repeat: 8, yoyo: true, ease: "sine.inOut" },
+    15.40
+  );
+  tl.to("#scene-funnel", { autoAlpha: 0, duration: 0.08 }, 18.42);
+
+  // =========================================================
+  // ACT 4: WINDOWS 11 SCREENCAST TUTORIAL (18.46s - 25.60s)
+  // =========================================================
+  tl.set("#scene-tut", { autoAlpha: 1 }, 18.46);
+  tl.fromTo("#ghost-w1", { x: -40 }, { x: 80, duration: 7.1, ease: "none" }, 18.46);
+  tl.fromTo("#ghost-w2", { x: 40 }, { x: -80, duration: 7.1, ease: "none" }, 18.46);
+
+  tl.fromTo("#tut-keys",
+    { opacity: 0, y: -18, scale: 0.9 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.6)" },
+    18.58
+  );
+  tl.to("#key-win", { y: 6, scale: 0.95, duration: 0.10, yoyo: true, repeat: 1 }, 20.10);
+  tl.to("#key-i",   { y: 6, scale: 0.95, duration: 0.10, yoyo: true, repeat: 1 }, 20.42);
+
+  tl.fromTo("#win11-win",
+    { opacity: 0, y: 36, scale: 0.92, filter: "blur(8px)" },
+    { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "back.out(1.4)" },
+    20.52
+  );
+
+  tl.set("#win-cursor", { x: 460, y: 340, opacity: 1 }, 20.68);
+  tl.to("#win-cursor", { x: 86, y: 32, duration: 0.52, ease: "power2.inOut" }, 20.98);
+  tl.to("#win-cursor", { scale: 0.82, duration: 0.06, yoyo: true, repeat: 1 }, 21.55);
+
+  tl.to("#win-cursor", { x: 330, y: 92, duration: 0.48, ease: "power2.inOut" }, 21.74);
+  tl.to("#row-tela", { borderColor: "#60CDFF", backgroundColor: "#2A3242", duration: 0.15 }, 22.25);
+  tl.to("#bc-tela", { opacity: 1, color: "#FFFFFF", duration: 0.15 }, 22.32);
+  tl.to("#win-cursor", { scale: 0.82, duration: 0.06, yoyo: true, repeat: 1 }, 22.32);
+
+  tl.to("#win-cursor", { x: 330, y: 174, duration: 0.36, ease: "power2.inOut" }, 22.44);
+  tl.to("#row-adv", { borderColor: "#60CDFF", backgroundColor: "#2A3242", duration: 0.14 }, 22.80);
+  tl.to("#win-cursor", { scale: 0.82, duration: 0.06, yoyo: true, repeat: 1 }, 22.85);
+
+  tl.to("#win-panel-1", { opacity: 0, duration: 0.14 }, 22.98);
+  tl.to("#bc-adv", { opacity: 1, color: "#60CDFF", duration: 0.16 }, 22.98);
+  tl.fromTo("#win-panel-2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 23.02);
+  tl.to("#win11-win", { scale: 1.05, duration: 0.45, ease: "power2.inOut" }, 23.40);
+
+  tl.to("#win-cursor", { x: 545, y: 196, duration: 0.44, ease: "power2.inOut" }, 23.36);
+  tl.to("#win-cursor", { scale: 0.82, duration: 0.06, yoyo: true, repeat: 1 }, 23.86);
+  tl.fromTo("#hz-dd-menu",
+    { opacity: 0, y: -10, scale: 0.94 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.20, ease: "back.out(1.6)" },
+    23.88
+  );
+
+  // Cursor positioned cleanly to the right of "144,00 Hz" so text stays 100% unobstructed!
+  tl.to("#win-cursor", { x: 562, y: 348, duration: 0.44, ease: "power2.inOut" }, 24.08);
+  tl.to("#win-cursor", { scale: 0.80, duration: 0.07, yoyo: true, repeat: 1 }, 24.58);
+  tl.fromTo("#win-click-ripple",
+    { x: 548, y: 334, opacity: 1, scale: 0.3 },
+    { x: 548, y: 334, opacity: 0, scale: 2.8, duration: 0.36, ease: "power2.out", immediateRender: false },
+    24.58
+  );
+
+  const hzValEl = document.getElementById("hz-dd-val");
+  const hzState = { unlocked: 0 };
+  tl.to(hzState, {
+    unlocked: 1,
+    duration: 0.05,
+    onUpdate: () => {
+      if (hzState.unlocked >= 0.5) {
+        hzValEl.textContent = "144,00 Hz";
+        hzValEl.style.color = "#00E676";
+      } else {
+        hzValEl.textContent = "60,00 Hz";
+        hzValEl.style.color = "#FF2A4B";
+      }
+    }
+  }, 24.60);
+
+  tl.to("#hz-dd-menu", { opacity: 0, y: -6, duration: 0.14 }, 24.64);
+  tl.to("#row-hz", { borderColor: "#00E676", backgroundColor: "#142B20", duration: 0.20 }, 24.62);
+  tl.fromTo("#hz-unlocked-pill",
+    { opacity: 0, y: 14, scale: 0.92 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.7)" },
+    24.66
+  );
+
+  tl.to("#scene-tut", { autoAlpha: 0, duration: 0.08 }, 25.56);
+
+  // =========================================================
+  // ACT 5: SPECIALIST CABLE TIP — HDMI vs DISPLAYPORT (25.60s - 31.08s)
+  // =========================================================
+  tl.set("#scene-cable", { autoAlpha: 1 }, 25.60);
+  tl.fromTo("#cab-hdmi",
+    { opacity: 0, x: -34, filter: "blur(8px)" },
+    { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.32, ease: "back.out(1.5)" },
+    25.75
+  );
+  tl.fromTo("#cab-dp",
+    { opacity: 0, x: 34, filter: "blur(8px)" },
+    { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.34, ease: "back.out(1.6)" },
+    28.00
+  );
+  tl.fromTo("#cab-tip-bar",
+    { opacity: 0, y: 18, scale: 0.94 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.5)" },
+    29.20
+  );
+  tl.to("#scene-cable", { autoAlpha: 0, duration: 0.08 }, 31.02);
+
+  // =========================================================
+  // ACT 6: SALVA PRA FAZER DEPOIS (31.06s - 33.20s)
+  // =========================================================
+  tl.set("#scene-save", { autoAlpha: 1 }, 31.06);
+  tl.fromTo("#save-icon",
+    { opacity: 0, scale: 0.65, y: -16 },
+    { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "back.out(1.8)" },
+    31.12
+  );
+  tl.fromTo(".save-box",
+    { opacity: 0, y: 24, scale: 0.94 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.30, ease: "back.out(1.5)" },
+    31.26
+  );
+
+  // =========================================================
+  // ACT 7: RACK-FOCUS VIRAL CTA (33.18s - 42.90s)
+  // =========================================================
+  tl.to("#save-blur-wrap", { filter: "blur(10px) brightness(0.24)", scale: 1.04, duration: 0.36 }, 33.10);
+  tl.fromTo("#scene-cta", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.30 }, 33.16);
+  tl.set("#scene-save", { autoAlpha: 0 }, 33.55);
+
+  tl.fromTo("#cta-logo",
+    { opacity: 0, scale: 0.72, filter: "blur(10px)" },
+    { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "back.out(1.6)" },
+    33.24
+  );
+  tl.to("#cta-orbit", { rotation: 360, duration: 9.6, ease: "none" }, 33.24);
+
+  tl.fromTo("#cta-hz-card",
+    { opacity: 0, y: 22, scale: 0.92, filter: "blur(8px)" },
+    { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "back.out(1.6)" },
+    33.42
+  );
+  tl.fromTo("#cta-vortex-card",
+    { opacity: 0, y: 24, scale: 0.86, filter: "blur(10px)" },
+    { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "back.out(1.7)" },
+    37.90
+  );
+  tl.to("#cta-vortex-card", { scale: 1.035, duration: 0.58, repeat: 6, yoyo: true, ease: "sine.inOut" }, 38.35);
+
+  tl.fromTo("#cta-handle",
+    { opacity: 0, y: 14 },
+    { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" },
+    38.75
+  );
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["root"] = tl;
+})();
+</script>
+</body>
+</html>
