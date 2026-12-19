@@ -1,0 +1,1013 @@
+{
+  "totalVoiceDur": 51.86,
+  "totalVideoDur": 53,
+  "segments": [
+    {
+      "id": "01_hook",
+      "start": 0,
+      "speechEnd": 4.618,
+      "trimEnd": 4.758,
+      "text": "Você entra em chamada no Discord... e perde até trinta FPS sem nem perceber."
+    },
+    {
+      "id": "02_prob1",
+      "start": 4.978,
+      "speechEnd": 10.744,
+      "trimEnd": 10.884,
+      "text": "Por padrão, o aplicativo liga duas funções pesadas que usam a sua placa de vídeo enquanto você joga."
+    },
+    {
+      "id": "03_prob2",
+      "start": 10.984,
+      "speechEnd": 15.898,
+      "trimEnd": 16.038,
+      "text": "Mesmo quando o jogo parece leve, isso cria aquelas travadinhas secas bem na hora da trocação."
+    },
+    {
+      "id": "04_tut1",
+      "start": 16.178,
+      "speechEnd": 22.592,
+      "trimEnd": 22.732,
+      "text": "Pra resolver em dez segundos, abre as configurações do aplicativo, vai em Avançado e desliga a aceleração de hardware."
+    },
+    {
+      "id": "05_tut2",
+      "start": 22.832,
+      "speechEnd": 28.002,
+      "trimEnd": 28.142,
+      "text": "Depois entra em Sobreposição de Jogo e desliga também. Reinicia e já sente a diferença."
+    },
+    {
+      "id": "06_bridge",
+      "start": 28.282,
+      "speechEnd": 33.321,
+      "trimEnd": 33.461,
+      "text": "Mas atenção: se o seu jogo continua engasgando, o problema raramente é só um aplicativo."
+    },
+    {
+      "id": "07_vortex",
+      "start": 33.561,
+      "speechEnd": 39.645,
+      "trimEnd": 39.785,
+      "text": "O sistema da Vórtex Túni faz um raio-x grátis em trinta segundos e mostra cada gargalo escondido na sua máquina."
+    },
+    {
+      "id": "08_save",
+      "start": 39.925,
+      "speechEnd": 44.839,
+      "trimEnd": 44.979,
+      "text": "Salva pra fazer antes da próxima partida e manda pro amigo que tá sempre em chamada com você."
+    },
+    {
+      "id": "09_cta",
+      "start": 45.079,
+      "speechEnd": 51.345,
+      "trimEnd": 51.485,
+      "text": "E pra receber o raio-x grátis da Vórtex Túni no seu computador, comenta Discord aqui embaixo que eu te chamo no privado."
+    }
+  ],
+  "words": [
+    {
+      "seg": "01_hook",
+      "text": "Você",
+      "start": 0.095,
+      "end": 0.368
+    },
+    {
+      "seg": "01_hook",
+      "text": "entra",
+      "start": 0.38,
+      "end": 0.618
+    },
+    {
+      "seg": "01_hook",
+      "text": "em",
+      "start": 0.63,
+      "end": 0.686
+    },
+    {
+      "seg": "01_hook",
+      "text": "chamada",
+      "start": 0.698,
+      "end": 1.118
+    },
+    {
+      "seg": "01_hook",
+      "text": "no",
+      "start": 1.13,
+      "end": 1.22
+    },
+    {
+      "seg": "01_hook",
+      "text": "Discord",
+      "start": 1.232,
+      "end": 1.823
+    },
+    {
+      "seg": "01_hook",
+      "text": "e",
+      "start": 2.039,
+      "end": 2.118
+    },
+    {
+      "seg": "01_hook",
+      "text": "perde",
+      "start": 2.13,
+      "end": 2.459
+    },
+    {
+      "seg": "01_hook",
+      "text": "até",
+      "start": 2.47,
+      "end": 2.664
+    },
+    {
+      "seg": "01_hook",
+      "text": "trinta",
+      "start": 2.698,
+      "end": 3.027
+    },
+    {
+      "seg": "01_hook",
+      "text": "FPS",
+      "start": 3.039,
+      "end": 3.72
+    },
+    {
+      "seg": "01_hook",
+      "text": "sem",
+      "start": 3.732,
+      "end": 3.948
+    },
+    {
+      "seg": "01_hook",
+      "text": "nem",
+      "start": 3.959,
+      "end": 4.095
+    },
+    {
+      "seg": "01_hook",
+      "text": "perceber",
+      "start": 4.107,
+      "end": 4.618
+    },
+    {
+      "seg": "02_prob1",
+      "text": "Por",
+      "start": 5.073,
+      "end": 5.21
+    },
+    {
+      "seg": "02_prob1",
+      "text": "padrão",
+      "start": 5.221,
+      "end": 5.676
+    },
+    {
+      "seg": "02_prob1",
+      "text": "o",
+      "start": 5.971,
+      "end": 6.017
+    },
+    {
+      "seg": "02_prob1",
+      "text": "aplicativo",
+      "start": 6.028,
+      "end": 6.619
+    },
+    {
+      "seg": "02_prob1",
+      "text": "liga",
+      "start": 6.63,
+      "end": 6.948
+    },
+    {
+      "seg": "02_prob1",
+      "text": "duas",
+      "start": 6.96,
+      "end": 7.21
+    },
+    {
+      "seg": "02_prob1",
+      "text": "funções",
+      "start": 7.221,
+      "end": 7.653
+    },
+    {
+      "seg": "02_prob1",
+      "text": "pesadas",
+      "start": 7.664,
+      "end": 8.198
+    },
+    {
+      "seg": "02_prob1",
+      "text": "que",
+      "start": 8.21,
+      "end": 8.335
+    },
+    {
+      "seg": "02_prob1",
+      "text": "usam",
+      "start": 8.346,
+      "end": 8.664
+    },
+    {
+      "seg": "02_prob1",
+      "text": "a",
+      "start": 8.676,
+      "end": 8.721
+    },
+    {
+      "seg": "02_prob1",
+      "text": "sua",
+      "start": 8.733,
+      "end": 8.914
+    },
+    {
+      "seg": "02_prob1",
+      "text": "placa",
+      "start": 8.926,
+      "end": 9.244
+    },
+    {
+      "seg": "02_prob1",
+      "text": "de",
+      "start": 9.255,
+      "end": 9.358
+    },
+    {
+      "seg": "02_prob1",
+      "text": "vídeo",
+      "start": 9.369,
+      "end": 9.698
+    },
+    {
+      "seg": "02_prob1",
+      "text": "enquanto",
+      "start": 9.721,
+      "end": 10.073
+    },
+    {
+      "seg": "02_prob1",
+      "text": "você",
+      "start": 10.085,
+      "end": 10.346
+    },
+    {
+      "seg": "02_prob1",
+      "text": "joga",
+      "start": 10.358,
+      "end": 10.744
+    },
+    {
+      "seg": "03_prob2",
+      "text": "Mesmo",
+      "start": 11.079,
+      "end": 11.454
+    },
+    {
+      "seg": "03_prob2",
+      "text": "quando",
+      "start": 11.466,
+      "end": 11.659
+    },
+    {
+      "seg": "03_prob2",
+      "text": "o",
+      "start": 11.67,
+      "end": 11.704
+    },
+    {
+      "seg": "03_prob2",
+      "text": "jogo",
+      "start": 11.716,
+      "end": 12.023
+    },
+    {
+      "seg": "03_prob2",
+      "text": "parece",
+      "start": 12.034,
+      "end": 12.386
+    },
+    {
+      "seg": "03_prob2",
+      "text": "leve",
+      "start": 12.398,
+      "end": 12.773
+    },
+    {
+      "seg": "03_prob2",
+      "text": "isso",
+      "start": 12.989,
+      "end": 13.159
+    },
+    {
+      "seg": "03_prob2",
+      "text": "cria",
+      "start": 13.17,
+      "end": 13.398
+    },
+    {
+      "seg": "03_prob2",
+      "text": "aquelas",
+      "start": 13.409,
+      "end": 13.716
+    },
+    {
+      "seg": "03_prob2",
+      "text": "travadinhas",
+      "start": 13.727,
+      "end": 14.307
+    },
+    {
+      "seg": "03_prob2",
+      "text": "secas",
+      "start": 14.318,
+      "end": 14.659
+    },
+    {
+      "seg": "03_prob2",
+      "text": "bem",
+      "start": 14.67,
+      "end": 14.875
+    },
+    {
+      "seg": "03_prob2",
+      "text": "na",
+      "start": 14.886,
+      "end": 15
+    },
+    {
+      "seg": "03_prob2",
+      "text": "hora",
+      "start": 15.011,
+      "end": 15.216
+    },
+    {
+      "seg": "03_prob2",
+      "text": "da",
+      "start": 15.227,
+      "end": 15.329
+    },
+    {
+      "seg": "03_prob2",
+      "text": "trocação",
+      "start": 15.341,
+      "end": 15.898
+    },
+    {
+      "seg": "04_tut1",
+      "text": "Pra",
+      "start": 16.273,
+      "end": 16.41
+    },
+    {
+      "seg": "04_tut1",
+      "text": "resolver",
+      "start": 16.421,
+      "end": 16.853
+    },
+    {
+      "seg": "04_tut1",
+      "text": "em",
+      "start": 16.864,
+      "end": 16.967
+    },
+    {
+      "seg": "04_tut1",
+      "text": "dez",
+      "start": 16.978,
+      "end": 17.194
+    },
+    {
+      "seg": "04_tut1",
+      "text": "segundos",
+      "start": 17.205,
+      "end": 17.773
+    },
+    {
+      "seg": "04_tut1",
+      "text": "abre",
+      "start": 17.864,
+      "end": 18.046
+    },
+    {
+      "seg": "04_tut1",
+      "text": "as",
+      "start": 18.058,
+      "end": 18.148
+    },
+    {
+      "seg": "04_tut1",
+      "text": "configurações",
+      "start": 18.16,
+      "end": 18.933
+    },
+    {
+      "seg": "04_tut1",
+      "text": "do",
+      "start": 18.944,
+      "end": 19.023
+    },
+    {
+      "seg": "04_tut1",
+      "text": "aplicativo",
+      "start": 19.035,
+      "end": 19.728
+    },
+    {
+      "seg": "04_tut1",
+      "text": "vai",
+      "start": 19.978,
+      "end": 20.137
+    },
+    {
+      "seg": "04_tut1",
+      "text": "em",
+      "start": 20.148,
+      "end": 20.239
+    },
+    {
+      "seg": "04_tut1",
+      "text": "Avançado",
+      "start": 20.251,
+      "end": 20.842
+    },
+    {
+      "seg": "04_tut1",
+      "text": "e",
+      "start": 20.853,
+      "end": 20.91
+    },
+    {
+      "seg": "04_tut1",
+      "text": "desliga",
+      "start": 20.921,
+      "end": 21.41
+    },
+    {
+      "seg": "04_tut1",
+      "text": "a",
+      "start": 21.421,
+      "end": 21.455
+    },
+    {
+      "seg": "04_tut1",
+      "text": "aceleração",
+      "start": 21.467,
+      "end": 22.023
+    },
+    {
+      "seg": "04_tut1",
+      "text": "de",
+      "start": 22.035,
+      "end": 22.137
+    },
+    {
+      "seg": "04_tut1",
+      "text": "hardware",
+      "start": 22.148,
+      "end": 22.592
+    },
+    {
+      "seg": "05_tut2",
+      "text": "Depois",
+      "start": 22.927,
+      "end": 23.268
+    },
+    {
+      "seg": "05_tut2",
+      "text": "entra",
+      "start": 23.28,
+      "end": 23.598
+    },
+    {
+      "seg": "05_tut2",
+      "text": "em",
+      "start": 23.609,
+      "end": 23.689
+    },
+    {
+      "seg": "05_tut2",
+      "text": "Sobreposição",
+      "start": 23.7,
+      "end": 24.427
+    },
+    {
+      "seg": "05_tut2",
+      "text": "de",
+      "start": 24.439,
+      "end": 24.552
+    },
+    {
+      "seg": "05_tut2",
+      "text": "Jogo",
+      "start": 24.564,
+      "end": 24.939
+    },
+    {
+      "seg": "05_tut2",
+      "text": "e",
+      "start": 24.95,
+      "end": 24.996
+    },
+    {
+      "seg": "05_tut2",
+      "text": "desliga",
+      "start": 25.007,
+      "end": 25.484
+    },
+    {
+      "seg": "05_tut2",
+      "text": "também",
+      "start": 25.496,
+      "end": 25.905
+    },
+    {
+      "seg": "05_tut2",
+      "text": "Reinicia",
+      "start": 26.139,
+      "end": 26.775
+    },
+    {
+      "seg": "05_tut2",
+      "text": "e",
+      "start": 26.787,
+      "end": 26.821
+    },
+    {
+      "seg": "05_tut2",
+      "text": "já",
+      "start": 26.832,
+      "end": 26.968
+    },
+    {
+      "seg": "05_tut2",
+      "text": "sente",
+      "start": 26.98,
+      "end": 27.309
+    },
+    {
+      "seg": "05_tut2",
+      "text": "a",
+      "start": 27.321,
+      "end": 27.355
+    },
+    {
+      "seg": "05_tut2",
+      "text": "diferença",
+      "start": 27.366,
+      "end": 28.002
+    },
+    {
+      "seg": "06_bridge",
+      "text": "Mas",
+      "start": 28.377,
+      "end": 28.502
+    },
+    {
+      "seg": "06_bridge",
+      "text": "atenção",
+      "start": 28.514,
+      "end": 29.093
+    },
+    {
+      "seg": "06_bridge",
+      "text": "se",
+      "start": 29.309,
+      "end": 29.4
+    },
+    {
+      "seg": "06_bridge",
+      "text": "o",
+      "start": 29.412,
+      "end": 29.457
+    },
+    {
+      "seg": "06_bridge",
+      "text": "seu",
+      "start": 29.468,
+      "end": 29.639
+    },
+    {
+      "seg": "06_bridge",
+      "text": "jogo",
+      "start": 29.65,
+      "end": 29.957
+    },
+    {
+      "seg": "06_bridge",
+      "text": "continua",
+      "start": 29.968,
+      "end": 30.389
+    },
+    {
+      "seg": "06_bridge",
+      "text": "engasgando",
+      "start": 30.4,
+      "end": 31.037
+    },
+    {
+      "seg": "06_bridge",
+      "text": "o",
+      "start": 31.196,
+      "end": 31.241
+    },
+    {
+      "seg": "06_bridge",
+      "text": "problema",
+      "start": 31.252,
+      "end": 31.662
+    },
+    {
+      "seg": "06_bridge",
+      "text": "raramente",
+      "start": 31.673,
+      "end": 32.241
+    },
+    {
+      "seg": "06_bridge",
+      "text": "é",
+      "start": 32.252,
+      "end": 32.287
+    },
+    {
+      "seg": "06_bridge",
+      "text": "só",
+      "start": 32.298,
+      "end": 32.502
+    },
+    {
+      "seg": "06_bridge",
+      "text": "um",
+      "start": 32.514,
+      "end": 32.616
+    },
+    {
+      "seg": "06_bridge",
+      "text": "aplicativo",
+      "start": 32.627,
+      "end": 33.321
+    },
+    {
+      "seg": "07_vortex",
+      "text": "O",
+      "start": 33.656,
+      "end": 33.736
+    },
+    {
+      "seg": "07_vortex",
+      "text": "sistema",
+      "start": 33.747,
+      "end": 34.168
+    },
+    {
+      "seg": "07_vortex",
+      "text": "da",
+      "start": 34.179,
+      "end": 34.304
+    },
+    {
+      "seg": "07_vortex",
+      "text": "Vórtex",
+      "start": 34.316,
+      "end": 34.793
+    },
+    {
+      "seg": "07_vortex",
+      "text": "Túni",
+      "start": 34.804,
+      "end": 35.066
+    },
+    {
+      "seg": "07_vortex",
+      "text": "faz",
+      "start": 35.077,
+      "end": 35.236
+    },
+    {
+      "seg": "07_vortex",
+      "text": "um",
+      "start": 35.247,
+      "end": 35.384
+    },
+    {
+      "seg": "07_vortex",
+      "text": "raio-x",
+      "start": 35.395,
+      "end": 35.85
+    },
+    {
+      "seg": "07_vortex",
+      "text": "grátis",
+      "start": 35.861,
+      "end": 36.247
+    },
+    {
+      "seg": "07_vortex",
+      "text": "em",
+      "start": 36.259,
+      "end": 36.441
+    },
+    {
+      "seg": "07_vortex",
+      "text": "trinta",
+      "start": 36.452,
+      "end": 36.736
+    },
+    {
+      "seg": "07_vortex",
+      "text": "segundos",
+      "start": 36.747,
+      "end": 37.145
+    },
+    {
+      "seg": "07_vortex",
+      "text": "e",
+      "start": 37.156,
+      "end": 37.259
+    },
+    {
+      "seg": "07_vortex",
+      "text": "mostra",
+      "start": 37.27,
+      "end": 37.634
+    },
+    {
+      "seg": "07_vortex",
+      "text": "cada",
+      "start": 37.656,
+      "end": 37.929
+    },
+    {
+      "seg": "07_vortex",
+      "text": "gargalo",
+      "start": 37.941,
+      "end": 38.35
+    },
+    {
+      "seg": "07_vortex",
+      "text": "escondido",
+      "start": 38.361,
+      "end": 38.884
+    },
+    {
+      "seg": "07_vortex",
+      "text": "na",
+      "start": 38.895,
+      "end": 38.986
+    },
+    {
+      "seg": "07_vortex",
+      "text": "sua",
+      "start": 38.997,
+      "end": 39.179
+    },
+    {
+      "seg": "07_vortex",
+      "text": "máquina",
+      "start": 39.191,
+      "end": 39.645
+    },
+    {
+      "seg": "08_save",
+      "text": "Salva",
+      "start": 40.02,
+      "end": 40.464
+    },
+    {
+      "seg": "08_save",
+      "text": "pra",
+      "start": 40.475,
+      "end": 40.611
+    },
+    {
+      "seg": "08_save",
+      "text": "fazer",
+      "start": 40.623,
+      "end": 40.952
+    },
+    {
+      "seg": "08_save",
+      "text": "antes",
+      "start": 40.975,
+      "end": 41.248
+    },
+    {
+      "seg": "08_save",
+      "text": "da",
+      "start": 41.259,
+      "end": 41.373
+    },
+    {
+      "seg": "08_save",
+      "text": "próxima",
+      "start": 41.384,
+      "end": 41.793
+    },
+    {
+      "seg": "08_save",
+      "text": "partida",
+      "start": 41.805,
+      "end": 42.35
+    },
+    {
+      "seg": "08_save",
+      "text": "e",
+      "start": 42.373,
+      "end": 42.441
+    },
+    {
+      "seg": "08_save",
+      "text": "manda",
+      "start": 42.452,
+      "end": 42.736
+    },
+    {
+      "seg": "08_save",
+      "text": "pro",
+      "start": 42.748,
+      "end": 42.895
+    },
+    {
+      "seg": "08_save",
+      "text": "amigo",
+      "start": 42.907,
+      "end": 43.293
+    },
+    {
+      "seg": "08_save",
+      "text": "que",
+      "start": 43.305,
+      "end": 43.395
+    },
+    {
+      "seg": "08_save",
+      "text": "tá",
+      "start": 43.407,
+      "end": 43.509
+    },
+    {
+      "seg": "08_save",
+      "text": "sempre",
+      "start": 43.52,
+      "end": 43.861
+    },
+    {
+      "seg": "08_save",
+      "text": "em",
+      "start": 43.873,
+      "end": 43.941
+    },
+    {
+      "seg": "08_save",
+      "text": "chamada",
+      "start": 43.952,
+      "end": 44.327
+    },
+    {
+      "seg": "08_save",
+      "text": "com",
+      "start": 44.339,
+      "end": 44.475
+    },
+    {
+      "seg": "08_save",
+      "text": "você",
+      "start": 44.486,
+      "end": 44.839
+    },
+    {
+      "seg": "09_cta",
+      "text": "E",
+      "start": 45.174,
+      "end": 45.243
+    },
+    {
+      "seg": "09_cta",
+      "text": "pra",
+      "start": 45.254,
+      "end": 45.39
+    },
+    {
+      "seg": "09_cta",
+      "text": "receber",
+      "start": 45.402,
+      "end": 45.799
+    },
+    {
+      "seg": "09_cta",
+      "text": "o",
+      "start": 45.811,
+      "end": 45.879
+    },
+    {
+      "seg": "09_cta",
+      "text": "raio-x",
+      "start": 45.89,
+      "end": 46.334
+    },
+    {
+      "seg": "09_cta",
+      "text": "grátis",
+      "start": 46.345,
+      "end": 46.72
+    },
+    {
+      "seg": "09_cta",
+      "text": "da",
+      "start": 46.731,
+      "end": 46.845
+    },
+    {
+      "seg": "09_cta",
+      "text": "Vórtex",
+      "start": 46.856,
+      "end": 47.299
+    },
+    {
+      "seg": "09_cta",
+      "text": "Túni",
+      "start": 47.311,
+      "end": 47.595
+    },
+    {
+      "seg": "09_cta",
+      "text": "no",
+      "start": 47.606,
+      "end": 47.697
+    },
+    {
+      "seg": "09_cta",
+      "text": "seu",
+      "start": 47.709,
+      "end": 47.856
+    },
+    {
+      "seg": "09_cta",
+      "text": "computador",
+      "start": 47.868,
+      "end": 48.493
+    },
+    {
+      "seg": "09_cta",
+      "text": "comenta",
+      "start": 48.606,
+      "end": 48.981
+    },
+    {
+      "seg": "09_cta",
+      "text": "Discord",
+      "start": 48.993,
+      "end": 49.47
+    },
+    {
+      "seg": "09_cta",
+      "text": "aqui",
+      "start": 49.481,
+      "end": 49.652
+    },
+    {
+      "seg": "09_cta",
+      "text": "embaixo",
+      "start": 49.663,
+      "end": 50.129
+    },
+    {
+      "seg": "09_cta",
+      "text": "que",
+      "start": 50.14,
+      "end": 50.22
+    },
+    {
+      "seg": "09_cta",
+      "text": "eu",
+      "start": 50.231,
+      "end": 50.299
+    },
+    {
+      "seg": "09_cta",
+      "text": "te",
+      "start": 50.311,
+      "end": 50.413
+    },
+    {
+      "seg": "09_cta",
+      "text": "chamo",
+      "start": 50.424,
+      "end": 50.709
+    },
+    {
+      "seg": "09_cta",
+      "text": "no",
+      "start": 50.72,
+      "end": 50.811
+    },
+    {
+      "seg": "09_cta",
+      "text": "privado",
+      "start": 50.822,
+      "end": 51.345
+    }
+  ]
+}

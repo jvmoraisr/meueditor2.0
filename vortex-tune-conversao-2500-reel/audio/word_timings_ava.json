@@ -1,0 +1,953 @@
+{
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "+10%",
+  "text": "Um cliente quase gastou dois mil e quinhentos reais em placa nova, porque o jogo dele não passava de oitenta FPS! Calma, não troca de peça ainda! Antes dele gastar um real, eu, que sou formado em Ciência da Computação, rodei um diagnóstico de verdade pra achar o gargalo real. Em trinta segundos, o programa da Vórtex Túni deu nota trinta e seis e achou quatro problemas escondidos: memória rodando capada, gravação oculta no fundo, placa de rede em economia, e seis programas pesados travando a CPU. Com um clique e cópia de segurança automática, a nota saltou pra noventa e quatro! E o mesmo computador foi de oitenta e quatro pra cento e sessenta e cinco FPS, sem trocar uma única peça! E o melhor: você faz esse raio-x de graça, sem alterar nada no seu computador. A versão completa é vitalícia, sem mensalidade, totalmente segura pros seus jogos, e ainda tem quinze dias de garantia. Já manda esse vídeo pro amigo que tá quase trocando de computador! E pra testar o raio-x grátis da Vórtex Túni hoje, comenta Vórtex aqui embaixo que eu te chamo no privado.",
+  "end": 57.693,
+  "words": [
+    {
+      "text": "Um",
+      "start": 0.045,
+      "end": 0.125
+    },
+    {
+      "text": "cliente",
+      "start": 0.136,
+      "end": 0.5
+    },
+    {
+      "text": "quase",
+      "start": 0.511,
+      "end": 0.818
+    },
+    {
+      "text": "gastou",
+      "start": 0.83,
+      "end": 1.136
+    },
+    {
+      "text": "dois",
+      "start": 1.148,
+      "end": 1.341
+    },
+    {
+      "text": "mil",
+      "start": 1.352,
+      "end": 1.477
+    },
+    {
+      "text": "e",
+      "start": 1.489,
+      "end": 1.523
+    },
+    {
+      "text": "quinhentos",
+      "start": 1.534,
+      "end": 1.932
+    },
+    {
+      "text": "reais",
+      "start": 1.943,
+      "end": 2.216
+    },
+    {
+      "text": "em",
+      "start": 2.216,
+      "end": 2.341
+    },
+    {
+      "text": "placa",
+      "start": 2.341,
+      "end": 2.625
+    },
+    {
+      "text": "nova",
+      "start": 2.636,
+      "end": 2.955
+    },
+    {
+      "text": "porque",
+      "start": 3.284,
+      "end": 3.511
+    },
+    {
+      "text": "o",
+      "start": 3.511,
+      "end": 3.568
+    },
+    {
+      "text": "jogo",
+      "start": 3.568,
+      "end": 3.807
+    },
+    {
+      "text": "dele",
+      "start": 3.807,
+      "end": 3.989
+    },
+    {
+      "text": "não",
+      "start": 4,
+      "end": 4.125
+    },
+    {
+      "text": "passava",
+      "start": 4.136,
+      "end": 4.534
+    },
+    {
+      "text": "de",
+      "start": 4.545,
+      "end": 4.602
+    },
+    {
+      "text": "oitenta",
+      "start": 4.602,
+      "end": 4.943
+    },
+    {
+      "text": "FPS",
+      "start": 4.943,
+      "end": 5.602
+    },
+    {
+      "text": "Calma",
+      "start": 5.955,
+      "end": 6.261
+    },
+    {
+      "text": "não",
+      "start": 6.67,
+      "end": 6.795
+    },
+    {
+      "text": "troca",
+      "start": 6.795,
+      "end": 7.068
+    },
+    {
+      "text": "de",
+      "start": 7.068,
+      "end": 7.136
+    },
+    {
+      "text": "peça",
+      "start": 7.136,
+      "end": 7.432
+    },
+    {
+      "text": "ainda",
+      "start": 7.443,
+      "end": 7.75
+    },
+    {
+      "text": "Antes",
+      "start": 8.08,
+      "end": 8.33
+    },
+    {
+      "text": "dele",
+      "start": 8.341,
+      "end": 8.534
+    },
+    {
+      "text": "gastar",
+      "start": 8.534,
+      "end": 8.864
+    },
+    {
+      "text": "um",
+      "start": 8.875,
+      "end": 8.943
+    },
+    {
+      "text": "real",
+      "start": 8.955,
+      "end": 9.33
+    },
+    {
+      "text": "eu",
+      "start": 9.659,
+      "end": 9.841
+    },
+    {
+      "text": "que",
+      "start": 10.159,
+      "end": 10.239
+    },
+    {
+      "text": "sou",
+      "start": 10.25,
+      "end": 10.386
+    },
+    {
+      "text": "formado",
+      "start": 10.398,
+      "end": 10.807
+    },
+    {
+      "text": "em",
+      "start": 10.818,
+      "end": 10.898
+    },
+    {
+      "text": "Ciência",
+      "start": 10.909,
+      "end": 11.284
+    },
+    {
+      "text": "da",
+      "start": 11.295,
+      "end": 11.364
+    },
+    {
+      "text": "Computação",
+      "start": 11.375,
+      "end": 11.989
+    },
+    {
+      "text": "rodei",
+      "start": 12.273,
+      "end": 12.5
+    },
+    {
+      "text": "um",
+      "start": 12.511,
+      "end": 12.568
+    },
+    {
+      "text": "diagnóstico",
+      "start": 12.58,
+      "end": 13.148
+    },
+    {
+      "text": "de",
+      "start": 13.159,
+      "end": 13.227
+    },
+    {
+      "text": "verdade",
+      "start": 13.239,
+      "end": 13.693
+    },
+    {
+      "text": "pra",
+      "start": 13.705,
+      "end": 13.818
+    },
+    {
+      "text": "achar",
+      "start": 13.83,
+      "end": 14.102
+    },
+    {
+      "text": "o",
+      "start": 14.114,
+      "end": 14.136
+    },
+    {
+      "text": "gargalo",
+      "start": 14.148,
+      "end": 14.545
+    },
+    {
+      "text": "real.",
+      "start": 14.557,
+      "end": 14.92
+    },
+    {
+      "text": "Em",
+      "start": 15.239,
+      "end": 15.352
+    },
+    {
+      "text": "trinta",
+      "start": 15.364,
+      "end": 15.58
+    },
+    {
+      "text": "segundos",
+      "start": 15.591,
+      "end": 16.08
+    },
+    {
+      "text": "o",
+      "start": 16.341,
+      "end": 16.375
+    },
+    {
+      "text": "programa",
+      "start": 16.386,
+      "end": 16.716
+    },
+    {
+      "text": "da",
+      "start": 16.716,
+      "end": 16.818
+    },
+    {
+      "text": "Vórtex",
+      "start": 16.83,
+      "end": 17.239
+    },
+    {
+      "text": "Túni",
+      "start": 17.25,
+      "end": 17.466
+    },
+    {
+      "text": "deu",
+      "start": 17.477,
+      "end": 17.602
+    },
+    {
+      "text": "nota",
+      "start": 17.614,
+      "end": 17.875
+    },
+    {
+      "text": "trinta",
+      "start": 17.886,
+      "end": 18.091
+    },
+    {
+      "text": "e",
+      "start": 18.102,
+      "end": 18.125
+    },
+    {
+      "text": "seis",
+      "start": 18.125,
+      "end": 18.375
+    },
+    {
+      "text": "e",
+      "start": 18.375,
+      "end": 18.466
+    },
+    {
+      "text": "achou",
+      "start": 18.477,
+      "end": 18.739
+    },
+    {
+      "text": "quatro",
+      "start": 18.75,
+      "end": 19.057
+    },
+    {
+      "text": "problemas",
+      "start": 19.068,
+      "end": 19.42
+    },
+    {
+      "text": "escondidos",
+      "start": 19.432,
+      "end": 20.125
+    },
+    {
+      "text": "memória",
+      "start": 20.466,
+      "end": 20.795
+    },
+    {
+      "text": "rodando",
+      "start": 20.807,
+      "end": 21.114
+    },
+    {
+      "text": "capada",
+      "start": 21.114,
+      "end": 21.58
+    },
+    {
+      "text": "gravação",
+      "start": 21.898,
+      "end": 22.341
+    },
+    {
+      "text": "oculta",
+      "start": 22.352,
+      "end": 22.659
+    },
+    {
+      "text": "no",
+      "start": 22.67,
+      "end": 22.75
+    },
+    {
+      "text": "fundo",
+      "start": 22.761,
+      "end": 23.114
+    },
+    {
+      "text": "placa",
+      "start": 23.455,
+      "end": 23.739
+    },
+    {
+      "text": "de",
+      "start": 23.75,
+      "end": 23.841
+    },
+    {
+      "text": "rede",
+      "start": 23.852,
+      "end": 24.125
+    },
+    {
+      "text": "em",
+      "start": 24.136,
+      "end": 24.216
+    },
+    {
+      "text": "economia",
+      "start": 24.227,
+      "end": 24.727
+    },
+    {
+      "text": "e",
+      "start": 25.102,
+      "end": 25.159
+    },
+    {
+      "text": "seis",
+      "start": 25.17,
+      "end": 25.398
+    },
+    {
+      "text": "programas",
+      "start": 25.409,
+      "end": 25.807
+    },
+    {
+      "text": "pesados",
+      "start": 25.807,
+      "end": 26.25
+    },
+    {
+      "text": "travando",
+      "start": 26.25,
+      "end": 26.625
+    },
+    {
+      "text": "a",
+      "start": 26.625,
+      "end": 26.648
+    },
+    {
+      "text": "CPU",
+      "start": 26.659,
+      "end": 27.091
+    },
+    {
+      "text": "Com",
+      "start": 27.443,
+      "end": 27.545
+    },
+    {
+      "text": "um",
+      "start": 27.557,
+      "end": 27.614
+    },
+    {
+      "text": "clique",
+      "start": 27.614,
+      "end": 27.898
+    },
+    {
+      "text": "e",
+      "start": 27.898,
+      "end": 27.943
+    },
+    {
+      "text": "cópia",
+      "start": 27.955,
+      "end": 28.25
+    },
+    {
+      "text": "de",
+      "start": 28.25,
+      "end": 28.318
+    },
+    {
+      "text": "segurança",
+      "start": 28.33,
+      "end": 28.761
+    },
+    {
+      "text": "automática",
+      "start": 28.761,
+      "end": 29.341
+    },
+    {
+      "text": "a",
+      "start": 29.716,
+      "end": 29.784
+    },
+    {
+      "text": "nota",
+      "start": 29.795,
+      "end": 30.068
+    },
+    {
+      "text": "saltou",
+      "start": 30.068,
+      "end": 30.455
+    },
+    {
+      "text": "pra",
+      "start": 30.466,
+      "end": 30.568
+    },
+    {
+      "text": "noventa",
+      "start": 30.568,
+      "end": 30.886
+    },
+    {
+      "text": "e",
+      "start": 30.898,
+      "end": 30.932
+    },
+    {
+      "text": "quatro",
+      "start": 30.932,
+      "end": 31.318
+    },
+    {
+      "text": "E",
+      "start": 31.67,
+      "end": 31.75
+    },
+    {
+      "text": "o",
+      "start": 31.761,
+      "end": 31.795
+    },
+    {
+      "text": "mesmo",
+      "start": 31.807,
+      "end": 32.08
+    },
+    {
+      "text": "computador",
+      "start": 32.08,
+      "end": 32.625
+    },
+    {
+      "text": "foi",
+      "start": 32.636,
+      "end": 32.795
+    },
+    {
+      "text": "de",
+      "start": 32.807,
+      "end": 32.886
+    },
+    {
+      "text": "oitenta",
+      "start": 32.898,
+      "end": 33.193
+    },
+    {
+      "text": "e",
+      "start": 33.205,
+      "end": 33.227
+    },
+    {
+      "text": "quatro",
+      "start": 33.239,
+      "end": 33.602
+    },
+    {
+      "text": "pra",
+      "start": 33.602,
+      "end": 33.75
+    },
+    {
+      "text": "cento",
+      "start": 33.761,
+      "end": 34.045
+    },
+    {
+      "text": "e",
+      "start": 34.045,
+      "end": 34.057
+    },
+    {
+      "text": "sessenta",
+      "start": 34.057,
+      "end": 34.375
+    },
+    {
+      "text": "e",
+      "start": 34.386,
+      "end": 34.409
+    },
+    {
+      "text": "cinco",
+      "start": 34.42,
+      "end": 34.682
+    },
+    {
+      "text": "FPS",
+      "start": 34.693,
+      "end": 35.227
+    },
+    {
+      "text": "sem",
+      "start": 35.67,
+      "end": 35.83
+    },
+    {
+      "text": "trocar",
+      "start": 35.841,
+      "end": 36.17
+    },
+    {
+      "text": "uma",
+      "start": 36.182,
+      "end": 36.341
+    },
+    {
+      "text": "única",
+      "start": 36.352,
+      "end": 36.614
+    },
+    {
+      "text": "peça",
+      "start": 36.625,
+      "end": 37.011
+    },
+    {
+      "text": "E",
+      "start": 37.364,
+      "end": 37.443
+    },
+    {
+      "text": "o",
+      "start": 37.455,
+      "end": 37.489
+    },
+    {
+      "text": "melhor",
+      "start": 37.5,
+      "end": 37.852
+    },
+    {
+      "text": "você",
+      "start": 38.159,
+      "end": 38.398
+    },
+    {
+      "text": "faz",
+      "start": 38.398,
+      "end": 38.591
+    },
+    {
+      "text": "esse",
+      "start": 38.602,
+      "end": 38.875
+    },
+    {
+      "text": "raio-x",
+      "start": 38.886,
+      "end": 39.318
+    },
+    {
+      "text": "de",
+      "start": 39.318,
+      "end": 39.386
+    },
+    {
+      "text": "graça",
+      "start": 39.398,
+      "end": 39.795
+    },
+    {
+      "text": "sem",
+      "start": 40.114,
+      "end": 40.25
+    },
+    {
+      "text": "alterar",
+      "start": 40.261,
+      "end": 40.625
+    },
+    {
+      "text": "nada",
+      "start": 40.636,
+      "end": 40.932
+    },
+    {
+      "text": "no",
+      "start": 40.932,
+      "end": 41.011
+    },
+    {
+      "text": "seu",
+      "start": 41.023,
+      "end": 41.182
+    },
+    {
+      "text": "computador",
+      "start": 41.193,
+      "end": 41.75
+    },
+    {
+      "text": "A",
+      "start": 42.068,
+      "end": 42.136
+    },
+    {
+      "text": "versão",
+      "start": 42.148,
+      "end": 42.489
+    },
+    {
+      "text": "completa",
+      "start": 42.5,
+      "end": 42.943
+    },
+    {
+      "text": "é",
+      "start": 42.943,
+      "end": 42.989
+    },
+    {
+      "text": "vitalícia",
+      "start": 43,
+      "end": 43.58
+    },
+    {
+      "text": "sem",
+      "start": 43.909,
+      "end": 44.08
+    },
+    {
+      "text": "mensalidade",
+      "start": 44.08,
+      "end": 44.773
+    },
+    {
+      "text": "totalmente",
+      "start": 45.114,
+      "end": 45.568
+    },
+    {
+      "text": "segura",
+      "start": 45.58,
+      "end": 45.92
+    },
+    {
+      "text": "pros",
+      "start": 45.92,
+      "end": 46.091
+    },
+    {
+      "text": "seus",
+      "start": 46.091,
+      "end": 46.261
+    },
+    {
+      "text": "jogos",
+      "start": 46.261,
+      "end": 46.648
+    },
+    {
+      "text": "e",
+      "start": 46.955,
+      "end": 47.034
+    },
+    {
+      "text": "ainda",
+      "start": 47.045,
+      "end": 47.318
+    },
+    {
+      "text": "tem",
+      "start": 47.33,
+      "end": 47.5
+    },
+    {
+      "text": "quinze",
+      "start": 47.5,
+      "end": 47.773
+    },
+    {
+      "text": "dias",
+      "start": 47.784,
+      "end": 48.034
+    },
+    {
+      "text": "de",
+      "start": 48.034,
+      "end": 48.091
+    },
+    {
+      "text": "garantia",
+      "start": 48.102,
+      "end": 48.659
+    },
+    {
+      "text": "Já",
+      "start": 49,
+      "end": 49.136
+    },
+    {
+      "text": "manda",
+      "start": 49.136,
+      "end": 49.386
+    },
+    {
+      "text": "esse",
+      "start": 49.398,
+      "end": 49.591
+    },
+    {
+      "text": "vídeo",
+      "start": 49.602,
+      "end": 49.886
+    },
+    {
+      "text": "pro",
+      "start": 49.898,
+      "end": 50.057
+    },
+    {
+      "text": "amigo",
+      "start": 50.068,
+      "end": 50.364
+    },
+    {
+      "text": "que",
+      "start": 50.375,
+      "end": 50.455
+    },
+    {
+      "text": "tá",
+      "start": 50.455,
+      "end": 50.568
+    },
+    {
+      "text": "quase",
+      "start": 50.58,
+      "end": 50.943
+    },
+    {
+      "text": "trocando",
+      "start": 50.955,
+      "end": 51.33
+    },
+    {
+      "text": "de",
+      "start": 51.341,
+      "end": 51.409
+    },
+    {
+      "text": "computador",
+      "start": 51.42,
+      "end": 52
+    },
+    {
+      "text": "E",
+      "start": 52.318,
+      "end": 52.364
+    },
+    {
+      "text": "pra",
+      "start": 52.364,
+      "end": 52.5
+    },
+    {
+      "text": "testar",
+      "start": 52.511,
+      "end": 52.875
+    },
+    {
+      "text": "o",
+      "start": 52.886,
+      "end": 52.932
+    },
+    {
+      "text": "raio-x",
+      "start": 52.943,
+      "end": 53.409
+    },
+    {
+      "text": "grátis",
+      "start": 53.42,
+      "end": 53.784
+    },
+    {
+      "text": "da",
+      "start": 53.795,
+      "end": 53.92
+    },
+    {
+      "text": "Vórtex",
+      "start": 53.932,
+      "end": 54.318
+    },
+    {
+      "text": "Túni",
+      "start": 54.33,
+      "end": 54.557
+    },
+    {
+      "text": "hoje",
+      "start": 54.568,
+      "end": 54.864
+    },
+    {
+      "text": "comenta",
+      "start": 55.227,
+      "end": 55.557
+    },
+    {
+      "text": "Vórtex",
+      "start": 55.568,
+      "end": 55.943
+    },
+    {
+      "text": "aqui",
+      "start": 55.955,
+      "end": 56.193
+    },
+    {
+      "text": "embaixo",
+      "start": 56.205,
+      "end": 56.648
+    },
+    {
+      "text": "que",
+      "start": 56.659,
+      "end": 56.739
+    },
+    {
+      "text": "eu",
+      "start": 56.75,
+      "end": 56.818
+    },
+    {
+      "text": "te",
+      "start": 56.83,
+      "end": 56.909
+    },
+    {
+      "text": "chamo",
+      "start": 56.909,
+      "end": 57.136
+    },
+    {
+      "text": "no",
+      "start": 57.148,
+      "end": 57.216
+    },
+    {
+      "text": "privado",
+      "start": 57.227,
+      "end": 57.693
+    }
+  ]
+}

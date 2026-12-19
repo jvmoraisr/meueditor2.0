@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=720, height=1280, initial-scale=1.0" />
+<title>VORTEX TUNE — O Discord está DESTRUINDO seu FPS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&family=JetBrains+Mono:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+  :root {
+    --carbon: #0A0B0E;
+    --card: #13161E;
+    --blurple: #5865F2;
+    --blurple-lt: #7987FF;
+    --orange: #FF3B1D;
+    --crimson: #FF2A4B;
+    --green: #00E676;
+    --volt: #D9FF00;
+    --text: #F5F7FA;
+    --muted: #98A1B5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 720px;
+    height: 1280px;
+    overflow: hidden;
+    background: var(--carbon);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    position: relative;
+    width: 720px;
+    height: 1280px;
+    overflow: hidden;
+    background: var(--carbon);
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+  }
+  .disp {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 720px;
+    height: 1280px;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+  }
+
+  /* =========================================================
+     SPATIAL BACKGROUNDS (ZERO FLAT DEAD BLACK)
+     ========================================================= */
+  .bg-carbon {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, rgba(255, 59, 29, 0.14) 0%, rgba(16, 20, 32, 0.78) 46%, #0A0B0E 88%);
+  }
+  .bg-carbon-blurple {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 44%, rgba(88, 101, 242, 0.28) 0%, rgba(255, 42, 75, 0.11) 36%, rgba(12, 15, 24, 0.88) 64%, #0A0B0E 92%);
+  }
+  .bg-carbon-cyber {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(0, 230, 118, 0.12) 0%, rgba(255, 59, 29, 0.10) 35%, rgba(14, 18, 28, 0.85) 66%, #0A0B0E 92%);
+  }
+  .bg-grid-corners {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 38px 38px;
+    mask-image: radial-gradient(circle at 50% 48%, rgba(0,0,0,0.14) 20%, rgba(0,0,0,0.92) 86%);
+    -webkit-mask-image: radial-gradient(circle at 50% 48%, rgba(0,0,0,0.14) 20%, rgba(0,0,0,0.92) 86%);
+  }
+  .bg-light-radial {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 46%, #F8FAFD 0%, #E4E8F0 58%, #C0C8D6 100%);
+  }
+  .bg-orange-tactical {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 44%, #FF4E2A 0%, #DF2A0F 56%, #8C1102 100%);
+  }
+
+  .vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 48%, transparent 56%, rgba(4, 5, 9, 0.62) 100%);
+    z-index: 38;
+    pointer-events: none;
+  }
+
+  .hud-corners {
+    position: absolute;
+    inset: 22px;
+    z-index: 39;
+    pointer-events: none;
+    opacity: 0.72;
+  }
+  .hud-corners::before, .hud-corners::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-color: rgba(255, 59, 29, 0.72);
+    border-style: solid;
+  }
+  .hud-corners::before { top: 0; left: 0; border-width: 2.5px 0 0 2.5px; }
+  .hud-corners::after { top: 0; right: 0; border-width: 2.5px 2.5px 0 0; }
+
+  /* =========================================================
+     DYNAMIC PT-BR CAPTIONS (Dual-Platform Safe: Reels + TikTok)
+     Top 6.6% - 18.2% | Horizontal margin 40px each side
+     ========================================================= */
+  #caption-zone {
+    position: absolute;
+    top: 84px;
+    left: 40px;
+    right: 40px;
+    height: 150px;
+    z-index: 55;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cap-cluster {
+    position: absolute;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .cap-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+    line-height: 1.02;
+    flex-wrap: nowrap;
+  }
+  .cap-word {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  .cap-sm { font-size: 31px; color: #FFFFFF; text-shadow: 0 3px 14px rgba(0,0,0,0.96); }
+  .cap-lg { font-size: 52px; color: #FFFFFF; text-shadow: 0 5px 18px rgba(0,0,0,0.98); }
+  .cap-red { font-size: 54px; color: #FF2A4B; text-shadow: 0 0 22px rgba(255,42,75,0.85), 0 4px 16px rgba(0,0,0,0.98); }
+  .cap-orange { font-size: 54px; color: #FF3B1D; text-shadow: 0 0 22px rgba(255,59,29,0.82), 0 4px 16px rgba(0,0,0,0.98); }
+  .cap-green { font-size: 54px; color: #00E676; text-shadow: 0 0 22px rgba(0,230,118,0.84), 0 4px 16px rgba(0,0,0,0.98); }
+  .cap-volt { font-size: 54px; color: #D9FF00; text-shadow: 0 0 22px rgba(217,255,0,0.80), 0 4px 16px rgba(0,0,0,0.98); }
+  .cap-blurple { font-size: 54px; color: #8B98FF; text-shadow: 0 0 24px rgba(88,101,242,0.92), 0 4px 16px rgba(0,0,0,0.98); }
+  /* Light Studio radial dark-ink tokens */
+  .cap-ink-sm { font-size: 31px; color: #242936; }
+  .cap-ink-lg { font-size: 52px; color: #0D1017; }
+  .cap-ink-red { font-size: 54px; color: #D91636; text-shadow: 0 2px 12px rgba(217,22,54,0.20); }
+  .cap-ink-blurple { font-size: 54px; color: #4752C4; }
+
+  /* =========================================================
+     ACT 1 (0.00s - 4.78s): SANDWICH HOOK + 3D VOICE ORB + FPS SIPHON
+     ========================================================= */
+  .hook-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 36px 270px;
+    z-index: 12;
+  }
+  .sw-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 76px;
+    line-height: 0.90;
+    text-transform: uppercase;
+    text-align: center;
+    color: #FFFFFF;
+    text-shadow: 0 6px 26px rgba(0,0,0,0.96);
+  }
+  .orb-stage {
+    position: relative;
+    width: 470px;
+    height: 455px;
+    margin: 12px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .voice-wave-ring {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2.5px solid rgba(88, 101, 242, 0.55);
+    pointer-events: none;
+  }
+  .orb-core {
+    position: relative;
+    width: 248px;
+    height: 248px;
+    border-radius: 58px;
+    background: linear-gradient(145deg, #7482FF 0%, #5865F2 42%, #3943B7 85%, #232A80 100%);
+    box-shadow:
+      0 26px 70px rgba(88, 101, 242, 0.58),
+      0 0 0 3px rgba(173, 182, 255, 0.32),
+      inset 0 12px 24px rgba(255, 255, 255, 0.36),
+      inset 0 -16px 28px rgba(14, 18, 56, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 14;
+  }
+  .orb-gloss {
+    position: absolute;
+    top: 12px;
+    left: 22px;
+    right: 22px;
+    height: 78px;
+    border-radius: 40px 40px 26px 26px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.0) 100%);
+    pointer-events: none;
+  }
+  .call-live-badge {
+    position: absolute;
+    top: -16px;
+    right: -28px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #13161E;
+    border: 2px solid #00E676;
+    color: #00E676;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 10px 26px rgba(0, 230, 118, 0.38);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    z-index: 20;
+  }
+  .live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #00E676;
+    box-shadow: 0 0 10px #00E676;
+  }
+  .fps-drain-hud {
+    position: relative;
+    margin-top: 22px;
+    width: 390px;
+    padding: 16px 22px;
+    border-radius: 18px;
+    background: rgba(15, 18, 27, 0.94);
+    border: 2px solid rgba(255, 42, 75, 0.65);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.82), 0 0 32px rgba(255, 42, 75, 0.25);
+    z-index: 18;
+  }
+  .fps-bar-track {
+    width: 100%;
+    height: 14px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.09);
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  .fps-bar-fill {
+    height: 100%;
+    width: 94%;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #00E676, #80FFBF);
+  }
+  .drain-spark {
+    position: absolute;
+    width: 7px;
+    height: 22px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #FF2A4B, rgba(255,42,75,0));
+    box-shadow: 0 0 12px #FF2A4B;
+    z-index: 13;
+    opacity: 0;
+  }
+
+  /* =========================================================
+     CIRCLE IRIS WIPE OVERLAY (100% Opaque, z: 26)
+     ========================================================= */
+  #iris-wipe {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 46%, #F8FAFD 0%, #E4E8F0 58%, #C0C8D6 100%);
+    clip-path: circle(0% at 50% 50%);
+    z-index: 26;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  /* =========================================================
+     ACT 2 (4.92s - 10.90s): LIGHT RADIAL + STAMP + GPU DRAIN CARD
+     ========================================================= */
+  .stamp-red {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-8deg);
+    padding: 14px 36px;
+    border: 7px solid #D91636;
+    background: rgba(255, 255, 255, 0.96);
+    color: #D91636;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 74px;
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: 0.015em;
+    box-shadow: 0 24px 60px rgba(217, 22, 54, 0.30), inset 0 0 0 4px rgba(217, 22, 54, 0.16);
+    z-index: 22;
+    opacity: 0;
+    white-space: nowrap;
+  }
+  .gpu-card {
+    position: absolute;
+    top: 266px;
+    left: 42px;
+    right: 42px;
+    background: #10131C;
+    border-radius: 22px;
+    border: 2px solid rgba(16, 19, 28, 0.25);
+    padding: 20px 22px 24px;
+    box-shadow: 0 28px 66px rgba(12, 17, 30, 0.36);
+    z-index: 16;
+    opacity: 0;
+  }
+  .gpu-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 235px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #08090D;
+    border: 1.5px solid rgba(255,255,255,0.08);
+    margin-bottom: 16px;
+  }
+  .gpu-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .gpu-split-bar {
+    width: 100%;
+    height: 36px;
+    border-radius: 10px;
+    background: #080A0F;
+    border: 1.5px solid rgba(255,255,255,0.12);
+    display: flex;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .gpu-bar-game {
+    width: 100%;
+    background: linear-gradient(90deg, #00B85C, #00E676);
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    color: #07130C;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .gpu-bar-stolen {
+    width: 0%;
+    background: repeating-linear-gradient(-45deg, #FF2A4B, #FF2A4B 10px, #C71432 10px, #C71432 20px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .villain-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: rgba(255, 42, 75, 0.12);
+    border: 1.5px solid rgba(255, 42, 75, 0.55);
+    margin-top: 10px;
+    opacity: 0;
+  }
+
+  /* =========================================================
+     ACT 3 (10.90s - 16.08s): TACTICAL ORANGE — 1% LOW STUTTER SPIKE
+     ========================================================= */
+  .stutter-card {
+    position: absolute;
+    top: 266px;
+    left: 42px;
+    right: 42px;
+    background: #10131C;
+    border-radius: 22px;
+    border: 2.5px solid rgba(255,255,255,0.16);
+    padding: 22px;
+    box-shadow: 0 28px 65px rgba(70, 8, 0, 0.55);
+    z-index: 16;
+  }
+  .stutter-chart-box {
+    position: relative;
+    width: 100%;
+    height: 235px;
+    border-radius: 14px;
+    background: #080A0F;
+    border: 1.5px solid rgba(255,255,255,0.09);
+    overflow: hidden;
+    margin: 14px 0 18px;
+  }
+  .game-chip-row {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+  }
+  .game-chip {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 13px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.12);
+  }
+  .game-chip img {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    object-fit: cover;
+  }
+  .stamp-stutter {
+    position: absolute;
+    top: 56%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-7deg);
+    padding: 12px 30px;
+    border: 6px solid #D9FF00;
+    background: rgba(10, 11, 14, 0.96);
+    color: #D9FF00;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 62px;
+    font-weight: 900;
+    line-height: 0.92;
+    white-space: nowrap;
+    box-shadow: 0 20px 55px rgba(0,0,0,0.85), 0 0 30px rgba(217,255,0,0.35);
+    z-index: 25;
+    opacity: 0;
+  }
+
+  /* =========================================================
+     ACT 4 (16.08s - 28.18s): DISCORD SETTINGS KINETIC TUTORIAL
+     ========================================================= */
+  .ghost-bg-word {
+    position: absolute;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 190px;
+    line-height: 0.88;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(88, 101, 242, 0.14);
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .disc-window {
+    position: absolute;
+    top: 266px;
+    left: 38px;
+    right: 38px;
+    height: 556px;
+    border-radius: 18px;
+    background: #313338;
+    border: 2px solid rgba(121, 135, 255, 0.42);
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.90), 0 0 38px rgba(88, 101, 242, 0.22);
+    overflow: hidden;
+    z-index: 16;
+    display: flex;
+    flex-direction: column;
+    transform-origin: 55% 48%;
+  }
+  .disc-titlebar {
+    height: 38px;
+    background: #1E1F22;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .disc-body {
+    flex: 1;
+    display: flex;
+    position: relative;
+  }
+  .disc-sidebar {
+    width: 192px;
+    background: #2B2D31;
+    padding: 16px 10px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .disc-cat {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: #949BA4;
+    padding: 6px 10px 3px;
+  }
+  .disc-nav-item {
+    padding: 10px 11px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #B5BAC1;
+    background: transparent;
+    transition: none;
+  }
+  .disc-nav-item.active {
+    background: #404249;
+    color: #FFFFFF;
+  }
+  .disc-content {
+    flex: 1;
+    padding: 20px 20px;
+    position: relative;
+  }
+  .disc-panel {
+    position: absolute;
+    inset: 20px;
+  }
+  .disc-setting-box {
+    margin-top: 14px;
+    padding: 16px 16px;
+    border-radius: 12px;
+    background: #232428;
+    border: 2px solid rgba(255,255,255,0.09);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .disc-toggle {
+    position: relative;
+    width: 58px;
+    height: 32px;
+    border-radius: 999px;
+    background: #5865F2;
+    flex-shrink: 0;
+    box-shadow: 0 0 14px rgba(88, 101, 242, 0.55);
+  }
+  .disc-knob {
+    position: absolute;
+    top: 4px;
+    left: 30px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+  }
+  .disc-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .win-cursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 34px;
+    height: 34px;
+    z-index: 30;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.85));
+    opacity: 0;
+  }
+  .click-ripple {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 3px solid #00E676;
+    pointer-events: none;
+    z-index: 28;
+    opacity: 0;
+  }
+  .tut-victory-bar {
+    position: absolute;
+    top: 842px;
+    left: 52px;
+    right: 52px;
+    padding: 15px 20px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(0, 230, 118, 0.20), rgba(0, 184, 92, 0.10));
+    border: 2px solid #00E676;
+    text-align: center;
+    box-shadow: 0 16px 40px rgba(0, 230, 118, 0.24);
+    z-index: 20;
+    opacity: 0;
+  }
+
+  /* =========================================================
+     ACT 5 (28.18s - 33.48s): MULTI-BOTTLENECK BRIDGE
+     ========================================================= */
+  .bridge-wrap {
+    position: absolute;
+    top: 260px;
+    left: 44px;
+    right: 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    z-index: 16;
+  }
+  .bridge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: rgba(19, 22, 30, 0.96);
+    border: 2px solid rgba(255, 42, 75, 0.58);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.72);
+    opacity: 0;
+  }
+  .bridge-row.ok {
+    border-color: rgba(0, 230, 118, 0.72);
+    background: rgba(14, 32, 24, 0.96);
+  }
+
+  /* =========================================================
+     ACT 6 (33.48s - 39.84s): VORTEX TUNE ENGINE REAL X-RAY
+     ========================================================= */
+  .engine-wrap {
+    position: absolute;
+    top: 262px;
+    left: 36px;
+    right: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 16;
+  }
+  .engine-frame {
+    position: relative;
+    width: 100%;
+    height: 326px;
+    padding: 6px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #0B0D13;
+    border: 2.5px solid #FF3B1D;
+    box-shadow: 0 28px 70px rgba(0,0,0,0.88), 0 0 36px rgba(255, 59, 29, 0.30);
+  }
+  .engine-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    border-radius: 12px;
+    display: block;
+  }
+  .scan-laser {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 6px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, rgba(0,230,118,0.75), rgba(217,255,0,0.85), rgba(0,230,118,0.75), transparent);
+    box-shadow: 0 0 14px 3px rgba(0, 230, 118, 0.36);
+    z-index: 22;
+    opacity: 0;
+  }
+  .engine-callout-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .engine-kpi {
+    padding: 15px 14px;
+    border-radius: 14px;
+    background: rgba(19, 22, 30, 0.96);
+    border: 1.5px solid rgba(255,255,255,0.14);
+    text-align: center;
+    opacity: 0;
+  }
+  .engine-free-pill {
+    width: 100%;
+    margin-top: 14px;
+    padding: 15px 18px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(217,255,0,0.18), rgba(0,230,118,0.14));
+    border: 2px solid #D9FF00;
+    text-align: center;
+    box-shadow: 0 14px 36px rgba(217,255,0,0.18);
+    opacity: 0;
+  }
+
+  /* =========================================================
+     ACT 7 (39.84s - 45.00s): SALVA + MANDA PRO DUO (SHARE-BAIT)
+     ========================================================= */
+  .save-wrap {
+    position: absolute;
+    top: 266px;
+    left: 44px;
+    right: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 16;
+  }
+  .save-icon-badge {
+    width: 96px;
+    height: 96px;
+    border-radius: 26px;
+    background: linear-gradient(145deg, #FF4D29, #C9220C);
+    border: 2.5px solid #FFAA94;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 18px 46px rgba(255, 59, 29, 0.48);
+  }
+  .save-box {
+    width: 100%;
+    margin-top: 18px;
+    padding: 20px 22px;
+    border-radius: 18px;
+    background: rgba(16, 20, 29, 0.96);
+    border: 2px solid rgba(255, 59, 29, 0.72);
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85);
+  }
+  .share-duo-card {
+    width: 100%;
+    margin-top: 16px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #17271E, #0F1E18);
+    border: 2.5px solid #00E676;
+    box-shadow: 0 20px 48px rgba(0, 230, 118, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    opacity: 0;
+  }
+
+  /* =========================================================
+     ACT 8 (45.00s - 52.60s): RACK-FOCUS VIRAL CONVERSION CTA
+     ========================================================= */
+  .cta-wrap {
+    position: absolute;
+    top: 256px;
+    left: 44px;
+    right: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 24;
+  }
+  .emblem-orbit {
+    position: relative;
+    width: 136px;
+    height: 136px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .orbit-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2.5px dashed rgba(255, 59, 29, 0.88);
+    box-shadow: 0 0 28px rgba(255, 59, 29, 0.48);
+  }
+  .emblem-img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2.5px solid #FF3B1D;
+    box-shadow: 0 0 28px rgba(255, 59, 29, 0.68);
+  }
+  .cta-card-xray {
+    width: 100%;
+    max-width: 580px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: rgba(16, 20, 30, 0.96);
+    border: 2.5px solid #D9FF00;
+    box-shadow: 0 18px 46px rgba(0,0,0,0.85), 0 0 28px rgba(217,255,0,0.22);
+    margin-bottom: 16px;
+  }
+  .cta-card-comment {
+    width: 100%;
+    max-width: 580px;
+    padding: 20px 22px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #FF3B1D 0%, #D9230F 100%);
+    border: 2.5px solid #FFA387;
+    box-shadow: 0 18px 48px rgba(255,59,29,0.55), 0 0 38px rgba(255,59,29,0.45);
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-width="720" data-height="1280" data-fps="30" data-duration="52.6">
+
+  <!-- MASTER STEREO AUDIO (Ear-Verified PT-BR +10% + Synthwave + Synced Foley) -->
+  <audio id="master-audio" src="./audio/audio_master.mp3" data-start="0" data-duration="52.6" data-volume="1"></audio>
+
+  <!-- =========================================================
+       ACT 1 (0.00s - 4.78s): SANDWICH HOOK — 3D VOICE ORB + FPS DRAIN
+       ========================================================= -->
+  <div id="scene-hook" class="scene" style="z-index: 10;">
+    <div class="bg-carbon-blurple"></div>
+    <div class="bg-grid-corners"></div>
+
+    <div class="hook-wrap">
+      <div id="hk-top" class="sw-text">
+        O <span style="color:#8B98FF; text-shadow:0 0 30px rgba(88,101,242,0.95);">DISCORD</span> TÁ
+      </div>
+
+      <div id="hk-orb-stage" class="orb-stage">
+        <!-- Concentric animated voice waves -->
+        <div id="wave-1" class="voice-wave-ring" style="width:270px; height:270px;"></div>
+        <div id="wave-2" class="voice-wave-ring" style="width:335px; height:335px; opacity:0.45;"></div>
+
+        <!-- Crimson FPS siphon sparks -->
+        <div id="spk-1" class="drain-spark" style="top:248px; left:175px;"></div>
+        <div id="spk-2" class="drain-spark" style="top:248px; left:232px;"></div>
+        <div id="spk-3" class="drain-spark" style="top:248px; left:288px;"></div>
+
+        <!-- Glossy 3D Voice/Gaming Chat Emblem -->
+        <div id="hk-orb" class="orb-core">
+          <div class="orb-gloss"></div>
+          <div id="hk-call-pill" class="call-live-badge">
+            <span class="live-dot"></span> EM CALL
+          </div>
+          <!-- Crisp stylized gaming voice-controller/headset SVG -->
+          <svg width="142" height="142" viewBox="0 0 128 128" fill="none" style="position:relative; z-index:4; filter:drop-shadow(0 8px 16px rgba(15,18,52,0.55));">
+            <!-- Headset arch -->
+            <path d="M24 66C24 41.7 41.9 24 64 24C86.1 24 104 41.7 104 66" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+            <!-- Main rounded gaming voice mask -->
+            <path d="M31 54C31 44 43 38 64 38C85 38 97 44 97 54L103 82C105 91 96 99 86 96L77 92L72 86H56L51 92L42 96C32 99 23 91 25 82L31 54Z" fill="#FFFFFF"/>
+            <!-- Expressive glowing eyes -->
+            <circle cx="49" cy="68" r="8.5" fill="#3943B7"/>
+            <circle cx="79" cy="68" r="8.5" fill="#3943B7"/>
+            <circle cx="46.5" cy="65.5" r="2.6" fill="#A5B0FF"/>
+            <circle cx="76.5" cy="65.5" r="2.6" fill="#A5B0FF"/>
+            <!-- Ear cups -->
+            <rect x="14" y="58" width="12" height="28" rx="6" fill="#DCE1FF"/>
+            <rect x="102" y="58" width="12" height="28" rx="6" fill="#DCE1FF"/>
+          </svg>
+        </div>
+
+        <!-- Live FPS Siphon HUD -->
+        <div id="hk-fps-hud" class="fps-drain-hud">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;">
+            <span class="mono" style="font-size:13px; color:#98A1B5;">FPS EM PARTIDA</span>
+            <span id="hk-fps-delta" class="mono" style="font-size:13px; color:#FF2A4B; background:rgba(255,42,75,0.18); border:1px solid #FF2A4B; padding:3px 9px; border-radius:6px; opacity:0;">-30 FPS ROUBADOS</span>
+          </div>
+          <div style="display:flex; align-items:baseline; justify-content:space-between; margin-top:4px;">
+            <div id="hk-fps-num" class="disp tabular" style="font-size:66px; line-height:0.92; color:#00E676;">240 FPS</div>
+            <div class="mono" style="font-size:12px; color:#FF8A9B;">GPU DRENADA ▼</div>
+          </div>
+          <div class="fps-bar-track">
+            <div id="hk-fps-fill" class="fps-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="hk-bot" class="sw-text" style="font-size:74px;">
+        ROUBANDO SEU <span style="color:#FF2A4B; text-shadow:0 0 28px rgba(255,42,75,0.92);">FPS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CIRCLE IRIS WIPE OVERLAY -->
+  <div id="iris-wipe"></div>
+
+  <!-- =========================================================
+       ACT 2 (4.92s - 10.90s): LIGHT RADIAL + STAMP + GPU DRAIN CARD
+       ========================================================= -->
+  <div id="scene-light" class="scene" style="z-index: 28;">
+    <div class="bg-light-radial"></div>
+
+    <!-- Slanted Red Stamp Slam -->
+    <div id="stamp-gpu" class="stamp-red">COMENDO SUA GPU</div>
+
+    <!-- Real 3D GPU Split Telemetry Card -->
+    <div id="gpu-card" class="gpu-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <span class="mono" style="font-size:13px; color:#98A1B5;">USO DA PLACA DE VÍDEO</span>
+        <span class="mono" style="font-size:12px; color:#FF2A4B; background:rgba(255,42,75,0.16); border:1px solid #FF2A4B; padding:4px 10px; border-radius:6px;">2º PLANO ATIVO</span>
+      </div>
+
+      <div class="gpu-img-wrap">
+        <img src="./media/hardware_gpu_3d.jpg" alt="Placa de Vídeo" />
+        <div style="position:absolute; inset:0; background:linear-gradient(180deg, transparent 52%, rgba(8,10,15,0.92) 100%);"></div>
+        <div style="position:absolute; bottom:12px; left:14px; right:14px; display:flex; justify-content:space-between; align-items:center;">
+          <span class="mono" style="font-size:12px; color:#FFFFFF;">SUA PLACA DE VÍDEO</span>
+          <span id="gpu-pct-stolen" class="mono tabular" style="font-size:13px; color:#FF2A4B;">0% DESPERDIÇADO</span>
+        </div>
+      </div>
+
+      <!-- Animated GPU Load Split Bar -->
+      <div class="gpu-split-bar">
+        <div id="gpu-bar-game" class="gpu-bar-game">JOGO: 100%</div>
+        <div id="gpu-bar-stolen" class="gpu-bar-stolen">DISCORD</div>
+      </div>
+
+      <!-- 2 Heavy Villain Functions -->
+      <div id="vil-1" class="villain-pill">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="mono" style="font-size:12px; background:#FF2A4B; color:#FFF; padding:3px 7px; border-radius:5px;">01</span>
+          <span style="font-size:17px; font-weight:700; color:#FFFFFF;">Aceleração de Hardware</span>
+        </div>
+        <span class="mono" style="font-size:12px; color:#FF8A9B;">LIGADA</span>
+      </div>
+
+      <div id="vil-2" class="villain-pill">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="mono" style="font-size:12px; background:#FF2A4B; color:#FFF; padding:3px 7px; border-radius:5px;">02</span>
+          <span style="font-size:17px; font-weight:700; color:#FFFFFF;">Sobreposição de Jogo (Overlay)</span>
+        </div>
+        <span class="mono" style="font-size:12px; color:#FF8A9B;">LIGADA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 3 (10.90s - 16.08s): TACTICAL ORANGE — 1% LOW STUTTER SPIKE
+       ========================================================= -->
+  <div id="scene-stutter" class="scene" style="z-index: 29;">
+    <div class="bg-orange-tactical"></div>
+    <div class="bg-grid-corners"></div>
+
+    <div id="stutter-card" class="stutter-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div class="mono" style="font-size:12px; color:#98A1B5;">TELEMETRIA EM PARTIDA</div>
+          <div class="disp" style="font-size:40px; color:#FFFFFF; line-height:1;">QUEDA NO <span style="color:#FF2A4B;">1% LOW</span></div>
+        </div>
+        <div style="text-align:right;">
+          <div class="mono" style="font-size:11px; color:#FF8A9B;">MÍNIMO REAL</div>
+          <div id="stut-val" class="disp tabular" style="font-size:46px; color:#00E676; line-height:0.95;">198 FPS</div>
+        </div>
+      </div>
+
+      <!-- Live SVG Frametime Stutter Graph -->
+      <div class="stutter-chart-box">
+        <svg width="100%" height="100%" viewBox="0 0 580 235" preserveAspectRatio="none">
+          <!-- Grid lines -->
+          <line x1="0" y1="58" x2="580" y2="58" stroke="rgba(255,255,255,0.08)" stroke-dasharray="5 5"/>
+          <line x1="0" y1="118" x2="580" y2="118" stroke="rgba(255,255,255,0.08)" stroke-dasharray="5 5"/>
+          <line x1="0" y1="178" x2="580" y2="178" stroke="rgba(255,42,75,0.28)" stroke-dasharray="5 5"/>
+          <!-- Smooth high FPS line turning into severe crimson drops -->
+          <path id="stut-path"
+            d="M 0 64 L 68 62 L 130 66 L 175 63 L 205 196 L 235 72 L 298 68 L 332 204 L 364 74 L 420 70 L 456 210 L 488 76 L 580 74"
+            fill="none" stroke="url(#stutGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="stutGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00E676"/>
+              <stop offset="45%" stop-color="#FF9F1C"/>
+              <stop offset="100%" stop-color="#FF2A4B"/>
+            </linearGradient>
+          </defs>
+          <!-- Spike highlight dots -->
+          <circle id="sp-dot-1" cx="205" cy="196" r="10" fill="#FF2A4B" opacity="0"/>
+          <circle id="sp-dot-2" cx="332" cy="204" r="10" fill="#FF2A4B" opacity="0"/>
+          <circle id="sp-dot-3" cx="456" cy="210" r="11" fill="#FF2A4B" opacity="0"/>
+        </svg>
+        <div class="mono" style="position:absolute; top:10px; left:14px; font-size:11px; color:#00E676;">200+ FPS (LISO)</div>
+        <div class="mono" style="position:absolute; bottom:10px; left:14px; font-size:11px; color:#FF2A4B;">48 FPS (ENGASGO SECO!)</div>
+      </div>
+
+      <!-- Competitive Games Impacted -->
+      <div class="game-chip-row">
+        <div class="game-chip">
+          <img src="./media/icon_valorant.jpg" alt="Valorant" />
+          <span class="mono" style="font-size:12px; color:#FFFFFF;">VALORANT</span>
+        </div>
+        <div class="game-chip">
+          <img src="./media/icon_cs2.jpg" alt="CS2" />
+          <span class="mono" style="font-size:12px; color:#FFFFFF;">CS2</span>
+        </div>
+        <div class="game-chip">
+          <img src="./media/icon_fortnite.jpg" alt="Fortnite" />
+          <span class="mono" style="font-size:12px; color:#FFFFFF;">FORTNITE</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="stamp-stutter" class="stamp-stutter">TRAVADA NA TROCAÇÃO</div>
+  </div>
+
+  <!-- =========================================================
+       ACT 4 (16.08s - 28.18s): DISCORD SETTINGS KINETIC TUTORIAL
+       ========================================================= -->
+  <div id="scene-tut" class="scene" style="z-index: 30;">
+    <div class="bg-carbon-blurple"></div>
+    <div class="bg-grid-corners"></div>
+
+    <!-- Kinetic Ghost Outline Typography -->
+    <div id="ghost-d1" class="ghost-bg-word" style="top:205px; left:-60px;">DISCORD</div>
+    <div id="ghost-d2" class="ghost-bg-word" style="top:770px; right:-60px;">+30 FPS</div>
+
+    <!-- Faithful Discord Dark UI Window -->
+    <div id="disc-win" class="disc-window">
+      <div class="disc-titlebar">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="width:10px; height:10px; border-radius:50%; background:#5865F2; display:inline-block;"></span>
+          <span class="mono" style="font-size:11.5px; color:#DBDEE1;">DISCORD — CONFIGURAÇÕES DE USUÁRIO</span>
+        </div>
+        <div style="display:flex; gap:7px;">
+          <span style="width:10px; height:10px; border-radius:50%; background:#4E5058;"></span>
+          <span style="width:10px; height:10px; border-radius:50%; background:#4E5058;"></span>
+          <span style="width:10px; height:10px; border-radius:50%; background:#ED4245;"></span>
+        </div>
+      </div>
+
+      <div class="disc-body">
+        <!-- Left Sidebar -->
+        <div class="disc-sidebar">
+          <div class="disc-cat">CONFIG. DO APP</div>
+          <div class="disc-nav-item">Aparência</div>
+          <div class="disc-nav-item">Voz e Vídeo</div>
+          <div id="nav-avancado" class="disc-nav-item">Avançado</div>
+          <div class="disc-cat" style="margin-top:12px;">CONFIG. DE ATIVIDADE</div>
+          <div id="nav-overlay" class="disc-nav-item">Sobreposição de Jogo</div>
+          <div class="disc-nav-item">Jogos Registrados</div>
+        </div>
+
+        <!-- Right Settings Content -->
+        <div class="disc-content">
+          <!-- Panel 1: Avançado -> Aceleração de Hardware -->
+          <div id="panel-adv" class="disc-panel">
+            <div class="mono" style="font-size:11px; color:#8B98FF;">PASSO 1 DE 2</div>
+            <div style="font-size:24px; font-weight:700; color:#FFFFFF; margin-top:2px;">Avançado</div>
+
+            <div id="box-hw" class="disc-setting-box">
+              <div style="flex:1;">
+                <div style="font-size:17px; font-weight:700; color:#FFFFFF;">Aceleração de Hardware</div>
+                <div style="font-size:12.5px; color:#B5BAC1; margin-top:4px; line-height:1.35;">
+                  Usa sua GPU para deixar o Discord mais suave. Desligue para ganhar FPS em jogos.
+                </div>
+              </div>
+              <div id="tog-hw" class="disc-toggle">
+                <div id="knob-hw" class="disc-knob"></div>
+              </div>
+            </div>
+
+            <div id="pill-hw-status" class="disc-status-pill" style="background:rgba(255,42,75,0.16); border:1.5px solid #FF2A4B; color:#FF8A9B;">
+              ⚠ USANDO SUA PLACA DE VÍDEO
+            </div>
+          </div>
+
+          <!-- Panel 2: Sobreposição de Jogo -> Ativar sobreposição -->
+          <div id="panel-ovl" class="disc-panel" style="opacity:0;">
+            <div class="mono" style="font-size:11px; color:#00E676;">PASSO 2 DE 2</div>
+            <div style="font-size:24px; font-weight:700; color:#FFFFFF; margin-top:2px;">Sobreposição de Jogo</div>
+
+            <div id="box-ovl" class="disc-setting-box">
+              <div style="flex:1;">
+                <div style="font-size:17px; font-weight:700; color:#FFFFFF;">Ativar sobreposição no jogo</div>
+                <div style="font-size:12.5px; color:#B5BAC1; margin-top:4px; line-height:1.35;">
+                  Injeta camada visual sobre o jogo. Desligar reduz microtravadas no 1% Low.
+                </div>
+              </div>
+              <div id="tog-ovl" class="disc-toggle">
+                <div id="knob-ovl" class="disc-knob"></div>
+              </div>
+            </div>
+
+            <div id="pill-ovl-status" class="disc-status-pill" style="background:rgba(255,42,75,0.16); border:1.5px solid #FF2A4B; color:#FF8A9B;">
+              ⚠ INJETANDO OVERLAY NA PARTIDA
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Cursor & Click Ripple -->
+        <div id="disc-ripple" class="click-ripple"></div>
+        <svg id="disc-cursor" class="win-cursor" viewBox="0 0 32 32" fill="none">
+          <path d="M5 3L25 16.5L15.8 18.2L19.8 27.2L16.2 28.8L12.1 19.8L6.2 25.4L5 3Z" fill="#FFFFFF" stroke="#0A0B0E" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Victory Unlock Pill (well above TikTok/Reels bottom safe line!) -->
+    <div id="tut-victory" class="tut-victory-bar">
+      <div class="disp" style="font-size:34px; color:#00E676; line-height:1;">✓ REINICIE O DISCORD — GPU LIBERADA</div>
+      <div class="mono" style="font-size:12.5px; color:#D7FFE9; margin-top:4px;">FIM DO ROUBO DE VRAM & MENOS MICROTRAVADAS</div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 5 (28.18s - 33.48s): MULTI-BOTTLENECK BRIDGE
+       ========================================================= -->
+  <div id="scene-bridge" class="scene" style="z-index: 31;">
+    <div class="bg-carbon"></div>
+    <div class="bg-grid-corners"></div>
+
+    <div class="bridge-wrap">
+      <div id="br-header" style="text-align:center; margin-bottom:4px; opacity:0;">
+        <span class="mono" style="font-size:13px; color:#D9FF00; background:rgba(217,255,0,0.12); border:1.5px solid rgba(217,255,0,0.55); padding:5px 14px; border-radius:999px;">
+          DIAGNÓSTICO DE ENGENHARIA
+        </span>
+      </div>
+
+      <div id="br-0" class="bridge-row ok">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span class="disp" style="font-size:30px; color:#00E676;">✓</span>
+          <span style="font-size:19px; font-weight:700; color:#FFFFFF;">Discord em Segundo Plano</span>
+        </div>
+        <span class="mono" style="font-size:12px; color:#00E676; background:rgba(0,230,118,0.16); padding:5px 10px; border-radius:6px;">CORRIGIDO</span>
+      </div>
+
+      <div id="br-1" class="bridge-row">
+        <div>
+          <div style="font-size:18px; font-weight:700; color:#FFFFFF;">Memória RAM Capada (XMP / Single-Channel)</div>
+          <div class="mono" style="font-size:11px; color:#98A1B5; margin-top:3px;">DERRETE O 1% LOW EM JOGOS COMPETITIVOS</div>
+        </div>
+        <span class="mono" style="font-size:12px; color:#FF2A4B; background:rgba(255,42,75,0.16); padding:5px 9px; border-radius:6px;">ALERTA</span>
+      </div>
+
+      <div id="br-2" class="bridge-row">
+        <div>
+          <div style="font-size:18px; font-weight:700; color:#FFFFFF;">GameDVR & Captura Oculta do Windows</div>
+          <div class="mono" style="font-size:11px; color:#98A1B5; margin-top:3px;">CONSOME VRAM E ENCODER SEM VOCÊ GRAVAR</div>
+        </div>
+        <span class="mono" style="font-size:12px; color:#FF2A4B; background:rgba(255,42,75,0.16); padding:5px 9px; border-radius:6px;">ALERTA</span>
+      </div>
+
+      <div id="br-3" class="bridge-row">
+        <div>
+          <div style="font-size:18px; font-weight:700; color:#FFFFFF;">Placa de Rede com Economia (EEE / RSC)</div>
+          <div class="mono" style="font-size:11px; color:#98A1B5; margin-top:3px;">GERA PICOS DE PING E JITTER NA TROCAÇÃO</div>
+        </div>
+        <span class="mono" style="font-size:12px; color:#FF2A4B; background:rgba(255,42,75,0.16); padding:5px 9px; border-radius:6px;">ALERTA</span>
+      </div>
+
+      <div id="br-4" class="bridge-row">
+        <div>
+          <div style="font-size:18px; font-weight:700; color:#FFFFFF;">Bloatwares de Alto DPC & Energia</div>
+          <div class="mono" style="font-size:11px; color:#98A1B5; margin-top:3px;">PROCESSOS OCULTOS TRAVANDO A CPU</div>
+        </div>
+        <span class="mono" style="font-size:12px; color:#FF2A4B; background:rgba(255,42,75,0.16); padding:5px 9px; border-radius:6px;">ALERTA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 6 (33.48s - 39.84s): VORTEX TUNE ENGINE REAL X-RAY
+       ========================================================= -->
+  <div id="scene-vortex" class="scene" style="z-index: 32;">
+    <div class="bg-carbon-cyber"></div>
+    <div class="bg-grid-corners"></div>
+
+    <div class="engine-wrap">
+      <div id="eng-frame" class="engine-frame">
+        <img id="eng-img" src="./media/vortex_engine_ui.jpg" alt="VORTEX TUNE ENGINE Raio-X" />
+        <div id="eng-laser" class="scan-laser"></div>
+
+        <!-- Subtle floating badge inside software viewport -->
+        <div id="eng-badge" style="position:absolute; top:14px; right:14px; padding:7px 12px; border-radius:8px; background:rgba(10,11,14,0.92); border:1.5px solid #00E676; z-index:24; opacity:0;">
+          <span class="mono" style="font-size:12px; color:#00E676;">✓ MODO SOMENTE-LEITURA</span>
+        </div>
+      </div>
+
+      <div class="engine-callout-row">
+        <div id="eng-kpi-1" class="engine-kpi" style="border-color:rgba(255,59,29,0.65);">
+          <div class="mono" style="font-size:11.5px; color:#98A1B5;">DIAGNÓSTICO REAL</div>
+          <div class="disp" style="font-size:38px; color:#FF3B1D; line-height:1.05;">VORTEX SCORE</div>
+          <div style="font-size:13px; color:#D5DCE8; margin-top:3px;">Nota de 0 a 100 + alertas exatos</div>
+        </div>
+
+        <div id="eng-kpi-2" class="engine-kpi" style="border-color:rgba(0,230,118,0.65);">
+          <div class="mono" style="font-size:11.5px; color:#98A1B5;">SEGURANÇA TOTAL</div>
+          <div class="disp" style="font-size:38px; color:#00E676; line-height:1.05;">ANTI-CHEAT SAFE</div>
+          <div style="font-size:13px; color:#D5DCE8; margin-top:3px;">Audita Vanguard · EAC · VAC</div>
+        </div>
+      </div>
+
+      <div id="eng-free" class="engine-free-pill">
+        <div class="disp" style="font-size:35px; color:#D9FF00; line-height:1; display:flex; align-items:center; justify-content:center; gap:10px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#D9FF00" stroke-width="2.6"/><path d="M20 20L16.2 16.2" stroke="#D9FF00" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <span>RAIO-X GRÁTIS EM 30 SEGUNDOS</span>
+        </div>
+        <div class="mono" style="font-size:12px; color:#FFFFFF; margin-top:5px;">NÃO ALTERA NADA SEM SUA PERMISSÃO · COFRE DE BACKUP</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 7 (39.84s - 45.00s): SALVA + MANDA PRO DUO (SHARE-BAIT)
+       ========================================================= -->
+  <div id="scene-save" class="scene" style="z-index: 33;">
+    <div id="save-blur-wrap" style="position:absolute; inset:0;">
+      <div class="bg-carbon"></div>
+      <div class="bg-grid-corners"></div>
+
+      <div class="save-wrap">
+        <div id="save-icon" class="save-icon-badge">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none">
+            <path d="M6 3H18C18.55 3 19 3.45 19 4V21L12 17L5 21V4C5 3.45 5.45 3 6 3Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+
+        <div id="save-box" class="save-box">
+          <div class="mono" style="font-size:12.5px; color:#FF3B1D; margin-bottom:10px;">SALVA PRA FAZER ANTES DA PARTIDA</div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="padding:11px 14px; border-radius:10px; background:#0B0E15; border:1px solid rgba(255,255,255,0.10);">
+              <div class="mono" style="font-size:11px; color:#8B98FF;">PASSO 1</div>
+              <div style="font-size:17px; font-weight:700; color:#FFFFFF; margin-top:2px;">Configurações › Avançado › <span style="color:#00E676;">Aceleração OFF</span></div>
+            </div>
+            <div style="padding:11px 14px; border-radius:10px; background:#0B0E15; border:1px solid rgba(255,255,255,0.10);">
+              <div class="mono" style="font-size:11px; color:#8B98FF;">PASSO 2</div>
+              <div style="font-size:17px; font-weight:700; color:#FFFFFF; margin-top:2px;">Sobreposição de Jogo › <span style="color:#00E676;">Ativar OFF</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explicit Sends-per-Reach Share-Bait Card -->
+        <div id="share-duo" class="share-duo-card">
+          <div style="flex:1;">
+            <div class="mono" style="font-size:11.5px; color:#00E676;">ENVIE NO DIRECT / WHATSAPP</div>
+            <div class="disp" style="font-size:38px; color:#FFFFFF; line-height:0.98; margin-top:3px;">MANDA PRO SEU DUO EM CALL</div>
+          </div>
+          <div style="width:58px; height:58px; border-radius:16px; background:#00E676; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 0 24px rgba(0,230,118,0.55);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+              <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" stroke="#0A0B0E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 8 (45.00s - 52.60s): RACK-FOCUS VIRAL CONVERSION CTA
+       ========================================================= -->
+  <div id="scene-cta" class="scene" style="z-index: 36;">
+    <!-- Ambient volumetric glow + preserved geometric corner grid (ZERO dead black!) -->
+    <div style="position:absolute; inset:0; background:radial-gradient(circle at 50% 46%, rgba(255,59,29,0.22) 0%, rgba(217,255,0,0.06) 34%, rgba(14,18,28,0.52) 66%, rgba(10,12,18,0.68) 100%); z-index:1;"></div>
+    <div class="bg-grid-corners" style="z-index:2; opacity:0.95; background-image:linear-gradient(rgba(255,255,255,0.085) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.085) 1px, transparent 1px);"></div>
+
+    <div class="cta-wrap">
+      <div id="cta-logo" class="emblem-orbit">
+        <div id="cta-orbit" class="orbit-ring"></div>
+        <img class="emblem-img" src="./media/logo_vortex.png" alt="VORTEX TUNE" />
+      </div>
+
+      <div id="cta-xray-card" class="cta-card-xray">
+        <div class="mono" style="font-size:12px; color:#D9FF00; margin-bottom:4px;">DESCUBRA OS GARGALOS DO SEU PC</div>
+        <div class="disp" style="font-size:44px; color:#FFFFFF; line-height:0.98;">RAIO-X GRÁTIS <span style="color:#00E676;">VORTEX TUNE</span></div>
+        <div class="mono" style="font-size:11.5px; color:#B7C0D4; margin-top:6px;">30 SEGUNDOS · MODO SOMENTE-LEITURA · ANTI-CHEAT SAFE</div>
+      </div>
+
+      <div id="cta-comment-card" class="cta-card-comment">
+        <div class="mono" style="font-size:13px; color:#FFE6DF; margin-bottom:5px; display:flex; align-items:center; justify-content:center; gap:7px;">
+          <span>QUERO RECEBER NO PRIVADO</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M12 19L6 13M12 19L18 13" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="disp" style="font-size:56px; color:#FFFFFF; line-height:0.94; text-shadow:0 4px 16px rgba(0,0,0,0.45);">COMENTA "DISCORD"</div>
+        <div class="mono" style="font-size:12.5px; color:#FFF2EC; margin-top:7px; display:flex; align-items:center; justify-content:center; gap:7px;">
+          <span>EU TE MANDO O LINK SEGURO AGORA</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14H12L11 22L20 10H12L13 2Z" fill="#D9FF00"/></svg>
+        </div>
+      </div>
+
+      <div id="cta-handle" class="mono" style="margin-top:18px; font-size:19px; color:#FFFFFF; letter-spacing:0.14em; opacity:0;">
+        @VORTEXTUNE.GG
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL DYNAMIC PT-BR CAPTIONS (Top Third Safe Zone, active AFTER hook!) -->
+  <div id="caption-zone"></div>
+
+  <!-- GLOBAL OPTICAL FINISH -->
+  <div class="vignette"></div>
+  <div class="hud-corners"></div>
+</div>
+
+<script>
+(function() {
+  const tl = gsap.timeline({ paused: true });
+
+  // =========================================================
+  // DYNAMIC PT-BR CAPTIONS (Synced to exact word_timings.json!)
+  // Active strictly AFTER Act 1 Sandwich Hook (from 4.98s+)
+  // =========================================================
+  const captionClusters = [
+    // Act 2 — Light Studio Radial (Dark ink tokens! Starts cleanly with final Iris frames — ZERO empty frames!)
+    { start: 4.82, end: 6.56, lines: [
+      [{ t: "POR PADRÃO,", c: "cap-ink-sm", at: 4.86 }],
+      [{ t: "O DISCORD LIGA", c: "cap-ink-blurple", at: 5.95 }]
+    ]},
+    { start: 6.60, end: 8.15, lines: [
+      [{ t: "DUAS FUNÇÕES", c: "cap-ink-red", at: 6.94 }],
+      [{ t: "PESADAS", c: "cap-ink-lg", at: 7.64 }]
+    ]},
+    { start: 8.20, end: 10.78, lines: [
+      [{ t: "QUE USAM A SUA", c: "cap-ink-sm", at: 8.22 }],
+      [{ t: "PLACA DE VÍDEO", c: "cap-ink-red", at: 8.92, fs: 50 }]
+    ]},
+
+    // Act 3 — Tactical Orange (White + Volt tokens!)
+    { start: 10.98, end: 12.88, lines: [
+      [{ t: "MESMO QUANDO", c: "cap-sm", at: 11.06 }],
+      [{ t: "O JOGO É LEVE", c: "cap-volt", at: 11.70 }]
+    ]},
+    { start: 12.94, end: 14.62, lines: [
+      [{ t: "ISSO CRIA", c: "cap-sm", at: 12.98 }],
+      [{ t: "TRAVADINHAS SECAS", c: "cap-volt", at: 13.70, fs: 48 }]
+    ]},
+    { start: 14.66, end: 15.96, lines: [
+      [{ t: "BEM NA HORA", c: "cap-sm", at: 14.67 }],
+      [{ t: "DA TROCAÇÃO", c: "cap-lg", at: 15.22 }]
+    ]},
+
+    // Act 4 — Discord Settings Kinetic Tutorial
+    { start: 16.18, end: 17.78, lines: [
+      [{ t: "PRA RESOLVER", c: "cap-sm", at: 16.25 }],
+      [{ t: "EM 10 SEGUNDOS", c: "cap-green", at: 16.86 }]
+    ]},
+    { start: 17.84, end: 19.86, lines: [
+      [{ t: "ABRE AS", c: "cap-sm", at: 17.86 }],
+      [{ t: "CONFIGURAÇÕES", c: "cap-blurple", at: 18.16, fs: 50 }]
+    ]},
+    { start: 19.92, end: 22.66, lines: [
+      [{ t: "AVANÇADO ›", c: "cap-sm", at: 20.15 }, { t: "DESLIGA", c: "cap-green", at: 20.92 }],
+      [{ t: "ACELERAÇÃO DE HARDWARE", c: "cap-lg", at: 21.46, fs: 40 }]
+    ]},
+    { start: 22.84, end: 25.96, lines: [
+      [{ t: "SOBREPOSIÇÃO", c: "cap-blurple", at: 23.68, fs: 50 }],
+      [{ t: "DESLIGA TAMBÉM", c: "cap-green", at: 25.00, fs: 48 }]
+    ]},
+    { start: 26.06, end: 28.08, lines: [
+      [{ t: "REINICIA E JÁ", c: "cap-sm", at: 26.13 }],
+      [{ t: "SENTE A DIFERENÇA", c: "cap-volt", at: 26.98, fs: 46 }]
+    ]},
+
+    // Act 5 — Multi-Bottleneck Bridge
+    { start: 28.28, end: 31.08, lines: [
+      [{ t: "SE O JOGO", c: "cap-sm", at: 29.30 }],
+      [{ t: "CONTINUA ENGASGANDO", c: "cap-red", at: 29.96, fs: 44 }]
+    ]},
+    { start: 31.14, end: 33.38, lines: [
+      [{ t: "RARAMENTE É SÓ", c: "cap-sm", at: 31.65 }],
+      [{ t: "UM APLICATIVO", c: "cap-orange", at: 32.51, fs: 50 }]
+    ]},
+
+    // Act 6 — VORTEX TUNE ENGINE Real X-Ray
+    { start: 33.56, end: 37.06, lines: [
+      [{ t: "VORTEX TUNE FAZ", c: "cap-orange", at: 34.30, fs: 48 }],
+      [{ t: "RAIO-X GRÁTIS (30s)", c: "cap-green", at: 35.38, fs: 48 }]
+    ]},
+    { start: 37.12, end: 39.72, lines: [
+      [{ t: "E MOSTRA CADA", c: "cap-sm", at: 37.26 }],
+      [{ t: "GARGALO ESCONDIDO", c: "cap-volt", at: 37.94, fs: 46 }]
+    ]},
+
+    // Act 7 — Save + Share-Bait
+    { start: 39.92, end: 42.30, lines: [
+      [{ t: "SALVA PRA FAZER", c: "cap-orange", at: 40.02, fs: 48 }],
+      [{ t: "ANTES DA PARTIDA", c: "cap-lg", at: 40.96, fs: 44 }]
+    ]},
+    { start: 42.36, end: 44.90, lines: [
+      [{ t: "E MANDA PRO AMIGO", c: "cap-green", at: 42.45, fs: 46 }],
+      [{ t: "QUE TÁ EM CALL", c: "cap-lg", at: 43.40, fs: 46 }]
+    ]},
+
+    // Act 8 — Conversion CTA
+    { start: 45.08, end: 48.46, lines: [
+      [{ t: "RAIO-X GRÁTIS", c: "cap-volt", at: 45.88, fs: 50 }],
+      [{ t: "DA VORTEX TUNE", c: "cap-orange", at: 46.84, fs: 48 }]
+    ]},
+    { start: 48.54, end: 52.20, lines: [
+      [{ t: "COMENTA", c: "cap-sm", at: 48.60 }, { t: "DISCORD", c: "cap-green", at: 48.99, fs: 54 }],
+      [{ t: "QUE EU CHAMO NO PRIVADO", c: "cap-lg", at: 50.14, fs: 38 }]
+    ]}
+  ];
+
+  const capZone = document.getElementById("caption-zone");
+  captionClusters.forEach((cluster, idx) => {
+    const el = document.createElement("div");
+    el.className = "cap-cluster";
+    const wordEls = [];
+    cluster.lines.forEach((line) => {
+      const lEl = document.createElement("div");
+      lEl.className = "cap-line";
+      line.forEach((w) => {
+        const wEl = document.createElement("span");
+        wEl.className = `cap-word ${w.c}`;
+        wEl.textContent = w.t;
+        if (w.fs) wEl.style.fontSize = w.fs + "px";
+        wEl.style.opacity = "0";
+        lEl.appendChild(wEl);
+        wordEls.push({ el: wEl, at: w.at });
+      });
+      el.appendChild(lEl);
+    });
+    capZone.appendChild(el);
+
+    const nextCluster = captionClusters[idx + 1];
+    const exitDur = 0.06;
+    const safeExitAt = nextCluster
+      ? Math.min(cluster.end, nextCluster.start - exitDur - 0.03)
+      : cluster.end;
+
+    tl.set(el, { autoAlpha: 1 }, cluster.start);
+    wordEls.forEach(({ el: wEl, at }) => {
+      tl.fromTo(wEl,
+        { opacity: 0, filter: "blur(7px)", scale: 0.94, y: 6 },
+        { opacity: 1, filter: "blur(0px)", scale: 1, y: 0, duration: 0.11, ease: "power3.out" },
+        at
+      );
+    });
+    tl.to(el, { autoAlpha: 0, y: -5, duration: exitDur, ease: "power2.in" }, safeExitAt);
+  });
+
+  // =========================================================
+  // ACT 1: SANDWICH HOOK + 3D VOICE ORB + LIVE FPS DRAIN (0.00 - 4.70s)
+  // =========================================================
+  tl.set("#scene-hook", { autoAlpha: 1 }, 0);
+  tl.fromTo("#hk-top",
+    { opacity: 0, y: -24, filter: "blur(10px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.28, ease: "power3.out" },
+    0.02
+  );
+  tl.fromTo("#hk-orb",
+    { opacity: 0, scale: 0.80, filter: "blur(10px)" },
+    { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.36, ease: "back.out(1.6)" },
+    0.04
+  );
+  tl.fromTo("#hk-fps-hud",
+    { opacity: 0, y: 20, scale: 0.94 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.30, ease: "power3.out" },
+    0.18
+  );
+  tl.fromTo("#hk-bot",
+    { opacity: 0, y: 24, scale: 0.92, filter: "blur(10px)" },
+    { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.30, ease: "back.out(1.6)" },
+    2.10
+  );
+
+  // Subtle breathing + voice wave ripples
+  tl.to("#hk-orb", { y: -8, duration: 1.15, repeat: 3, yoyo: true, ease: "sine.inOut" }, 0.42);
+  tl.fromTo("#wave-1",
+    { scale: 0.92, opacity: 0.72 },
+    { scale: 1.38, opacity: 0, duration: 1.25, repeat: 3, ease: "power2.out" },
+    0.35
+  );
+  tl.fromTo("#wave-2",
+    { scale: 0.90, opacity: 0.55 },
+    { scale: 1.42, opacity: 0, duration: 1.25, repeat: 3, ease: "power2.out" },
+    0.85
+  );
+
+  // Live FPS Siphon Drain (240 -> 135 FPS right on "perde até trinta FPS"!)
+  const fpsNumEl = document.getElementById("hk-fps-num");
+  const fpsFillEl = document.getElementById("hk-fps-fill");
+  const fpsObj = { val: 240 };
+  tl.to(fpsObj, {
+    val: 135,
+    duration: 1.35,
+    ease: "power2.inOut",
+    onUpdate: () => {
+      const v = Math.round(fpsObj.val);
+      fpsNumEl.textContent = v + " FPS";
+      if (v < 185) {
+        fpsNumEl.style.color = "#FF2A4B";
+        fpsFillEl.style.background = "linear-gradient(90deg, #C71432, #FF2A4B)";
+      } else {
+        fpsNumEl.style.color = "#00E676";
+        fpsFillEl.style.background = "linear-gradient(90deg, #00E676, #80FFBF)";
+      }
+      const pct = Math.max(42, Math.round((v / 255) * 100));
+      fpsFillEl.style.width = pct + "%";
+    }
+  }, 2.08);
+
+  tl.fromTo("#hk-fps-delta",
+    { opacity: 0, scale: 0.7 },
+    { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.8)" },
+    2.62
+  );
+  // Siphon crimson sparks dropping into HUD
+  ["#spk-1", "#spk-2", "#spk-3"].forEach((id, i) => {
+    tl.fromTo(id,
+      { y: 0, opacity: 0.95 },
+      { y: 66, opacity: 0, duration: 0.48, repeat: 4, ease: "power1.in" },
+      2.05 + i * 0.14
+    );
+  });
+
+  // =========================================================
+  // CIRCLE IRIS WIPE (4.64s - 4.96s) -> ACT 2 LIGHT RADIAL (ZERO empty frames!)
+  // =========================================================
+  tl.set("#iris-wipe", { opacity: 1 }, 4.64);
+  tl.fromTo("#iris-wipe",
+    { clipPath: "circle(0% at 50% 50%)" },
+    { clipPath: "circle(135% at 50% 50%)", duration: 0.30, ease: "power2.inOut" },
+    4.64
+  );
+  tl.set("#scene-hook", { autoAlpha: 0 }, 4.86);
+  tl.set("#scene-light", { autoAlpha: 1 }, 4.84);
+  tl.set("#iris-wipe", { opacity: 0 }, 4.96);
+
+  // =========================================================
+  // ACT 2: STAMP SLAM + 3D GPU SPLIT METAPHOR (4.84s - 10.90s)
+  // =========================================================
+  tl.fromTo("#stamp-gpu",
+    { opacity: 0, scale: 1.85, rotation: -15, filter: "blur(10px)" },
+    { opacity: 1, scale: 1, rotation: -8, filter: "blur(0px)", duration: 0.22, ease: "power4.out" },
+    4.86
+  );
+  tl.to("#stamp-gpu",
+    { opacity: 0, scale: 0.84, y: -36, duration: 0.22, ease: "power2.in" },
+    5.82
+  );
+
+  tl.fromTo("#gpu-card",
+    { opacity: 0, y: 28, scale: 0.94, filter: "blur(8px)" },
+    { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "back.out(1.4)" },
+    5.98
+  );
+
+  // Villain pills pop in right on "duas funções pesadas"
+  tl.fromTo("#vil-1",
+    { opacity: 0, x: -24, filter: "blur(6px)" },
+    { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.28, ease: "back.out(1.5)" },
+    6.95
+  );
+  tl.fromTo("#vil-2",
+    { opacity: 0, x: -24, filter: "blur(6px)" },
+    { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.28, ease: "back.out(1.5)" },
+    7.45
+  );
+
+  // Animate GPU bar being stolen by Discord (0% -> 28%)
+  const gpuGameEl = document.getElementById("gpu-bar-game");
+  const gpuStolenEl = document.getElementById("gpu-bar-stolen");
+  const gpuPctEl = document.getElementById("gpu-pct-stolen");
+  const gpuSplit = { stolen: 0 };
+  tl.to(gpuSplit, {
+    stolen: 28,
+    duration: 1.25,
+    ease: "power2.inOut",
+    onUpdate: () => {
+      const s = Math.round(gpuSplit.stolen);
+      const g = 100 - s;
+      gpuGameEl.style.width = g + "%";
+      gpuGameEl.textContent = "JOGO: " + g + "%";
+      gpuStolenEl.style.width = s + "%";
+      gpuStolenEl.textContent = s >= 14 ? "DISCORD -" + s + "%" : "";
+      gpuPctEl.textContent = s + "% DESPERDIÇADO";
+    }
+  }, 8.20);
+
+  tl.to("#scene-light", { autoAlpha: 0, duration: 0.08 }, 10.84);
+
+  // =========================================================
+  // ACT 3: TACTICAL ORANGE — 1% LOW STUTTER SPIKE (10.90s - 16.08s)
+  // =========================================================
+  tl.set("#scene-stutter", { autoAlpha: 1 }, 10.90);
+  tl.fromTo("#stutter-card",
+    { opacity: 0, y: 28, scale: 0.93, filter: "blur(8px)" },
+    { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "back.out(1.5)" },
+    10.94
+  );
+
+  // Draw the stutter graph progressively using strokeDashoffset
+  const stutPath = document.getElementById("stut-path");
+  const pathLen = stutPath.getTotalLength();
+  gsap.set(stutPath, { strokeDasharray: pathLen, strokeDashoffset: pathLen });
+  tl.to(stutPath, { strokeDashoffset: 0, duration: 3.10, ease: "power1.inOut" }, 11.40);
+
+  // Drop 1% Low counter sharply when the spikes hit
+  const stutValEl = document.getElementById("stut-val");
+  const stutNum = { v: 198 };
+  tl.to(stutNum, {
+    v: 48,
+    duration: 0.72,
+    ease: "power3.in",
+    onUpdate: () => {
+      const cur = Math.round(stutNum.v);
+      stutValEl.textContent = cur + " FPS";
+      stutValEl.style.color = cur < 110 ? "#FF2A4B" : "#00E676";
+    }
+  }, 13.55);
+
+  tl.to("#sp-dot-1", { opacity: 1, scale: 1.2, svgOrigin: "205 196", duration: 0.16 }, 12.60);
+  tl.to("#sp-dot-2", { opacity: 1, scale: 1.2, svgOrigin: "332 204", duration: 0.16 }, 13.55);
+  tl.to("#sp-dot-3", { opacity: 1, scale: 1.3, svgOrigin: "456 210", duration: 0.16 }, 14.18);
+
+  tl.fromTo("#stamp-stutter",
+    { opacity: 0, scale: 1.80, rotation: -14, filter: "blur(10px)" },
+    { opacity: 1, scale: 1, rotation: -7, filter: "blur(0px)", duration: 0.22, ease: "power4.out" },
+    15.08
+  );
+  tl.to("#scene-stutter", { autoAlpha: 0, duration: 0.08 }, 16.02);
+
+  // =========================================================
+  // ACT 4: DISCORD SETTINGS KINETIC TUTORIAL (16.08s - 28.18s)
+  // =========================================================
+  tl.set("#scene-tut", { autoAlpha: 1 }, 16.08);
+  tl.fromTo("#ghost-d1", { x: -40 }, { x: 90, duration: 12.0, ease: "none" }, 16.08);
+  tl.fromTo("#ghost-d2", { x: 40 }, { x: -90, duration: 12.0, ease: "none" }, 16.08);
+
+  tl.fromTo("#disc-win",
+    { opacity: 0, y: 34, scale: 0.92, filter: "blur(8px)" },
+    { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "back.out(1.4)" },
+    16.22
+  );
+
+  // Cursor enters and clicks "Avançado" (20.15s)
+  tl.set("#disc-cursor", { x: 350, y: 320, opacity: 1 }, 17.50);
+  tl.to("#disc-cursor", { x: 112, y: 148, duration: 0.65, ease: "power2.inOut" }, 19.35);
+  tl.to("#disc-cursor", { scale: 0.80, duration: 0.06, yoyo: true, repeat: 1 }, 20.15);
+  tl.set("#nav-avancado", { backgroundColor: "#5865F2", color: "#FFFFFF" }, 20.17);
+
+  // Cursor moves to Hardware Acceleration toggle center
+  tl.to("#disc-cursor", { x: 576, y: 136, duration: 0.56, ease: "power2.inOut" }, 20.80);
+  tl.to("#disc-cursor", { scale: 0.80, duration: 0.07, yoyo: true, repeat: 1 }, 21.45);
+  tl.fromTo("#disc-ripple",
+    { x: 562, y: 121, opacity: 1, scale: 0.3 },
+    { x: 562, y: 121, opacity: 0, scale: 2.6, duration: 0.36, ease: "power2.out", immediateRender: false },
+    21.45
+  );
+
+  // Toggle Hardware Acceleration OFF -> Neutral grey track (#4E5058), green only on card & badge!
+  tl.to("#knob-hw", { left: 4, duration: 0.18, ease: "power2.out" }, 21.47);
+  tl.to("#tog-hw", { backgroundColor: "#4E5058", boxShadow: "inset 0 2px 5px rgba(0,0,0,0.55), 0 0 0 1.5px rgba(255,255,255,0.22)", duration: 0.18 }, 21.47);
+  tl.to("#box-hw", { borderColor: "#00E676", backgroundColor: "#142720", duration: 0.22 }, 21.49);
+  const hwPill = document.getElementById("pill-hw-status");
+  const hwState = { off: 0 };
+  tl.to(hwState, {
+    off: 1, duration: 0.05,
+    onUpdate: () => {
+      if (hwState.off >= 0.5) {
+        hwPill.textContent = "✓ DESATIVADO — GPU LIBERADA";
+        hwPill.style.background = "rgba(0,230,118,0.16)";
+        hwPill.style.borderColor = "#00E676";
+        hwPill.style.color = "#00E676";
+      } else {
+        hwPill.textContent = "⚠ USANDO SUA PLACA DE VÍDEO";
+        hwPill.style.background = "rgba(255,42,75,0.16)";
+        hwPill.style.borderColor = "#FF2A4B";
+        hwPill.style.color = "#FF8A9B";
+      }
+    }
+  }, 21.50);
+
+  // Step 2: Cursor clicks "Sobreposição de Jogo" (23.62s)
+  tl.to("#disc-cursor", { x: 112, y: 234, duration: 0.52, ease: "power2.inOut" }, 22.98);
+  tl.to("#disc-cursor", { scale: 0.80, duration: 0.06, yoyo: true, repeat: 1 }, 23.62);
+  tl.set("#nav-avancado", { backgroundColor: "transparent", color: "#B5BAC1" }, 23.64);
+  tl.set("#nav-overlay", { backgroundColor: "#5865F2", color: "#FFFFFF" }, 23.64);
+  tl.to("#panel-adv", { opacity: 0, duration: 0.14 }, 23.65);
+  tl.fromTo("#panel-ovl", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 23.70);
+  tl.to("#disc-win", { scale: 1.035, duration: 0.45, ease: "power2.inOut" }, 23.95);
+
+  // Cursor moves to Overlay toggle & clicks OFF (25.08s)
+  tl.to("#disc-cursor", { x: 576, y: 136, duration: 0.55, ease: "power2.inOut" }, 24.42);
+  tl.to("#disc-cursor", { scale: 0.80, duration: 0.07, yoyo: true, repeat: 1 }, 25.08);
+  tl.fromTo("#disc-ripple",
+    { x: 562, y: 121, opacity: 1, scale: 0.3 },
+    { x: 562, y: 121, opacity: 0, scale: 2.8, duration: 0.38, ease: "power2.out", immediateRender: false },
+    25.08
+  );
+  tl.to("#knob-ovl", { left: 4, duration: 0.18, ease: "power2.out" }, 25.10);
+  tl.to("#tog-ovl", { backgroundColor: "#4E5058", boxShadow: "inset 0 2px 5px rgba(0,0,0,0.55), 0 0 0 1.5px rgba(255,255,255,0.22)", duration: 0.18 }, 25.10);
+  tl.to("#box-ovl", { borderColor: "#00E676", backgroundColor: "#142720", duration: 0.22 }, 25.12);
+  const ovlPill = document.getElementById("pill-ovl-status");
+  const ovlState = { off: 0 };
+  tl.to(ovlState, {
+    off: 1, duration: 0.05,
+    onUpdate: () => {
+      if (ovlState.off >= 0.5) {
+        ovlPill.textContent = "✓ DESATIVADO — ZERO OVERLAY";
+        ovlPill.style.background = "rgba(0,230,118,0.16)";
+        ovlPill.style.borderColor = "#00E676";
+        ovlPill.style.color = "#00E676";
+      } else {
+        ovlPill.textContent = "⚠ INJETANDO OVERLAY NA PARTIDA";
+        ovlPill.style.background = "rgba(255,42,75,0.16)";
+        ovlPill.style.borderColor = "#FF2A4B";
+        ovlPill.style.color = "#FF8A9B";
+      }
+    }
+  }, 25.12);
+
+  // Victory banner below Discord window
+  tl.fromTo("#tut-victory",
+    { opacity: 0, y: 20, scale: 0.92 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.7)" },
+    25.35
+  );
+  tl.to("#scene-tut", { autoAlpha: 0, duration: 0.08 }, 28.12);
+
+  // =========================================================
+  // ACT 5: MULTI-BOTTLENECK BRIDGE (28.18s - 33.48s)
+  // =========================================================
+  tl.set("#scene-bridge", { autoAlpha: 1 }, 28.18);
+  tl.fromTo("#br-header",
+    { opacity: 0, y: -12 },
+    { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" },
+    28.26
+  );
+  tl.fromTo("#br-0",
+    { opacity: 0, y: 18, filter: "blur(6px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.28, ease: "back.out(1.5)" },
+    28.50
+  );
+  // 4 hidden red alerts cascading in 3D Pop-Out
+  const brIds = ["#br-1", "#br-2", "#br-3", "#br-4"];
+  const brTimes = [30.35, 30.90, 31.45, 32.00];
+  brIds.forEach((id, i) => {
+    tl.fromTo(id,
+      { opacity: 0, x: i % 2 === 0 ? -30 : 30, scale: 0.93, filter: "blur(8px)" },
+      { opacity: 1, x: 0, scale: 1, filter: "blur(0px)", duration: 0.30, ease: "back.out(1.5)" },
+      brTimes[i]
+    );
+  });
+  tl.to("#scene-bridge", { autoAlpha: 0, duration: 0.08 }, 33.42);
+
+  // =========================================================
+  // ACT 6: VORTEX TUNE ENGINE REAL X-RAY (33.48s - 39.84s)
+  // =========================================================
+  tl.set("#scene-vortex", { autoAlpha: 1 }, 33.48);
+  tl.fromTo("#eng-frame",
+    { opacity: 0, y: 26, scale: 0.92, filter: "blur(10px)" },
+    { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.36, ease: "back.out(1.4)" },
+    33.54
+  );
+  // Subtle non-clipping breathing reveal so 100% of VORTEX ENGINE UI stays readable edge-to-edge!
+  tl.fromTo("#eng-img",
+    { scale: 0.97 },
+    { scale: 1.0, duration: 4.6, ease: "sine.inOut" },
+    34.20
+  );
+  // Subtle translucent scanning laser sweep over the real VORTEX TUNE ENGINE UI
+  tl.set("#eng-laser", { opacity: 0.48 }, 35.25);
+  tl.fromTo("#eng-laser",
+    { y: 0 },
+    { y: 310, duration: 1.15, repeat: 2, yoyo: true, ease: "sine.inOut" },
+    35.25
+  );
+  tl.fromTo("#eng-badge",
+    { opacity: 0, scale: 0.8 },
+    { opacity: 1, scale: 1, duration: 0.26, ease: "back.out(1.7)" },
+    35.45
+  );
+  tl.fromTo("#eng-kpi-1",
+    { opacity: 0, y: 20, filter: "blur(6px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.28, ease: "back.out(1.5)" },
+    36.35
+  );
+  tl.fromTo("#eng-kpi-2",
+    { opacity: 0, y: 20, filter: "blur(6px)" },
+    { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.28, ease: "back.out(1.5)" },
+    36.95
+  );
+  tl.fromTo("#eng-free",
+    { opacity: 0, y: 22, scale: 0.93 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" },
+    37.65
+  );
+  tl.to("#scene-vortex", { autoAlpha: 0, duration: 0.08 }, 39.78);
+
+  // =========================================================
+  // ACT 7: SALVA + MANDA PRO DUO (39.84s - 45.00s)
+  // =========================================================
+  tl.set("#scene-save", { autoAlpha: 1 }, 39.84);
+  tl.fromTo("#save-icon",
+    { opacity: 0, scale: 0.65, y: -16 },
+    { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "back.out(1.8)" },
+    39.92
+  );
+  tl.fromTo("#save-box",
+    { opacity: 0, y: 22, scale: 0.94 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.30, ease: "back.out(1.5)" },
+    40.08
+  );
+  // Explicit Share-Bait card pops right on "e manda pro amigo"!
+  tl.fromTo("#share-duo",
+    { opacity: 0, y: 26, scale: 0.88, filter: "blur(8px)" },
+    { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "back.out(1.7)" },
+    42.42
+  );
+  tl.to("#share-duo", { scale: 1.03, duration: 0.45, repeat: 3, yoyo: true, ease: "sine.inOut" }, 42.90);
+
+  // =========================================================
+  // ACT 8: RACK-FOCUS VIRAL CONVERSION CTA (45.00s - 52.60s)
+  // Keep #scene-save visibly atmospheric underneath (brightness 0.42 + ambient grid -> ZERO dead black!)
+  // =========================================================
+  tl.to("#save-blur-wrap", { filter: "blur(9px) brightness(0.42)", scale: 1.04, duration: 0.36, ease: "power3.out" }, 44.94);
+  tl.fromTo("#scene-cta", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.30 }, 45.00);
+
+  tl.fromTo("#cta-logo",
+    { opacity: 0, scale: 0.72, filter: "blur(10px)" },
+    { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "back.out(1.6)" },
+    45.08
+  );
+  tl.to("#cta-orbit", { rotation: 360, duration: 7.5, ease: "none" }, 45.08);
+
+  tl.fromTo("#cta-xray-card",
+    { opacity: 0, y: 22, scale: 0.92, filter: "blur(8px)" },
+    { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "back.out(1.6)" },
+    45.32
+  );
+  tl.fromTo("#cta-comment-card",
+    { opacity: 0, y: 24, scale: 0.86, filter: "blur(10px)" },
+    { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "back.out(1.7)" },
+    48.56
+  );
+  tl.to("#cta-comment-card", { scale: 1.04, duration: 0.55, repeat: 5, yoyo: true, ease: "sine.inOut" }, 49.00);
+
+  tl.fromTo("#cta-handle",
+    { opacity: 0, y: 12 },
+    { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" },
+    49.35
+  );
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["root"] = tl;
+})();
+</script>
+</body>
+</html>
